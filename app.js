@@ -3,10 +3,24 @@
    純粋ロジック部分は Node テストからも呼べるよう export してある。 */
 
 var COUNTRIES = {
-  us: { label: 'アメリカ', en: 'UNITED STATES', file: 'us' },
-  uk: { label: 'イギリス', en: 'UNITED KINGDOM', file: 'uk' },
-  fr: { label: 'フランス', en: 'FRANCE', file: 'fr' }
+  us: { label: 'アメリカ', en: 'UNITED STATES', local: 'UNITED STATES', file: 'us', order: 'givenFirst',
+        labels: { name: 'NAME', nationality: 'NATIONALITY', sex: 'SEX', photo: 'PHOTO' },
+        theme: { bg1: '#0c2350', bg2: '#050d20', accent: '#c9a24b', accentHi: '#f3d98b', text: '#f6f0de', ribbon: null } },
+  uk: { label: 'イギリス', en: 'UNITED KINGDOM', local: 'UNITED KINGDOM', file: 'uk', order: 'givenFirst',
+        labels: { name: 'NAME', nationality: 'NATIONALITY', sex: 'SEX', photo: 'PHOTO' },
+        theme: { bg1: '#5c1428', bg2: '#27060f', accent: '#c9a24b', accentHi: '#f3d98b', text: '#f8eee0', ribbon: null } },
+  fr: { label: 'フランス', en: 'FRANCE', local: 'FRANCE', file: 'fr', order: 'givenFirst',
+        labels: { name: 'NOM', nationality: 'NATIONALITÉ', sex: 'SEXE', photo: 'PHOTO' },
+        theme: { bg1: '#172a63', bg2: '#090f2c', accent: '#d8c690', accentHi: '#f8eecb', text: '#f3efe0', ribbon: ['#2a4a9e', '#f2f2f2', '#b03a48'] } },
+  cn: { label: '中国', en: 'CHINA', local: '中国', file: 'cn', order: 'familyFirst',
+        labels: { name: '姓名', nationality: '国籍', sex: '性别', photo: '照片' },
+        theme: { bg1: '#821b12', bg2: '#360a06', accent: '#d9ab4e', accentHi: '#fce5a4', text: '#fbf1db', ribbon: null } },
+  kr: { label: '韓国', en: 'KOREA', local: '한국', file: 'kr', order: 'familyFirst',
+        labels: { name: '성명', nationality: '국적', sex: '성별', photo: '사진' },
+        theme: { bg1: '#132c55', bg2: '#071326', accent: '#ccd5e6', accentHi: '#ffffff', text: '#eff2f8', ribbon: ['#c33a4a', '#e9e9e9', '#2a4a9e'] } }
 };
+
+var SERIF = "'Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR',Georgia,'Times New Roman',serif";
 
 /* ---------- 純粋ロジック ---------- */
 
@@ -253,93 +267,145 @@ function init() {
     return kind + '：' + inputName + '（日本のランキング圏外）→ 珍しい名前群からランダムで「' + out.name + '」';
   }
 
+  // ギョーシェ風ロゼット（回転楕円のスピログラフ＋同心円）。地紋として薄く敷く。
+  function guilloche(cx, cy, R, color, opacity) {
+    var s = '<g transform="translate(' + cx + ',' + cy + ')" fill="none" stroke="' + color + '" stroke-width="0.6" opacity="' + opacity + '">';
+    for (var i = 0; i < 18; i++) {
+      s += '<ellipse rx="' + R + '" ry="' + Math.round(R * 0.38) + '" transform="rotate(' + (i * 10) + ')"/>';
+    }
+    for (var j = 1; j <= 3; j++) {
+      s += '<circle r="' + Math.round(R * j / 3) + '"/>';
+    }
+    return s + '</g>';
+  }
+
   function renderCard(r) {
     var c = COUNTRIES[r.country];
-    var fullName = (r.givenOut.name + ' ' + r.surnameOut.name).toUpperCase();
+    var t = c.theme;
+    // 姓名の並び・表記は変換先の国の慣習に合わせる（中韓は姓→名でスペースなし）
+    var fullName = c.order === 'familyFirst'
+      ? (r.surnameOut.name + r.givenOut.name)
+      : (r.givenOut.name + ' ' + r.surnameOut.name).toUpperCase();
     var sexLabel = r.sex === 'male' ? '男（M）' : '女（F）';
     var cardNo = r.surnameOut.mode === 'rank'
       ? 'RANK-' + ('0000' + r.jpSurnameRank).slice(-4)
       : 'RANK-RARE';
     var line1 = basisLine('苗字', r.surnameIn, r.jpSurnameRank, r.surnameOut, c.label, false);
     var line2 = basisLine('名前', r.givenIn, r.jpGivenRank, r.givenOut, c.label, true);
+    var headerMain = (c.order === 'familyFirst') ? c.local : c.en;
+    var headerSub = (c.order === 'familyFirst') ? (c.en + ' — PASSPORT-STYLE NAME CARD') : 'PASSPORT-STYLE NAME CARD';
+    var natDisp = (c.order === 'familyFirst') ? (c.local + ' ' + c.en) : c.en;
 
     // オリジナルの花マーク（実在の紋章の複製ではない）
     var petals = '';
     for (var i = 0; i < 8; i++) {
-      petals += '<ellipse cx="0" cy="-11" rx="5" ry="11" transform="rotate(' + (i * 45) + ')"/>';
+      petals += '<ellipse cx="0" cy="-10" rx="4.5" ry="10" transform="rotate(' + (i * 45) + ')"/>';
     }
 
     // 顔写真: data URI があれば埋め込み（PNG化でも欠けない）、無ければプレースホルダ
     var photoBlock;
     if (r.faceDataUri) {
       photoBlock =
-        '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="28" y="92" width="120" height="152" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/>' +
-        '<rect x="28" y="92" width="120" height="152" rx="8" fill="none" stroke="#9fd3f2" stroke-width="1.5"/>';
+        '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="40" y="118" width="128" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/>' +
+        '<rect x="40" y="118" width="128" height="164" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
+        '<rect x="35" y="113" width="138" height="174" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>';
     } else {
       photoBlock =
-        '<rect x="28" y="92" width="120" height="152" rx="8" fill="#e3f4fd" stroke="#9fd3f2" stroke-width="1.5"/>' +
-        '<circle cx="88" cy="148" r="25" fill="#a9d6f2"/>' +
-        '<path d="M50 244 C50 208 68 198 88 198 C108 198 126 208 126 244 Z" fill="#a9d6f2"/>' +
-        '<text x="88" y="236" font-size="8.5" fill="#5b8db0" text-anchor="middle">PHOTO</text>';
+        '<rect x="40" y="118" width="128" height="164" fill="#ffffff" opacity="0.06"/>' +
+        '<circle cx="104" cy="176" r="24" fill="' + t.accent + '" opacity="0.35"/>' +
+        '<path d="M68 282 C68 248 84 238 104 238 C124 238 140 248 140 282 Z" fill="' + t.accent + '" opacity="0.35"/>' +
+        '<rect x="40" y="118" width="128" height="164" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
+        '<rect x="35" y="113" width="138" height="174" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>';
+    }
+
+    // 仏・韓のみ、ヘッダー下に3色のリボン（国旗そのものや国章の複製ではない色帯）
+    var ribbon = '';
+    if (t.ribbon) {
+      ribbon = '<rect x="28" y="97" width="208" height="3.5" fill="' + t.ribbon[0] + '"/>' +
+        '<rect x="236" y="97" width="208" height="3.5" fill="' + t.ribbon[1] + '"/>' +
+        '<rect x="444" y="97" width="208" height="3.5" fill="' + t.ribbon[2] + '"/>';
     }
 
     var svg =
     '<svg id="cardSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 420" role="img" aria-label="変換結果カード">' +
-      '<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#f2fbff"/><stop offset="1" stop-color="#d3efff"/>' +
-      '</linearGradient>' +
-      '<clipPath id="photoClip"><rect x="28" y="92" width="120" height="152" rx="8"/></clipPath></defs>' +
-      '<rect x="4" y="4" width="672" height="412" rx="18" fill="url(#bg)" stroke="#6db9e8" stroke-width="2.5"/>' +
+      '<defs>' +
+        '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + t.bg1 + '"/><stop offset="1" stop-color="' + t.bg2 + '"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0" stop-color="' + t.accent + '"/><stop offset="0.5" stop-color="' + t.accentHi + '"/><stop offset="1" stop-color="' + t.accent + '"/>' +
+        '</linearGradient>' +
+        '<pattern id="gpat" width="34" height="34" patternUnits="userSpaceOnUse">' +
+          '<g fill="none" stroke="' + t.accent + '" stroke-width="0.5">' +
+            '<circle cx="17" cy="17" r="16"/><circle cx="0" cy="0" r="16"/><circle cx="34" cy="0" r="16"/>' +
+            '<circle cx="0" cy="34" r="16"/><circle cx="34" cy="34" r="16"/>' +
+          '</g>' +
+        '</pattern>' +
+        '<clipPath id="photoClip"><rect x="40" y="118" width="128" height="164"/></clipPath>' +
+      '</defs>' +
+      // 地: 深色グラデーション＋ギョーシェ地紋＋ロゼット
+      '<rect x="2" y="2" width="676" height="416" rx="20" fill="url(#bg)"/>' +
+      '<rect x="2" y="2" width="676" height="416" rx="20" fill="url(#gpat)" opacity="0.05"/>' +
+      guilloche(352, 208, 148, t.accent, 0.09) +
+      guilloche(612, 356, 74, t.accent, 0.07) +
+      // 二重の細罫フレーム
+      '<rect x="10" y="10" width="660" height="400" rx="16" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
+      '<rect x="16" y="16" width="648" height="388" rx="12" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>' +
       // ヘッダー
-      '<path d="M4 22 a18 18 0 0 1 18 -18 h636 a18 18 0 0 1 18 18 v46 H4 Z" fill="#3f9fd8"/>' +
-      '<g transform="translate(38,34)" fill="#ffffff" opacity="0.95">' + petals + '<circle r="4.5" fill="#3f9fd8"/></g>' +
-      '<text x="66" y="30" font-size="19" font-weight="bold" fill="#ffffff">世界名前変換局</text>' +
-      '<text x="66" y="50" font-size="9.5" letter-spacing="2" fill="#dff3ff">WORLD NAME RANK OFFICE</text>' +
-      '<text x="652" y="30" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="end">' + esc(c.label) + '版 パスポート風カード</text>' +
-      '<text x="652" y="50" font-size="9" letter-spacing="1.5" fill="#dff3ff" text-anchor="end">PASSPORT-STYLE NAME CARD</text>' +
+      '<circle cx="56" cy="56" r="25" fill="none" stroke="url(#gold)" stroke-width="1.5"/>' +
+      '<g transform="translate(56,56)" fill="' + t.accent + '">' + petals + '<circle r="4" fill="' + t.accentHi + '"/></g>' +
+      '<text x="94" y="54" font-family="' + SERIF + '" font-size="21" font-weight="bold" letter-spacing="1" fill="url(#gold)">世界名前変換局</text>' +
+      '<text x="94" y="74" font-size="9" letter-spacing="3.5" fill="' + t.accent + '">WORLD NAME RANK OFFICE</text>' +
+      '<text x="626" y="36" font-size="10" letter-spacing="1" fill="' + t.text + '" opacity="0.8" text-anchor="end">' + esc(c.label) + '版 パスポート風カード</text>' +
+      '<text x="626" y="66" font-family="' + SERIF + '" font-size="26" font-weight="bold" letter-spacing="1" fill="url(#gold)" text-anchor="end">' + esc(headerMain) + '</text>' +
+      '<text x="626" y="84" font-size="8.5" letter-spacing="2" fill="' + t.accent + '" text-anchor="end">' + esc(headerSub) + '</text>' +
+      '<line x1="28" y1="101" x2="652" y2="101" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.6"/>' +
+      ribbon +
       // 顔写真（プールからランダム表示／取得失敗時はプレースホルダ）
       photoBlock +
+      '<text x="104" y="304" font-size="8.5" letter-spacing="3" fill="' + t.accent + '" text-anchor="middle">' + esc(c.labels.photo) + '</text>' +
       // 氏名
-      '<text x="168" y="108" font-size="10.5" letter-spacing="2" fill="#5b8db0">氏名 / NAME</text>' +
-      '<text id="fullNameText" x="168" y="150" font-size="40" font-weight="bold" fill="#123a52" letter-spacing="0.5">' + esc(fullName) + '</text>' +
-      '<line x1="168" y1="166" x2="652" y2="166" stroke="#bfe6fa" stroke-width="1.5"/>' +
+      '<text x="196" y="138" font-size="10" letter-spacing="2.5" fill="' + t.accent + '">氏名 / ' + esc(c.labels.name) + '</text>' +
+      '<text id="fullNameText" x="196" y="182" font-family="' + SERIF + '" font-size="42" font-weight="bold" letter-spacing="0.5" fill="url(#gold)">' + esc(fullName) + '</text>' +
+      '<line x1="196" y1="198" x2="652" y2="198" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.55"/>' +
       // 項目
-      field(168, 186, '国籍 / NATIONALITY', c.label + '（' + c.en + '）') +
-      field(400, 186, '性別 / SEX', sexLabel) +
-      field(168, 238, '発行日 / DATE OF ISSUE', r.date) +
-      field(400, 238, '有効期限 / EXPIRY', '一生有効（LIFETIME）') +
-      field(168, 290, '発行機関 / AUTHORITY', '世界名前変換局') +
-      field(400, 290, 'カード番号 / CARD No.', cardNo) +
+      field(196, 220, '国籍 / ' + c.labels.nationality, c.label + '（' + natDisp + '）', t) +
+      field(428, 220, '性別 / ' + c.labels.sex, sexLabel, t) +
+      field(196, 262, '発行日 / DATE OF ISSUE', r.date, t) +
+      field(428, 262, '有効期限 / EXPIRY', '一生有効（LIFETIME）', t) +
+      field(196, 304, '発行機関 / AUTHORITY', '世界名前変換局', t) +
+      field(428, 304, 'カード番号 / CARD No.', cardNo, t) +
       // 根拠
-      '<rect x="28" y="318" width="624" height="52" rx="10" fill="#ffffff" opacity="0.7" stroke="#bfe6fa"/>' +
-      '<text x="42" y="340" font-size="12.5" fill="#24506b">' + esc(line1) + '</text>' +
-      '<text x="42" y="360" font-size="12.5" fill="#24506b">' + esc(line2) + '</text>' +
-      // ハンコ
-      '<g transform="translate(586,262) rotate(-14)" opacity="0.92">' +
-        '<circle r="52" fill="none" stroke="#d23c2a" stroke-width="3"/>' +
-        '<circle r="43" fill="none" stroke="#d23c2a" stroke-width="1.2"/>' +
-        '<text y="-24" font-size="8.5" fill="#d23c2a" text-anchor="middle">世界名前変換局</text>' +
-        '<text y="0" font-size="17" font-weight="bold" fill="#d23c2a" text-anchor="middle">順位</text>' +
-        '<text y="20" font-size="17" font-weight="bold" fill="#d23c2a" text-anchor="middle">変換済</text>' +
-        '<text y="36" font-size="8.5" fill="#d23c2a" text-anchor="middle">' + r.date + '</text>' +
+      '<rect x="28" y="330" width="624" height="44" rx="8" fill="#ffffff" opacity="0.07"/>' +
+      '<rect x="28" y="330" width="624" height="44" rx="8" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.8"/>' +
+      '<text x="42" y="350" font-size="12" fill="' + t.text + '">' + esc(line1) + '</text>' +
+      '<text x="42" y="367" font-size="12" fill="' + t.text + '">' + esc(line2) + '</text>' +
+      // ハンコ（架空機関のジョーク印。公印の複製ではない）
+      '<g transform="translate(598,246) rotate(-14)" opacity="0.94">' +
+        '<circle r="47" fill="none" stroke="#e0483a" stroke-width="3"/>' +
+        '<circle r="39" fill="none" stroke="#e0483a" stroke-width="1.2"/>' +
+        '<text y="-22" font-size="8" fill="#e0483a" text-anchor="middle">世界名前変換局</text>' +
+        '<text y="1" font-size="16" font-weight="bold" fill="#e0483a" text-anchor="middle">順位</text>' +
+        '<text y="20" font-size="16" font-weight="bold" fill="#e0483a" text-anchor="middle">変換済</text>' +
+        '<text y="33" font-size="8" fill="#e0483a" text-anchor="middle">' + r.date + '</text>' +
       '</g>' +
       // フッター（免責）
-      '<text x="340" y="398" font-size="11.5" font-weight="bold" fill="#c0392b" text-anchor="middle">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT（本物の身分証ではありません）</text>' +
+      '<text x="340" y="397" font-size="11" font-weight="bold" fill="#ff9a86" text-anchor="middle">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT（本物の身分証ではありません）</text>' +
     '</svg>';
 
     $('cardWrap').innerHTML = svg;
     fitName();
   }
 
-  function field(x, y, label, value) {
-    return '<text x="' + x + '" y="' + y + '" font-size="9.5" letter-spacing="1.5" fill="#5b8db0">' + esc(label) + '</text>' +
-      '<text x="' + x + '" y="' + (y + 19) + '" font-size="14.5" font-weight="bold" fill="#1d4e68">' + esc(value) + '</text>';
+  function field(x, y, label, value, t) {
+    return '<text x="' + x + '" y="' + y + '" font-size="9.5" letter-spacing="1.5" fill="' + t.accent + '">' + esc(label) + '</text>' +
+      '<text x="' + x + '" y="' + (y + 19) + '" font-size="14.5" font-weight="bold" fill="' + t.text + '">' + esc(value) + '</text>';
   }
 
   function fitName() {
     var el = document.getElementById('fullNameText');
     if (!el) return;
-    var max = 480, size = 40;
+    var max = 450, size = 42;
     el.setAttribute('font-size', size);
     // SVGTextContentElement.getComputedTextLength はブラウザ依存だが主要環境で動作
     try {
