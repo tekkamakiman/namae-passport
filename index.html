@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界名前変換局｜あなたの名前、外国だと何位の名前？</title>
+<meta name="description" content="自分の名前を入れると、人気順位をもとに「他の国だとどういう名前か」が分かるジョークサイト。苗字も下の名前も順位で変換します。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>世界名前変換局</h1>
+  <p class="tagline">あなたの名前、外国だと「何位の名前」？<br>
+  苗字と下の名前を、日本での人気順位 → 行き先の国の同じ順位の名前に変換します。</p>
+</header>
+
+<main>
+  <p id="dataStatus" class="status loading">データを読み込んでいます…</p>
+
+  <form id="convertForm" class="form" onsubmit="return false;">
+    <label class="field-label" for="surname">苗字（漢字）</label>
+    <input id="surname" type="text" placeholder="例：高橋" autocomplete="family-name">
+
+    <label class="field-label" for="given">下の名前（漢字）</label>
+    <input id="given" type="text" placeholder="例：将樹" autocomplete="given-name">
+
+    <span class="field-label">性別</span>
+    <div class="pill-group" role="radiogroup" aria-label="性別">
+      <label><input type="radio" name="sex" value="male" checked><span>男</span></label>
+      <label><input type="radio" name="sex" value="female"><span>女</span></label>
+    </div>
+
+    <span class="field-label">変換先の国</span>
+    <div class="pill-group" role="radiogroup" aria-label="変換先の国">
+      <label><input type="radio" name="country" value="us" checked><span>アメリカ</span></label>
+      <label><input type="radio" name="country" value="uk"><span>イギリス</span></label>
+      <label><input type="radio" name="country" value="fr"><span>フランス</span></label>
+    </div>
+
+    <button id="convertBtn" class="primary" type="button" disabled>変換する</button>
+    <p id="formMsg" class="form-msg" role="alert"></p>
+  </form>
+
+  <section class="result">
+    <div id="cardWrap" class="card-wrap">
+      <p class="card-placeholder">ここにパスポート風カードが出ます</p>
+    </div>
+    <div id="resultTools" class="result-tools" style="display:none">
+      <button id="rerollBtn" class="secondary" type="button" style="display:none">🎲 珍しい名前を再抽選</button>
+      <button id="shareBtn" class="primary" type="button">画像をシェア</button>
+      <button id="downloadBtn" class="secondary" type="button">PNGをダウンロード</button>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>しくみ</h2>
+    <ul>
+      <li>苗字：日本の苗字ランキングの順位 → 変換先の国の同じ順位の苗字。</li>
+      <li>下の名前：日本の歴代ランキング（1912年〜のデータを全部プールしたオールタイム集計）の順位 → 変換先の国の歴代同じ順位の名前。</li>
+      <li>ランキングに無い珍しい名前は、その国の「珍しい名前群」からランダムで出します（再抽選できます）。</li>
+    </ul>
+    <p class="note">このカードはジョーク用のパロディです。本物のパスポート・身分証ではありません（PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT）。顔写真は、AI生成の架空の人物の顔からランダムで表示しています（実在の人物ではありません）。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>世界名前変換局 World Name Rank Office（架空の機関です）</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

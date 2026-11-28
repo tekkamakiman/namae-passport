@@ -1,0 +1,7080 @@
+{
+ "male": [
+  {
+   "rank": 1,
+   "name": "清",
+   "points": 342.0,
+   "years_in_top": 44
+  },
+  {
+   "rank": 2,
+   "name": "誠",
+   "points": 313.81,
+   "years_in_top": 39
+  },
+  {
+   "rank": 3,
+   "name": "茂",
+   "points": 251.0,
+   "years_in_top": 40
+  },
+  {
+   "rank": 4,
+   "name": "博",
+   "points": 248.0,
+   "years_in_top": 44
+  },
+  {
+   "rank": 5,
+   "name": "勇",
+   "points": 246.0,
+   "years_in_top": 33
+  },
+  {
+   "rank": 6,
+   "name": "翔太",
+   "points": 186.98,
+   "years_in_top": 37
+  },
+  {
+   "rank": 7,
+   "name": "蓮",
+   "points": 180.49,
+   "years_in_top": 27
+  },
+  {
+   "rank": 8,
+   "name": "進",
+   "points": 169.0,
+   "years_in_top": 32
+  },
+  {
+   "rank": 9,
+   "name": "翔",
+   "points": 165.81,
+   "years_in_top": 42
+  },
+  {
+   "rank": 10,
+   "name": "大輔",
+   "points": 163.16,
+   "years_in_top": 26
+  },
+  {
+   "rank": 11,
+   "name": "健太",
+   "points": 152.04,
+   "years_in_top": 32
+  },
+  {
+   "rank": 12,
+   "name": "実",
+   "points": 152.0,
+   "years_in_top": 28
+  },
+  {
+   "rank": 13,
+   "name": "大翔",
+   "points": 143.42,
+   "years_in_top": 23
+  },
+  {
+   "rank": 14,
+   "name": "弘",
+   "points": 143.0,
+   "years_in_top": 29
+  },
+  {
+   "rank": 15,
+   "name": "直樹",
+   "points": 132.24,
+   "years_in_top": 29
+  },
+  {
+   "rank": 16,
+   "name": "三郎",
+   "points": 129.0,
+   "years_in_top": 20
+  },
+  {
+   "rank": 17,
+   "name": "修",
+   "points": 124.0,
+   "years_in_top": 24
+  },
+  {
+   "rank": 18,
+   "name": "剛",
+   "points": 122.0,
+   "years_in_top": 19
+  },
+  {
+   "rank": 19,
+   "name": "隆",
+   "points": 119.0,
+   "years_in_top": 20
+  },
+  {
+   "rank": 20,
+   "name": "拓也",
+   "points": 109.0,
+   "years_in_top": 13
+  },
+  {
+   "rank": 21,
+   "name": "大輝",
+   "points": 101.07,
+   "years_in_top": 26
+  },
+  {
+   "rank": 22,
+   "name": "陽翔",
+   "points": 100.84,
+   "years_in_top": 21
+  },
+  {
+   "rank": 23,
+   "name": "浩",
+   "points": 94.0,
+   "years_in_top": 13
+  },
+  {
+   "rank": 24,
+   "name": "哲也",
+   "points": 91.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 25,
+   "name": "健一",
+   "points": 87.0,
+   "years_in_top": 15
+  },
+  {
+   "rank": 26,
+   "name": "湊",
+   "points": 82.3,
+   "years_in_top": 16
+  },
+  {
+   "rank": 27,
+   "name": "悠真",
+   "points": 77.94,
+   "years_in_top": 22
+  },
+  {
+   "rank": 28,
+   "name": "勝",
+   "points": 77.0,
+   "years_in_top": 11
+  },
+  {
+   "rank": 29,
+   "name": "正",
+   "points": 72.0,
+   "years_in_top": 21
+  },
+  {
+   "rank": 30,
+   "name": "拓海",
+   "points": 70.69,
+   "years_in_top": 20
+  },
+  {
+   "rank": 31,
+   "name": "颯太",
+   "points": 70.18,
+   "years_in_top": 22
+  },
+  {
+   "rank": 32,
+   "name": "大樹",
+   "points": 66.37,
+   "years_in_top": 22
+  },
+  {
+   "rank": 33,
+   "name": "稔",
+   "points": 64.0,
+   "years_in_top": 16
+  },
+  {
+   "rank": 34,
+   "name": "学",
+   "points": 62.0,
+   "years_in_top": 15
+  },
+  {
+   "rank": 35,
+   "name": "豊",
+   "points": 61.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 36,
+   "name": "達也",
+   "points": 59.01,
+   "years_in_top": 13
+  },
+  {
+   "rank": 37,
+   "name": "陸",
+   "points": 58.26,
+   "years_in_top": 25
+  },
+  {
+   "rank": 38,
+   "name": "大和",
+   "points": 56.83,
+   "years_in_top": 22
+  },
+  {
+   "rank": 39,
+   "name": "一郎",
+   "points": 54.0,
+   "years_in_top": 12
+  },
+  {
+   "rank": 40,
+   "name": "翼",
+   "points": 53.84,
+   "years_in_top": 23
+  },
+  {
+   "rank": 41,
+   "name": "蒼",
+   "points": 51.73,
+   "years_in_top": 17
+  },
+  {
+   "rank": 42,
+   "name": "大介",
+   "points": 50.0,
+   "years_in_top": 10
+  },
+  {
+   "rank": 43,
+   "name": "海斗",
+   "points": 49.56,
+   "years_in_top": 26
+  },
+  {
+   "rank": 44,
+   "name": "亮",
+   "points": 49.01,
+   "years_in_top": 15
+  },
+  {
+   "rank": 45,
+   "name": "樹",
+   "points": 46.53,
+   "years_in_top": 22
+  },
+  {
+   "rank": 46,
+   "name": "正雄",
+   "points": 46.0,
+   "years_in_top": 10
+  },
+  {
+   "rank": 47,
+   "name": "勲",
+   "points": 45.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 48,
+   "name": "明",
+   "points": 43.0,
+   "years_in_top": 13
+  },
+  {
+   "rank": 49,
+   "name": "徹",
+   "points": 42.0,
+   "years_in_top": 11
+  },
+  {
+   "rank": 50,
+   "name": "陽向",
+   "points": 39.38,
+   "years_in_top": 21
+  },
+  {
+   "rank": 51,
+   "name": "悠人",
+   "points": 37.08,
+   "years_in_top": 21
+  },
+  {
+   "rank": 52,
+   "name": "和夫",
+   "points": 36.0,
+   "years_in_top": 9
+  },
+  {
+   "rank": 53,
+   "name": "悠斗",
+   "points": 34.75,
+   "years_in_top": 22
+  },
+  {
+   "rank": 54,
+   "name": "和彦",
+   "points": 34.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 55,
+   "name": "朝陽",
+   "points": 32.92,
+   "years_in_top": 15
+  },
+  {
+   "rank": 56,
+   "name": "碧",
+   "points": 32.14,
+   "years_in_top": 13
+  },
+  {
+   "rank": 57,
+   "name": "和也",
+   "points": 32.01,
+   "years_in_top": 9
+  },
+  {
+   "rank": 58,
+   "name": "陽太",
+   "points": 30.49,
+   "years_in_top": 21
+  },
+  {
+   "rank": 59,
+   "name": "颯真",
+   "points": 30.39,
+   "years_in_top": 18
+  },
+  {
+   "rank": 60,
+   "name": "浩一",
+   "points": 30.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 61,
+   "name": "律",
+   "points": 28.05,
+   "years_in_top": 8
+  },
+  {
+   "rank": 62,
+   "name": "駿",
+   "points": 26.41,
+   "years_in_top": 14
+  },
+  {
+   "rank": 63,
+   "name": "浩二",
+   "points": 26.0,
+   "years_in_top": 6
+  },
+  {
+   "rank": 64,
+   "name": "優斗",
+   "points": 25.38,
+   "years_in_top": 18
+  },
+  {
+   "rank": 65,
+   "name": "新",
+   "points": 24.49,
+   "years_in_top": 15
+  },
+  {
+   "rank": 66,
+   "name": "凪",
+   "points": 24.26,
+   "years_in_top": 7
+  },
+  {
+   "rank": 67,
+   "name": "颯",
+   "points": 23.67,
+   "years_in_top": 21
+  },
+  {
+   "rank": 68,
+   "name": "正一",
+   "points": 23.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 69,
+   "name": "昭",
+   "points": 23.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 70,
+   "name": "暖",
+   "points": 22.2,
+   "years_in_top": 13
+  },
+  {
+   "rank": 71,
+   "name": "淳",
+   "points": 22.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 72,
+   "name": "武",
+   "points": 21.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 73,
+   "name": "陽斗",
+   "points": 19.73,
+   "years_in_top": 22
+  },
+  {
+   "rank": 74,
+   "name": "結翔",
+   "points": 17.39,
+   "years_in_top": 14
+  },
+  {
+   "rank": 75,
+   "name": "大地",
+   "points": 17.26,
+   "years_in_top": 16
+  },
+  {
+   "rank": 76,
+   "name": "蒼空",
+   "points": 16.67,
+   "years_in_top": 21
+  },
+  {
+   "rank": 77,
+   "name": "瑛太",
+   "points": 16.53,
+   "years_in_top": 16
+  },
+  {
+   "rank": 78,
+   "name": "伊織",
+   "points": 16.15,
+   "years_in_top": 15
+  },
+  {
+   "rank": 79,
+   "name": "琉生",
+   "points": 16.08,
+   "years_in_top": 21
+  },
+  {
+   "rank": 80,
+   "name": "功",
+   "points": 16.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 81,
+   "name": "雄太",
+   "points": 15.9,
+   "years_in_top": 8
+  },
+  {
+   "rank": 82,
+   "name": "義雄",
+   "points": 15.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 83,
+   "name": "勝利",
+   "points": 15.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 84,
+   "name": "辰雄",
+   "points": 15.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 85,
+   "name": "陸斗",
+   "points": 13.72,
+   "years_in_top": 20
+  },
+  {
+   "rank": 86,
+   "name": "太陽",
+   "points": 13.53,
+   "years_in_top": 19
+  },
+  {
+   "rank": 87,
+   "name": "悠",
+   "points": 13.4,
+   "years_in_top": 19
+  },
+  {
+   "rank": 88,
+   "name": "陽",
+   "points": 13.34,
+   "years_in_top": 21
+  },
+  {
+   "rank": 89,
+   "name": "健太郎",
+   "points": 13.34,
+   "years_in_top": 7
+  },
+  {
+   "rank": 90,
+   "name": "健",
+   "points": 12.72,
+   "years_in_top": 12
+  },
+  {
+   "rank": 91,
+   "name": "優太",
+   "points": 12.6,
+   "years_in_top": 10
+  },
+  {
+   "rank": 92,
+   "name": "大貴",
+   "points": 12.6,
+   "years_in_top": 9
+  },
+  {
+   "rank": 93,
+   "name": "武雄",
+   "points": 12.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 94,
+   "name": "悠翔",
+   "points": 11.93,
+   "years_in_top": 19
+  },
+  {
+   "rank": 95,
+   "name": "歩夢",
+   "points": 11.73,
+   "years_in_top": 11
+  },
+  {
+   "rank": 96,
+   "name": "陽大",
+   "points": 11.52,
+   "years_in_top": 18
+  },
+  {
+   "rank": 97,
+   "name": "匠",
+   "points": 11.38,
+   "years_in_top": 16
+  },
+  {
+   "rank": 98,
+   "name": "秀樹",
+   "points": 11.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 99,
+   "name": "英樹",
+   "points": 11.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 100,
+   "name": "竜也",
+   "points": 11.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 101,
+   "name": "翔平",
+   "points": 11.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 102,
+   "name": "海翔",
+   "points": 10.38,
+   "years_in_top": 19
+  },
+  {
+   "rank": 103,
+   "name": "聡",
+   "points": 10.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 104,
+   "name": "昭三",
+   "points": 10.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 105,
+   "name": "昭二",
+   "points": 10.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 106,
+   "name": "正三",
+   "points": 10.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 107,
+   "name": "正二",
+   "points": 10.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 108,
+   "name": "湊斗",
+   "points": 9.31,
+   "years_in_top": 11
+  },
+  {
+   "rank": 109,
+   "name": "朔",
+   "points": 9.1,
+   "years_in_top": 8
+  },
+  {
+   "rank": 110,
+   "name": "昇",
+   "points": 9.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 111,
+   "name": "亮太",
+   "points": 8.71,
+   "years_in_top": 8
+  },
+  {
+   "rank": 112,
+   "name": "晴",
+   "points": 8.5,
+   "years_in_top": 16
+  },
+  {
+   "rank": 113,
+   "name": "一輝",
+   "points": 8.34,
+   "years_in_top": 14
+  },
+  {
+   "rank": 114,
+   "name": "悠太",
+   "points": 8.34,
+   "years_in_top": 13
+  },
+  {
+   "rank": 115,
+   "name": "輝",
+   "points": 8.3,
+   "years_in_top": 14
+  },
+  {
+   "rank": 116,
+   "name": "奏太",
+   "points": 8.17,
+   "years_in_top": 18
+  },
+  {
+   "rank": 117,
+   "name": "葵",
+   "points": 8.15,
+   "years_in_top": 17
+  },
+  {
+   "rank": 118,
+   "name": "遥斗",
+   "points": 8.07,
+   "years_in_top": 19
+  },
+  {
+   "rank": 119,
+   "name": "勉",
+   "points": 8.0,
+   "years_in_top": 6
+  },
+  {
+   "rank": 120,
+   "name": "大雅",
+   "points": 7.6,
+   "years_in_top": 15
+  },
+  {
+   "rank": 121,
+   "name": "空",
+   "points": 7.09,
+   "years_in_top": 15
+  },
+  {
+   "rank": 122,
+   "name": "太一",
+   "points": 7.0,
+   "years_in_top": 12
+  },
+  {
+   "rank": 123,
+   "name": "優",
+   "points": 6.84,
+   "years_in_top": 19
+  },
+  {
+   "rank": 124,
+   "name": "結斗",
+   "points": 6.83,
+   "years_in_top": 16
+  },
+  {
+   "rank": 125,
+   "name": "蒼大",
+   "points": 6.54,
+   "years_in_top": 12
+  },
+  {
+   "rank": 126,
+   "name": "一颯",
+   "points": 6.5,
+   "years_in_top": 15
+  },
+  {
+   "rank": 127,
+   "name": "蒼真",
+   "points": 6.44,
+   "years_in_top": 18
+  },
+  {
+   "rank": 128,
+   "name": "旭",
+   "points": 6.23,
+   "years_in_top": 13
+  },
+  {
+   "rank": 129,
+   "name": "歩",
+   "points": 6.04,
+   "years_in_top": 13
+  },
+  {
+   "rank": 130,
+   "name": "昭一",
+   "points": 6.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 131,
+   "name": "悠生",
+   "points": 5.9,
+   "years_in_top": 14
+  },
+  {
+   "rank": 132,
+   "name": "奏汰",
+   "points": 5.66,
+   "years_in_top": 12
+  },
+  {
+   "rank": 133,
+   "name": "颯人",
+   "points": 5.49,
+   "years_in_top": 15
+  },
+  {
+   "rank": 134,
+   "name": "蒼太",
+   "points": 5.32,
+   "years_in_top": 14
+  },
+  {
+   "rank": 135,
+   "name": "雄大",
+   "points": 5.22,
+   "years_in_top": 11
+  },
+  {
+   "rank": 136,
+   "name": "岳",
+   "points": 5.06,
+   "years_in_top": 13
+  },
+  {
+   "rank": 137,
+   "name": "瑛斗",
+   "points": 5.05,
+   "years_in_top": 14
+  },
+  {
+   "rank": 138,
+   "name": "秀雄",
+   "points": 5.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 139,
+   "name": "祐介",
+   "points": 5.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 140,
+   "name": "颯汰",
+   "points": 4.99,
+   "years_in_top": 15
+  },
+  {
+   "rank": 141,
+   "name": "涼太",
+   "points": 4.92,
+   "years_in_top": 10
+  },
+  {
+   "rank": 142,
+   "name": "大智",
+   "points": 4.66,
+   "years_in_top": 16
+  },
+  {
+   "rank": 143,
+   "name": "颯斗",
+   "points": 4.59,
+   "years_in_top": 13
+  },
+  {
+   "rank": 144,
+   "name": "優真",
+   "points": 4.57,
+   "years_in_top": 10
+  },
+  {
+   "rank": 145,
+   "name": "晴翔",
+   "points": 4.55,
+   "years_in_top": 12
+  },
+  {
+   "rank": 146,
+   "name": "仁",
+   "points": 4.35,
+   "years_in_top": 14
+  },
+  {
+   "rank": 147,
+   "name": "悠希",
+   "points": 4.29,
+   "years_in_top": 15
+  },
+  {
+   "rank": 148,
+   "name": "崇",
+   "points": 4.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 149,
+   "name": "正治",
+   "points": 4.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 150,
+   "name": "直人",
+   "points": 4.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 151,
+   "name": "貴大",
+   "points": 4.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 152,
+   "name": "藍",
+   "points": 3.92,
+   "years_in_top": 4
+  },
+  {
+   "rank": 153,
+   "name": "光",
+   "points": 3.89,
+   "years_in_top": 14
+  },
+  {
+   "rank": 154,
+   "name": "諒",
+   "points": 3.65,
+   "years_in_top": 11
+  },
+  {
+   "rank": 155,
+   "name": "楓",
+   "points": 3.64,
+   "years_in_top": 11
+  },
+  {
+   "rank": 156,
+   "name": "碧人",
+   "points": 3.59,
+   "years_in_top": 10
+  },
+  {
+   "rank": 157,
+   "name": "碧斗",
+   "points": 3.45,
+   "years_in_top": 10
+  },
+  {
+   "rank": 158,
+   "name": "航",
+   "points": 3.38,
+   "years_in_top": 13
+  },
+  {
+   "rank": 159,
+   "name": "絢斗",
+   "points": 3.38,
+   "years_in_top": 8
+  },
+  {
+   "rank": 160,
+   "name": "翔大",
+   "points": 3.31,
+   "years_in_top": 10
+  },
+  {
+   "rank": 161,
+   "name": "龍之介",
+   "points": 3.22,
+   "years_in_top": 10
+  },
+  {
+   "rank": 162,
+   "name": "響",
+   "points": 3.11,
+   "years_in_top": 9
+  },
+  {
+   "rank": 163,
+   "name": "幸雄",
+   "points": 3.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 164,
+   "name": "洋平",
+   "points": 3.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 165,
+   "name": "博之",
+   "points": 3.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 166,
+   "name": "浩之",
+   "points": 3.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 167,
+   "name": "隼",
+   "points": 2.99,
+   "years_in_top": 7
+  },
+  {
+   "rank": 168,
+   "name": "遼",
+   "points": 2.95,
+   "years_in_top": 9
+  },
+  {
+   "rank": 169,
+   "name": "大晴",
+   "points": 2.89,
+   "years_in_top": 11
+  },
+  {
+   "rank": 170,
+   "name": "琥太郎",
+   "points": 2.82,
+   "years_in_top": 9
+  },
+  {
+   "rank": 171,
+   "name": "翔真",
+   "points": 2.81,
+   "years_in_top": 11
+  },
+  {
+   "rank": 172,
+   "name": "奏翔",
+   "points": 2.75,
+   "years_in_top": 7
+  },
+  {
+   "rank": 173,
+   "name": "智也",
+   "points": 2.69,
+   "years_in_top": 6
+  },
+  {
+   "rank": 174,
+   "name": "光希",
+   "points": 2.67,
+   "years_in_top": 12
+  },
+  {
+   "rank": 175,
+   "name": "蒼生",
+   "points": 2.67,
+   "years_in_top": 9
+  },
+  {
+   "rank": 176,
+   "name": "櫂",
+   "points": 2.64,
+   "years_in_top": 8
+  },
+  {
+   "rank": 177,
+   "name": "隼人",
+   "points": 2.61,
+   "years_in_top": 8
+  },
+  {
+   "rank": 178,
+   "name": "拓真",
+   "points": 2.55,
+   "years_in_top": 8
+  },
+  {
+   "rank": 179,
+   "name": "煌",
+   "points": 2.47,
+   "years_in_top": 9
+  },
+  {
+   "rank": 180,
+   "name": "結人",
+   "points": 2.44,
+   "years_in_top": 8
+  },
+  {
+   "rank": 181,
+   "name": "奏多",
+   "points": 2.4,
+   "years_in_top": 10
+  },
+  {
+   "rank": 182,
+   "name": "虎太郎",
+   "points": 2.4,
+   "years_in_top": 7
+  },
+  {
+   "rank": 183,
+   "name": "和真",
+   "points": 2.37,
+   "years_in_top": 9
+  },
+  {
+   "rank": 184,
+   "name": "優希",
+   "points": 2.35,
+   "years_in_top": 9
+  },
+  {
+   "rank": 185,
+   "name": "陸翔",
+   "points": 2.33,
+   "years_in_top": 11
+  },
+  {
+   "rank": 186,
+   "name": "怜",
+   "points": 2.27,
+   "years_in_top": 7
+  },
+  {
+   "rank": 187,
+   "name": "琉翔",
+   "points": 2.27,
+   "years_in_top": 6
+  },
+  {
+   "rank": 188,
+   "name": "湊翔",
+   "points": 2.23,
+   "years_in_top": 6
+  },
+  {
+   "rank": 189,
+   "name": "煌大",
+   "points": 2.21,
+   "years_in_top": 7
+  },
+  {
+   "rank": 190,
+   "name": "大河",
+   "points": 2.19,
+   "years_in_top": 8
+  },
+  {
+   "rank": 191,
+   "name": "優翔",
+   "points": 2.08,
+   "years_in_top": 6
+  },
+  {
+   "rank": 192,
+   "name": "想",
+   "points": 2.08,
+   "years_in_top": 5
+  },
+  {
+   "rank": 193,
+   "name": "健人",
+   "points": 2.0,
+   "years_in_top": 10
+  },
+  {
+   "rank": 194,
+   "name": "拓哉",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 195,
+   "name": "正夫",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 196,
+   "name": "龍生",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 197,
+   "name": "伊吹",
+   "points": 1.98,
+   "years_in_top": 7
+  },
+  {
+   "rank": 198,
+   "name": "優心",
+   "points": 1.96,
+   "years_in_top": 4
+  },
+  {
+   "rank": 199,
+   "name": "瑛大",
+   "points": 1.82,
+   "years_in_top": 5
+  },
+  {
+   "rank": 200,
+   "name": "湊大",
+   "points": 1.8,
+   "years_in_top": 7
+  },
+  {
+   "rank": 201,
+   "name": "大空",
+   "points": 1.76,
+   "years_in_top": 8
+  },
+  {
+   "rank": 202,
+   "name": "颯大",
+   "points": 1.71,
+   "years_in_top": 7
+  },
+  {
+   "rank": 203,
+   "name": "颯介",
+   "points": 1.7,
+   "years_in_top": 5
+  },
+  {
+   "rank": 204,
+   "name": "慶",
+   "points": 1.69,
+   "years_in_top": 7
+  },
+  {
+   "rank": 205,
+   "name": "奏",
+   "points": 1.61,
+   "years_in_top": 10
+  },
+  {
+   "rank": 206,
+   "name": "一真",
+   "points": 1.61,
+   "years_in_top": 8
+  },
+  {
+   "rank": 207,
+   "name": "慧",
+   "points": 1.58,
+   "years_in_top": 10
+  },
+  {
+   "rank": 208,
+   "name": "悠馬",
+   "points": 1.58,
+   "years_in_top": 7
+  },
+  {
+   "rank": 209,
+   "name": "健斗",
+   "points": 1.56,
+   "years_in_top": 8
+  },
+  {
+   "rank": 210,
+   "name": "琉斗",
+   "points": 1.56,
+   "years_in_top": 8
+  },
+  {
+   "rank": 211,
+   "name": "湊音",
+   "points": 1.46,
+   "years_in_top": 4
+  },
+  {
+   "rank": 212,
+   "name": "琉聖",
+   "points": 1.43,
+   "years_in_top": 6
+  },
+  {
+   "rank": 213,
+   "name": "蒼翔",
+   "points": 1.43,
+   "years_in_top": 6
+  },
+  {
+   "rank": 214,
+   "name": "大知",
+   "points": 1.43,
+   "years_in_top": 4
+  },
+  {
+   "rank": 215,
+   "name": "唯斗",
+   "points": 1.42,
+   "years_in_top": 6
+  },
+  {
+   "rank": 216,
+   "name": "柊",
+   "points": 1.4,
+   "years_in_top": 8
+  },
+  {
+   "rank": 217,
+   "name": "春翔",
+   "points": 1.4,
+   "years_in_top": 6
+  },
+  {
+   "rank": 218,
+   "name": "律希",
+   "points": 1.4,
+   "years_in_top": 4
+  },
+  {
+   "rank": 219,
+   "name": "楓真",
+   "points": 1.39,
+   "years_in_top": 5
+  },
+  {
+   "rank": 220,
+   "name": "千颯",
+   "points": 1.38,
+   "years_in_top": 4
+  },
+  {
+   "rank": 221,
+   "name": "啓太",
+   "points": 1.35,
+   "years_in_top": 7
+  },
+  {
+   "rank": 222,
+   "name": "愛翔",
+   "points": 1.35,
+   "years_in_top": 5
+  },
+  {
+   "rank": 223,
+   "name": "悠仁",
+   "points": 1.33,
+   "years_in_top": 7
+  },
+  {
+   "rank": 224,
+   "name": "翠",
+   "points": 1.31,
+   "years_in_top": 2
+  },
+  {
+   "rank": 225,
+   "name": "航大",
+   "points": 1.29,
+   "years_in_top": 8
+  },
+  {
+   "rank": 226,
+   "name": "蓮斗",
+   "points": 1.24,
+   "years_in_top": 6
+  },
+  {
+   "rank": 227,
+   "name": "凌久",
+   "points": 1.23,
+   "years_in_top": 3
+  },
+  {
+   "rank": 228,
+   "name": "瑛翔",
+   "points": 1.23,
+   "years_in_top": 3
+  },
+  {
+   "rank": 229,
+   "name": "善",
+   "points": 1.22,
+   "years_in_top": 6
+  },
+  {
+   "rank": 230,
+   "name": "怜央",
+   "points": 1.18,
+   "years_in_top": 5
+  },
+  {
+   "rank": 231,
+   "name": "叶翔",
+   "points": 1.17,
+   "years_in_top": 3
+  },
+  {
+   "rank": 232,
+   "name": "廉",
+   "points": 1.16,
+   "years_in_top": 5
+  },
+  {
+   "rank": 233,
+   "name": "愛斗",
+   "points": 1.14,
+   "years_in_top": 7
+  },
+  {
+   "rank": 234,
+   "name": "優人",
+   "points": 1.11,
+   "years_in_top": 5
+  },
+  {
+   "rank": 235,
+   "name": "蒼介",
+   "points": 1.09,
+   "years_in_top": 5
+  },
+  {
+   "rank": 236,
+   "name": "蒼馬",
+   "points": 1.09,
+   "years_in_top": 2
+  },
+  {
+   "rank": 237,
+   "name": "暖人",
+   "points": 1.07,
+   "years_in_top": 3
+  },
+  {
+   "rank": 238,
+   "name": "勇斗",
+   "points": 1.01,
+   "years_in_top": 4
+  },
+  {
+   "rank": 239,
+   "name": "一男",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 240,
+   "name": "康平",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 241,
+   "name": "正男",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 242,
+   "name": "竜",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 243,
+   "name": "辰男",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 244,
+   "name": "結仁",
+   "points": 0.99,
+   "years_in_top": 4
+  },
+  {
+   "rank": 245,
+   "name": "翔琉",
+   "points": 0.97,
+   "years_in_top": 5
+  },
+  {
+   "rank": 246,
+   "name": "春馬",
+   "points": 0.95,
+   "years_in_top": 3
+  },
+  {
+   "rank": 247,
+   "name": "勇翔",
+   "points": 0.94,
+   "years_in_top": 6
+  },
+  {
+   "rank": 248,
+   "name": "悠陽",
+   "points": 0.92,
+   "years_in_top": 4
+  },
+  {
+   "rank": 249,
+   "name": "遥翔",
+   "points": 0.91,
+   "years_in_top": 5
+  },
+  {
+   "rank": 250,
+   "name": "湊太",
+   "points": 0.91,
+   "years_in_top": 4
+  },
+  {
+   "rank": 251,
+   "name": "拓実",
+   "points": 0.88,
+   "years_in_top": 6
+  },
+  {
+   "rank": 252,
+   "name": "優輝",
+   "points": 0.87,
+   "years_in_top": 4
+  },
+  {
+   "rank": 253,
+   "name": "新太",
+   "points": 0.87,
+   "years_in_top": 4
+  },
+  {
+   "rank": 254,
+   "name": "蒼士",
+   "points": 0.87,
+   "years_in_top": 3
+  },
+  {
+   "rank": 255,
+   "name": "颯馬",
+   "points": 0.86,
+   "years_in_top": 3
+  },
+  {
+   "rank": 256,
+   "name": "一翔",
+   "points": 0.84,
+   "years_in_top": 7
+  },
+  {
+   "rank": 257,
+   "name": "快斗",
+   "points": 0.84,
+   "years_in_top": 5
+  },
+  {
+   "rank": 258,
+   "name": "航平",
+   "points": 0.84,
+   "years_in_top": 3
+  },
+  {
+   "rank": 259,
+   "name": "壮真",
+   "points": 0.83,
+   "years_in_top": 2
+  },
+  {
+   "rank": 260,
+   "name": "理仁",
+   "points": 0.82,
+   "years_in_top": 6
+  },
+  {
+   "rank": 261,
+   "name": "大夢",
+   "points": 0.81,
+   "years_in_top": 4
+  },
+  {
+   "rank": 262,
+   "name": "千隼",
+   "points": 0.79,
+   "years_in_top": 3
+  },
+  {
+   "rank": 263,
+   "name": "翔馬",
+   "points": 0.78,
+   "years_in_top": 1
+  },
+  {
+   "rank": 264,
+   "name": "迅",
+   "points": 0.77,
+   "years_in_top": 7
+  },
+  {
+   "rank": 265,
+   "name": "斗真",
+   "points": 0.74,
+   "years_in_top": 2
+  },
+  {
+   "rank": 266,
+   "name": "晴斗",
+   "points": 0.72,
+   "years_in_top": 8
+  },
+  {
+   "rank": 267,
+   "name": "凛",
+   "points": 0.71,
+   "years_in_top": 4
+  },
+  {
+   "rank": 268,
+   "name": "駿太",
+   "points": 0.7,
+   "years_in_top": 3
+  },
+  {
+   "rank": 269,
+   "name": "凌",
+   "points": 0.69,
+   "years_in_top": 3
+  },
+  {
+   "rank": 270,
+   "name": "琥珀",
+   "points": 0.68,
+   "years_in_top": 5
+  },
+  {
+   "rank": 271,
+   "name": "成",
+   "points": 0.68,
+   "years_in_top": 3
+  },
+  {
+   "rank": 272,
+   "name": "佑真",
+   "points": 0.65,
+   "years_in_top": 3
+  },
+  {
+   "rank": 273,
+   "name": "陽奏",
+   "points": 0.65,
+   "years_in_top": 3
+  },
+  {
+   "rank": 274,
+   "name": "潤",
+   "points": 0.64,
+   "years_in_top": 3
+  },
+  {
+   "rank": 275,
+   "name": "直輝",
+   "points": 0.64,
+   "years_in_top": 2
+  },
+  {
+   "rank": 276,
+   "name": "陸人",
+   "points": 0.62,
+   "years_in_top": 5
+  },
+  {
+   "rank": 277,
+   "name": "巧",
+   "points": 0.6,
+   "years_in_top": 3
+  },
+  {
+   "rank": 278,
+   "name": "侑真",
+   "points": 0.59,
+   "years_in_top": 2
+  },
+  {
+   "rank": 279,
+   "name": "陽真",
+   "points": 0.58,
+   "years_in_top": 2
+  },
+  {
+   "rank": 280,
+   "name": "旭陽",
+   "points": 0.58,
+   "years_in_top": 1
+  },
+  {
+   "rank": 281,
+   "name": "颯士",
+   "points": 0.58,
+   "years_in_top": 1
+  },
+  {
+   "rank": 282,
+   "name": "優成",
+   "points": 0.57,
+   "years_in_top": 1
+  },
+  {
+   "rank": 283,
+   "name": "涼真",
+   "points": 0.56,
+   "years_in_top": 5
+  },
+  {
+   "rank": 284,
+   "name": "駈",
+   "points": 0.56,
+   "years_in_top": 2
+  },
+  {
+   "rank": 285,
+   "name": "世凪",
+   "points": 0.55,
+   "years_in_top": 1
+  },
+  {
+   "rank": 286,
+   "name": "玲音",
+   "points": 0.53,
+   "years_in_top": 1
+  },
+  {
+   "rank": 287,
+   "name": "晴琉",
+   "points": 0.52,
+   "years_in_top": 4
+  },
+  {
+   "rank": 288,
+   "name": "悠月",
+   "points": 0.51,
+   "years_in_top": 5
+  },
+  {
+   "rank": 289,
+   "name": "大誠",
+   "points": 0.5,
+   "years_in_top": 4
+  },
+  {
+   "rank": 290,
+   "name": "湊介",
+   "points": 0.49,
+   "years_in_top": 4
+  },
+  {
+   "rank": 291,
+   "name": "碧杜",
+   "points": 0.49,
+   "years_in_top": 1
+  },
+  {
+   "rank": 292,
+   "name": "拓磨",
+   "points": 0.48,
+   "years_in_top": 2
+  },
+  {
+   "rank": 293,
+   "name": "樹生",
+   "points": 0.48,
+   "years_in_top": 2
+  },
+  {
+   "rank": 294,
+   "name": "樹希",
+   "points": 0.47,
+   "years_in_top": 1
+  },
+  {
+   "rank": 295,
+   "name": "湊人",
+   "points": 0.45,
+   "years_in_top": 3
+  },
+  {
+   "rank": 296,
+   "name": "陽生",
+   "points": 0.45,
+   "years_in_top": 3
+  },
+  {
+   "rank": 297,
+   "name": "叶夢",
+   "points": 0.45,
+   "years_in_top": 2
+  },
+  {
+   "rank": 298,
+   "name": "涼介",
+   "points": 0.45,
+   "years_in_top": 2
+  },
+  {
+   "rank": 299,
+   "name": "涼",
+   "points": 0.45,
+   "years_in_top": 1
+  },
+  {
+   "rank": 300,
+   "name": "桔平",
+   "points": 0.43,
+   "years_in_top": 3
+  },
+  {
+   "rank": 301,
+   "name": "海音",
+   "points": 0.43,
+   "years_in_top": 3
+  },
+  {
+   "rank": 302,
+   "name": "晴大",
+   "points": 0.43,
+   "years_in_top": 2
+  },
+  {
+   "rank": 303,
+   "name": "心翔",
+   "points": 0.42,
+   "years_in_top": 1
+  },
+  {
+   "rank": 304,
+   "name": "貫太",
+   "points": 0.42,
+   "years_in_top": 1
+  },
+  {
+   "rank": 305,
+   "name": "佑",
+   "points": 0.41,
+   "years_in_top": 4
+  },
+  {
+   "rank": 306,
+   "name": "健心",
+   "points": 0.41,
+   "years_in_top": 2
+  },
+  {
+   "rank": 307,
+   "name": "俊輔",
+   "points": 0.41,
+   "years_in_top": 1
+  },
+  {
+   "rank": 308,
+   "name": "春輝",
+   "points": 0.4,
+   "years_in_top": 4
+  },
+  {
+   "rank": 309,
+   "name": "新大",
+   "points": 0.4,
+   "years_in_top": 2
+  },
+  {
+   "rank": 310,
+   "name": "泰雅",
+   "points": 0.4,
+   "years_in_top": 1
+  },
+  {
+   "rank": 311,
+   "name": "結大",
+   "points": 0.4,
+   "years_in_top": 1
+  },
+  {
+   "rank": 312,
+   "name": "大悟",
+   "points": 0.39,
+   "years_in_top": 5
+  },
+  {
+   "rank": 313,
+   "name": "和希",
+   "points": 0.39,
+   "years_in_top": 4
+  },
+  {
+   "rank": 314,
+   "name": "一心",
+   "points": 0.38,
+   "years_in_top": 5
+  },
+  {
+   "rank": 315,
+   "name": "丈",
+   "points": 0.38,
+   "years_in_top": 4
+  },
+  {
+   "rank": 316,
+   "name": "遼太",
+   "points": 0.38,
+   "years_in_top": 3
+  },
+  {
+   "rank": 317,
+   "name": "圭",
+   "points": 0.37,
+   "years_in_top": 4
+  },
+  {
+   "rank": 318,
+   "name": "渉",
+   "points": 0.36,
+   "years_in_top": 3
+  },
+  {
+   "rank": 319,
+   "name": "聡太",
+   "points": 0.36,
+   "years_in_top": 3
+  },
+  {
+   "rank": 320,
+   "name": "レン",
+   "points": 0.36,
+   "years_in_top": 1
+  },
+  {
+   "rank": 321,
+   "name": "孝太郎",
+   "points": 0.36,
+   "years_in_top": 1
+  },
+  {
+   "rank": 322,
+   "name": "玲央",
+   "points": 0.36,
+   "years_in_top": 1
+  },
+  {
+   "rank": 323,
+   "name": "遥希",
+   "points": 0.36,
+   "years_in_top": 1
+  },
+  {
+   "rank": 324,
+   "name": "瑛心",
+   "points": 0.35,
+   "years_in_top": 2
+  },
+  {
+   "rank": 325,
+   "name": "稜",
+   "points": 0.35,
+   "years_in_top": 2
+  },
+  {
+   "rank": 326,
+   "name": "乃碧",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 327,
+   "name": "凪翔",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 328,
+   "name": "心",
+   "points": 0.34,
+   "years_in_top": 4
+  },
+  {
+   "rank": 329,
+   "name": "光輝",
+   "points": 0.34,
+   "years_in_top": 3
+  },
+  {
+   "rank": 330,
+   "name": "柊斗",
+   "points": 0.34,
+   "years_in_top": 2
+  },
+  {
+   "rank": 331,
+   "name": "陽琉",
+   "points": 0.32,
+   "years_in_top": 4
+  },
+  {
+   "rank": 332,
+   "name": "悠誠",
+   "points": 0.32,
+   "years_in_top": 3
+  },
+  {
+   "rank": 333,
+   "name": "賢人",
+   "points": 0.32,
+   "years_in_top": 2
+  },
+  {
+   "rank": 334,
+   "name": "隼斗",
+   "points": 0.32,
+   "years_in_top": 2
+  },
+  {
+   "rank": 335,
+   "name": "一樹",
+   "points": 0.32,
+   "years_in_top": 1
+  },
+  {
+   "rank": 336,
+   "name": "壮太",
+   "points": 0.32,
+   "years_in_top": 1
+  },
+  {
+   "rank": 337,
+   "name": "天翔",
+   "points": 0.32,
+   "years_in_top": 1
+  },
+  {
+   "rank": 338,
+   "name": "琢磨",
+   "points": 0.32,
+   "years_in_top": 1
+  },
+  {
+   "rank": 339,
+   "name": "奏斗",
+   "points": 0.31,
+   "years_in_top": 6
+  },
+  {
+   "rank": 340,
+   "name": "理人",
+   "points": 0.31,
+   "years_in_top": 3
+  },
+  {
+   "rank": 341,
+   "name": "理玖",
+   "points": 0.31,
+   "years_in_top": 3
+  },
+  {
+   "rank": 342,
+   "name": "翔空",
+   "points": 0.3,
+   "years_in_top": 2
+  },
+  {
+   "rank": 343,
+   "name": "春斗",
+   "points": 0.29,
+   "years_in_top": 3
+  },
+  {
+   "rank": 344,
+   "name": "唯翔",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 345,
+   "name": "悠成",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 346,
+   "name": "悠樹",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 347,
+   "name": "想太",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 348,
+   "name": "想空",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 349,
+   "name": "晴哉",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 350,
+   "name": "玲",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 351,
+   "name": "真叶",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 352,
+   "name": "蓮音",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 353,
+   "name": "銀",
+   "points": 0.29,
+   "years_in_top": 1
+  },
+  {
+   "rank": 354,
+   "name": "悠雅",
+   "points": 0.28,
+   "years_in_top": 3
+  },
+  {
+   "rank": 355,
+   "name": "晴太",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 356,
+   "name": "裕翔",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 357,
+   "name": "陽仁",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 358,
+   "name": "優汰",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 359,
+   "name": "凜",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 360,
+   "name": "夏希",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 361,
+   "name": "悠聖",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 362,
+   "name": "煌生",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 363,
+   "name": "琉成",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 364,
+   "name": "瑛介",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 365,
+   "name": "瑞樹",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 366,
+   "name": "秀斗",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 367,
+   "name": "友翔",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 368,
+   "name": "司",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 369,
+   "name": "昴",
+   "points": 0.25,
+   "years_in_top": 3
+  },
+  {
+   "rank": 370,
+   "name": "聖",
+   "points": 0.25,
+   "years_in_top": 3
+  },
+  {
+   "rank": 371,
+   "name": "凛太郎",
+   "points": 0.24,
+   "years_in_top": 3
+  },
+  {
+   "rank": 372,
+   "name": "漣",
+   "points": 0.24,
+   "years_in_top": 3
+  },
+  {
+   "rank": 373,
+   "name": "幹太",
+   "points": 0.24,
+   "years_in_top": 2
+  },
+  {
+   "rank": 374,
+   "name": "陽人",
+   "points": 0.23,
+   "years_in_top": 2
+  },
+  {
+   "rank": 375,
+   "name": "匡",
+   "points": 0.23,
+   "years_in_top": 1
+  },
+  {
+   "rank": 376,
+   "name": "蒼天",
+   "points": 0.23,
+   "years_in_top": 1
+  },
+  {
+   "rank": 377,
+   "name": "蓮翔",
+   "points": 0.22,
+   "years_in_top": 5
+  },
+  {
+   "rank": 378,
+   "name": "蒼斗",
+   "points": 0.22,
+   "years_in_top": 2
+  },
+  {
+   "rank": 379,
+   "name": "春樹",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 380,
+   "name": "晴矢",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 381,
+   "name": "泰輝",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 382,
+   "name": "琉輝",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 383,
+   "name": "真大",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 384,
+   "name": "圭吾",
+   "points": 0.21,
+   "years_in_top": 4
+  },
+  {
+   "rank": 385,
+   "name": "葵斗",
+   "points": 0.2,
+   "years_in_top": 3
+  },
+  {
+   "rank": 386,
+   "name": "裕貴",
+   "points": 0.2,
+   "years_in_top": 2
+  },
+  {
+   "rank": 387,
+   "name": "駿介",
+   "points": 0.2,
+   "years_in_top": 2
+  },
+  {
+   "rank": 388,
+   "name": "奏良",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 389,
+   "name": "周",
+   "points": 0.19,
+   "years_in_top": 3
+  },
+  {
+   "rank": 390,
+   "name": "哲平",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 391,
+   "name": "唯人",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 392,
+   "name": "航輝",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 393,
+   "name": "莉玖",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 394,
+   "name": "優樹",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 395,
+   "name": "勇太",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 396,
+   "name": "将吾",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 397,
+   "name": "晴輝",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 398,
+   "name": "竜之介",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 399,
+   "name": "誠也",
+   "points": 0.19,
+   "years_in_top": 1
+  },
+  {
+   "rank": 400,
+   "name": "蒼人",
+   "points": 0.18,
+   "years_in_top": 3
+  },
+  {
+   "rank": 401,
+   "name": "一",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 402,
+   "name": "晃大",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 403,
+   "name": "直哉",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 404,
+   "name": "翔也",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 405,
+   "name": "聖斗",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 406,
+   "name": "雅也",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 407,
+   "name": "叶空",
+   "points": 0.17,
+   "years_in_top": 2
+  },
+  {
+   "rank": 408,
+   "name": "一桜",
+   "points": 0.17,
+   "years_in_top": 1
+  },
+  {
+   "rank": 409,
+   "name": "悠晴",
+   "points": 0.17,
+   "years_in_top": 1
+  },
+  {
+   "rank": 410,
+   "name": "然",
+   "points": 0.17,
+   "years_in_top": 1
+  },
+  {
+   "rank": 411,
+   "name": "禅",
+   "points": 0.17,
+   "years_in_top": 1
+  },
+  {
+   "rank": 412,
+   "name": "薫",
+   "points": 0.17,
+   "years_in_top": 1
+  },
+  {
+   "rank": 413,
+   "name": "凌空",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 414,
+   "name": "凛音",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 415,
+   "name": "燈真",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 416,
+   "name": "琉叶",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 417,
+   "name": "綾人",
+   "points": 0.15,
+   "years_in_top": 4
+  },
+  {
+   "rank": 418,
+   "name": "結心",
+   "points": 0.15,
+   "years_in_top": 2
+  },
+  {
+   "rank": 419,
+   "name": "絃",
+   "points": 0.14,
+   "years_in_top": 2
+  },
+  {
+   "rank": 420,
+   "name": "奏佑",
+   "points": 0.14,
+   "years_in_top": 1
+  },
+  {
+   "rank": 421,
+   "name": "玄",
+   "points": 0.14,
+   "years_in_top": 1
+  },
+  {
+   "rank": 422,
+   "name": "匠海",
+   "points": 0.12,
+   "years_in_top": 1
+  },
+  {
+   "rank": 423,
+   "name": "璃空",
+   "points": 0.04,
+   "years_in_top": 4
+  },
+  {
+   "rank": 424,
+   "name": "和輝",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 425,
+   "name": "大希",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 426,
+   "name": "康太",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 427,
+   "name": "昊",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 428,
+   "name": "琉偉",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 429,
+   "name": "俊介",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 430,
+   "name": "勇人",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 431,
+   "name": "勇輝",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 432,
+   "name": "匠真",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 433,
+   "name": "塁",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 434,
+   "name": "宙",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 435,
+   "name": "康介",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 436,
+   "name": "快",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 437,
+   "name": "悠介",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 438,
+   "name": "慶人",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 439,
+   "name": "慶太",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 440,
+   "name": "拓斗",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 441,
+   "name": "海",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 442,
+   "name": "湊士",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 443,
+   "name": "瑛士",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 444,
+   "name": "瞬",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 445,
+   "name": "翔太郎",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 446,
+   "name": "葵翔",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 447,
+   "name": "蓮人",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 448,
+   "name": "遥大",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 449,
+   "name": "陽希",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 450,
+   "name": "陽輝",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 451,
+   "name": "一希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 452,
+   "name": "丈太郎",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 453,
+   "name": "丞",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 454,
+   "name": "亮介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 455,
+   "name": "佑斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 456,
+   "name": "來輝",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 457,
+   "name": "倫太朗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 458,
+   "name": "優介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 459,
+   "name": "優作",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 460,
+   "name": "優大",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 461,
+   "name": "優月",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 462,
+   "name": "優生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 463,
+   "name": "元",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 464,
+   "name": "充",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 465,
+   "name": "凜太郎",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 466,
+   "name": "創太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 467,
+   "name": "吏玖",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 468,
+   "name": "和志",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 469,
+   "name": "咲玖",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 470,
+   "name": "啓斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 471,
+   "name": "圭佑",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 472,
+   "name": "壱",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 473,
+   "name": "壱琉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 474,
+   "name": "夏向",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 475,
+   "name": "夢翔",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 476,
+   "name": "大晟",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 477,
+   "name": "大芽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 478,
+   "name": "奏和",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 479,
+   "name": "奏輔",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 480,
+   "name": "奏音",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 481,
+   "name": "寛太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 482,
+   "name": "尊",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 483,
+   "name": "幸大",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 484,
+   "name": "幸星",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 485,
+   "name": "彪斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 486,
+   "name": "彪雅",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 487,
+   "name": "律人",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 488,
+   "name": "志音",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 489,
+   "name": "悠之介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 490,
+   "name": "悠大",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 491,
+   "name": "悠貴",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 492,
+   "name": "悠輝",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 493,
+   "name": "悠都",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 494,
+   "name": "想生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 495,
+   "name": "拓人",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 496,
+   "name": "文哉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 497,
+   "name": "斗碧",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 498,
+   "name": "日向",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 499,
+   "name": "春希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 500,
+   "name": "春陽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 501,
+   "name": "晄",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 502,
+   "name": "晴陽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 503,
+   "name": "智久",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 504,
+   "name": "智貴",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 505,
+   "name": "暖大",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 506,
+   "name": "朔久",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 507,
+   "name": "朔也",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 508,
+   "name": "朔太郎",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 509,
+   "name": "朔空",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 510,
+   "name": "柊真",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 511,
+   "name": "柊馬",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 512,
+   "name": "柑太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 513,
+   "name": "柚希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 514,
+   "name": "正宗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 515,
+   "name": "歩武",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 516,
+   "name": "永遠",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 517,
+   "name": "汰一",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 518,
+   "name": "泰士",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 519,
+   "name": "泰成",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 520,
+   "name": "泰生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 521,
+   "name": "泰知",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 522,
+   "name": "洸太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 523,
+   "name": "海人",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 524,
+   "name": "海里",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 525,
+   "name": "源",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 526,
+   "name": "燈弥",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 527,
+   "name": "爽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 528,
+   "name": "琉惺",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 529,
+   "name": "琉星",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 530,
+   "name": "琉空",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 531,
+   "name": "琉維",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 532,
+   "name": "琉雅",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 533,
+   "name": "瑛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 534,
+   "name": "瑞己",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 535,
+   "name": "瑞生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 536,
+   "name": "瑠心",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 537,
+   "name": "皇成",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 538,
+   "name": "直",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 539,
+   "name": "真斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 540,
+   "name": "真聖",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 541,
+   "name": "睦",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 542,
+   "name": "知輝",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 543,
+   "name": "碧海",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 544,
+   "name": "竜輝",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 545,
+   "name": "篤人",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 546,
+   "name": "篤仁",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 547,
+   "name": "紬",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 548,
+   "name": "絢翔",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 549,
+   "name": "羽琉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 550,
+   "name": "翔斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 551,
+   "name": "耀",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 552,
+   "name": "聖也",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 553,
+   "name": "良太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 554,
+   "name": "英太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 555,
+   "name": "葵生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 556,
+   "name": "蒼和",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 557,
+   "name": "蒼汰",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 558,
+   "name": "蓮介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 559,
+   "name": "裕也",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 560,
+   "name": "裕太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 561,
+   "name": "詠太",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 562,
+   "name": "誠人",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 563,
+   "name": "諒真",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 564,
+   "name": "遙馬",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 565,
+   "name": "遥真",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 566,
+   "name": "遥稀",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 567,
+   "name": "遥輝",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 568,
+   "name": "陽介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 569,
+   "name": "陽葵",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 570,
+   "name": "隆之介",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 571,
+   "name": "隼士",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 572,
+   "name": "類",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 573,
+   "name": "風雅",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 574,
+   "name": "颯一",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 575,
+   "name": "颯亮",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 576,
+   "name": "颯天",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 577,
+   "name": "駿斗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 578,
+   "name": "鼓太郎",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 579,
+   "name": "龍希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 580,
+   "name": "龍成",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 581,
+   "name": "龍星",
+   "points": 0.01,
+   "years_in_top": 1
+  }
+ ],
+ "female": [
+  {
+   "rank": 1,
+   "name": "幸子",
+   "points": 340.0,
+   "years_in_top": 48
+  },
+  {
+   "rank": 2,
+   "name": "和子",
+   "points": 309.0,
+   "years_in_top": 36
+  },
+  {
+   "rank": 3,
+   "name": "洋子",
+   "points": 233.0,
+   "years_in_top": 34
+  },
+  {
+   "rank": 4,
+   "name": "裕子",
+   "points": 186.0,
+   "years_in_top": 31
+  },
+  {
+   "rank": 5,
+   "name": "節子",
+   "points": 183.0,
+   "years_in_top": 27
+  },
+  {
+   "rank": 6,
+   "name": "愛",
+   "points": 178.22,
+   "years_in_top": 37
+  },
+  {
+   "rank": 7,
+   "name": "恵子",
+   "points": 178.0,
+   "years_in_top": 28
+  },
+  {
+   "rank": 8,
+   "name": "美咲",
+   "points": 167.87,
+   "years_in_top": 30
+  },
+  {
+   "rank": 9,
+   "name": "智子",
+   "points": 160.0,
+   "years_in_top": 25
+  },
+  {
+   "rank": 10,
+   "name": "久美子",
+   "points": 159.0,
+   "years_in_top": 28
+  },
+  {
+   "rank": 11,
+   "name": "陽菜",
+   "points": 151.34,
+   "years_in_top": 23
+  },
+  {
+   "rank": 12,
+   "name": "文子",
+   "points": 150.0,
+   "years_in_top": 25
+  },
+  {
+   "rank": 13,
+   "name": "由美子",
+   "points": 140.0,
+   "years_in_top": 22
+  },
+  {
+   "rank": 14,
+   "name": "久子",
+   "points": 134.0,
+   "years_in_top": 22
+  },
+  {
+   "rank": 15,
+   "name": "葵",
+   "points": 130.65,
+   "years_in_top": 30
+  },
+  {
+   "rank": 16,
+   "name": "真由美",
+   "points": 123.0,
+   "years_in_top": 19
+  },
+  {
+   "rank": 17,
+   "name": "さくら",
+   "points": 120.61,
+   "years_in_top": 25
+  },
+  {
+   "rank": 18,
+   "name": "陽子",
+   "points": 111.0,
+   "years_in_top": 17
+  },
+  {
+   "rank": 19,
+   "name": "千代子",
+   "points": 102.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 20,
+   "name": "京子",
+   "points": 98.0,
+   "years_in_top": 21
+  },
+  {
+   "rank": 21,
+   "name": "凛",
+   "points": 97.2,
+   "years_in_top": 21
+  },
+  {
+   "rank": 22,
+   "name": "美代子",
+   "points": 97.0,
+   "years_in_top": 21
+  },
+  {
+   "rank": 23,
+   "name": "美智子",
+   "points": 96.0,
+   "years_in_top": 24
+  },
+  {
+   "rank": 24,
+   "name": "結愛",
+   "points": 94.25,
+   "years_in_top": 22
+  },
+  {
+   "rank": 25,
+   "name": "弘子",
+   "points": 94.0,
+   "years_in_top": 16
+  },
+  {
+   "rank": 26,
+   "name": "結菜",
+   "points": 92.66,
+   "years_in_top": 22
+  },
+  {
+   "rank": 27,
+   "name": "結衣",
+   "points": 83.39,
+   "years_in_top": 23
+  },
+  {
+   "rank": 28,
+   "name": "彩",
+   "points": 81.91,
+   "years_in_top": 20
+  },
+  {
+   "rank": 29,
+   "name": "陽葵",
+   "points": 80.95,
+   "years_in_top": 16
+  },
+  {
+   "rank": 30,
+   "name": "七海",
+   "points": 73.16,
+   "years_in_top": 22
+  },
+  {
+   "rank": 31,
+   "name": "恵",
+   "points": 71.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 32,
+   "name": "麻衣",
+   "points": 70.01,
+   "years_in_top": 13
+  },
+  {
+   "rank": 33,
+   "name": "静子",
+   "points": 68.0,
+   "years_in_top": 13
+  },
+  {
+   "rank": 34,
+   "name": "香織",
+   "points": 65.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 35,
+   "name": "美穂",
+   "points": 64.0,
+   "years_in_top": 14
+  },
+  {
+   "rank": 36,
+   "name": "萌",
+   "points": 63.67,
+   "years_in_top": 13
+  },
+  {
+   "rank": 37,
+   "name": "明美",
+   "points": 62.0,
+   "years_in_top": 12
+  },
+  {
+   "rank": 38,
+   "name": "莉子",
+   "points": 57.56,
+   "years_in_top": 23
+  },
+  {
+   "rank": 39,
+   "name": "悦子",
+   "points": 55.0,
+   "years_in_top": 19
+  },
+  {
+   "rank": 40,
+   "name": "舞",
+   "points": 53.91,
+   "years_in_top": 17
+  },
+  {
+   "rank": 41,
+   "name": "美羽",
+   "points": 50.95,
+   "years_in_top": 21
+  },
+  {
+   "rank": 42,
+   "name": "紬",
+   "points": 49.68,
+   "years_in_top": 11
+  },
+  {
+   "rank": 43,
+   "name": "清子",
+   "points": 48.0,
+   "years_in_top": 9
+  },
+  {
+   "rank": 44,
+   "name": "キヨ",
+   "points": 46.0,
+   "years_in_top": 9
+  },
+  {
+   "rank": 45,
+   "name": "直美",
+   "points": 45.0,
+   "years_in_top": 7
+  },
+  {
+   "rank": 46,
+   "name": "杏",
+   "points": 44.36,
+   "years_in_top": 20
+  },
+  {
+   "rank": 47,
+   "name": "芽依",
+   "points": 43.41,
+   "years_in_top": 21
+  },
+  {
+   "rank": 48,
+   "name": "凜",
+   "points": 42.32,
+   "years_in_top": 24
+  },
+  {
+   "rank": 49,
+   "name": "由美",
+   "points": 41.0,
+   "years_in_top": 11
+  },
+  {
+   "rank": 50,
+   "name": "麻美",
+   "points": 41.0,
+   "years_in_top": 7
+  },
+  {
+   "rank": 51,
+   "name": "愛子",
+   "points": 40.01,
+   "years_in_top": 11
+  },
+  {
+   "rank": 52,
+   "name": "愛美",
+   "points": 39.81,
+   "years_in_top": 15
+  },
+  {
+   "rank": 53,
+   "name": "優花",
+   "points": 39.78,
+   "years_in_top": 20
+  },
+  {
+   "rank": 54,
+   "name": "千代",
+   "points": 39.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 55,
+   "name": "美月",
+   "points": 34.35,
+   "years_in_top": 26
+  },
+  {
+   "rank": 56,
+   "name": "未来",
+   "points": 32.97,
+   "years_in_top": 14
+  },
+  {
+   "rank": 57,
+   "name": "ハル",
+   "points": 29.0,
+   "years_in_top": 6
+  },
+  {
+   "rank": 58,
+   "name": "美桜",
+   "points": 28.61,
+   "years_in_top": 22
+  },
+  {
+   "rank": 59,
+   "name": "明日香",
+   "points": 26.86,
+   "years_in_top": 8
+  },
+  {
+   "rank": 60,
+   "name": "結月",
+   "points": 26.77,
+   "years_in_top": 18
+  },
+  {
+   "rank": 61,
+   "name": "咲良",
+   "points": 26.49,
+   "years_in_top": 22
+  },
+  {
+   "rank": 62,
+   "name": "澪",
+   "points": 26.17,
+   "years_in_top": 17
+  },
+  {
+   "rank": 63,
+   "name": "光子",
+   "points": 26.0,
+   "years_in_top": 11
+  },
+  {
+   "rank": 64,
+   "name": "キミ",
+   "points": 26.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 65,
+   "name": "純子",
+   "points": 26.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 66,
+   "name": "心春",
+   "points": 24.94,
+   "years_in_top": 18
+  },
+  {
+   "rank": 67,
+   "name": "優奈",
+   "points": 24.24,
+   "years_in_top": 16
+  },
+  {
+   "rank": 68,
+   "name": "楓",
+   "points": 23.86,
+   "years_in_top": 24
+  },
+  {
+   "rank": 69,
+   "name": "昭子",
+   "points": 23.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 70,
+   "name": "ひなた",
+   "points": 22.74,
+   "years_in_top": 19
+  },
+  {
+   "rank": 71,
+   "name": "翠",
+   "points": 22.36,
+   "years_in_top": 5
+  },
+  {
+   "rank": 72,
+   "name": "詩",
+   "points": 22.3,
+   "years_in_top": 9
+  },
+  {
+   "rank": 73,
+   "name": "美優",
+   "points": 22.12,
+   "years_in_top": 13
+  },
+  {
+   "rank": 74,
+   "name": "貞子",
+   "points": 22.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 75,
+   "name": "沙織",
+   "points": 22.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 76,
+   "name": "照子",
+   "points": 22.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 77,
+   "name": "彩花",
+   "points": 21.84,
+   "years_in_top": 16
+  },
+  {
+   "rank": 78,
+   "name": "遥",
+   "points": 20.01,
+   "years_in_top": 13
+  },
+  {
+   "rank": 79,
+   "name": "信子",
+   "points": 20.0,
+   "years_in_top": 8
+  },
+  {
+   "rank": 80,
+   "name": "恵美",
+   "points": 20.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 81,
+   "name": "ヨシ",
+   "points": 19.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 82,
+   "name": "花音",
+   "points": 18.59,
+   "years_in_top": 21
+  },
+  {
+   "rank": 83,
+   "name": "彩乃",
+   "points": 17.99,
+   "years_in_top": 19
+  },
+  {
+   "rank": 84,
+   "name": "理恵",
+   "points": 17.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 85,
+   "name": "勝子",
+   "points": 17.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 86,
+   "name": "芳子",
+   "points": 17.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 87,
+   "name": "正子",
+   "points": 17.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 88,
+   "name": "彩香",
+   "points": 16.22,
+   "years_in_top": 7
+  },
+  {
+   "rank": 89,
+   "name": "愛莉",
+   "points": 15.19,
+   "years_in_top": 21
+  },
+  {
+   "rank": 90,
+   "name": "心愛",
+   "points": 14.73,
+   "years_in_top": 13
+  },
+  {
+   "rank": 91,
+   "name": "愛菜",
+   "points": 14.06,
+   "years_in_top": 16
+  },
+  {
+   "rank": 92,
+   "name": "琴音",
+   "points": 13.52,
+   "years_in_top": 22
+  },
+  {
+   "rank": 93,
+   "name": "花",
+   "points": 13.49,
+   "years_in_top": 16
+  },
+  {
+   "rank": 94,
+   "name": "心結",
+   "points": 13.43,
+   "years_in_top": 21
+  },
+  {
+   "rank": 95,
+   "name": "心陽",
+   "points": 13.31,
+   "years_in_top": 13
+  },
+  {
+   "rank": 96,
+   "name": "里奈",
+   "points": 13.01,
+   "years_in_top": 3
+  },
+  {
+   "rank": 97,
+   "name": "恵美子",
+   "points": 13.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 98,
+   "name": "美香",
+   "points": 13.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 99,
+   "name": "八重子",
+   "points": 13.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 100,
+   "name": "千尋",
+   "points": 12.89,
+   "years_in_top": 13
+  },
+  {
+   "rank": 101,
+   "name": "玲奈",
+   "points": 12.87,
+   "years_in_top": 18
+  },
+  {
+   "rank": 102,
+   "name": "茜",
+   "points": 12.2,
+   "years_in_top": 8
+  },
+  {
+   "rank": 103,
+   "name": "美結",
+   "points": 12.18,
+   "years_in_top": 22
+  },
+  {
+   "rank": 104,
+   "name": "絵美",
+   "points": 12.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 105,
+   "name": "芽生",
+   "points": 11.82,
+   "years_in_top": 21
+  },
+  {
+   "rank": 106,
+   "name": "菜月",
+   "points": 11.58,
+   "years_in_top": 13
+  },
+  {
+   "rank": 107,
+   "name": "優子",
+   "points": 11.0,
+   "years_in_top": 4
+  },
+  {
+   "rank": 108,
+   "name": "彩葉",
+   "points": 10.68,
+   "years_in_top": 14
+  },
+  {
+   "rank": 109,
+   "name": "桃子",
+   "points": 10.21,
+   "years_in_top": 7
+  },
+  {
+   "rank": 110,
+   "name": "敏子",
+   "points": 10.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 111,
+   "name": "紀子",
+   "points": 10.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 112,
+   "name": "莉央",
+   "points": 9.92,
+   "years_in_top": 21
+  },
+  {
+   "rank": 113,
+   "name": "杏奈",
+   "points": 9.78,
+   "years_in_top": 20
+  },
+  {
+   "rank": 114,
+   "name": "真央",
+   "points": 9.26,
+   "years_in_top": 14
+  },
+  {
+   "rank": 115,
+   "name": "優衣",
+   "points": 9.13,
+   "years_in_top": 13
+  },
+  {
+   "rank": 116,
+   "name": "フミ",
+   "points": 9.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 117,
+   "name": "きよ",
+   "points": 9.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 118,
+   "name": "柚希",
+   "points": 8.67,
+   "years_in_top": 19
+  },
+  {
+   "rank": 119,
+   "name": "茉白",
+   "points": 8.53,
+   "years_in_top": 5
+  },
+  {
+   "rank": 120,
+   "name": "心優",
+   "points": 8.05,
+   "years_in_top": 11
+  },
+  {
+   "rank": 121,
+   "name": "順子",
+   "points": 8.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 122,
+   "name": "裕美",
+   "points": 8.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 123,
+   "name": "ハナ",
+   "points": 8.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 124,
+   "name": "あかり",
+   "points": 7.91,
+   "years_in_top": 15
+  },
+  {
+   "rank": 125,
+   "name": "亜美",
+   "points": 7.71,
+   "years_in_top": 4
+  },
+  {
+   "rank": 126,
+   "name": "真由",
+   "points": 7.42,
+   "years_in_top": 2
+  },
+  {
+   "rank": 127,
+   "name": "琴葉",
+   "points": 7.11,
+   "years_in_top": 10
+  },
+  {
+   "rank": 128,
+   "name": "佳奈",
+   "points": 7.01,
+   "years_in_top": 2
+  },
+  {
+   "rank": 129,
+   "name": "莉緒",
+   "points": 7.0,
+   "years_in_top": 17
+  },
+  {
+   "rank": 130,
+   "name": "成美",
+   "points": 7.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 131,
+   "name": "乃愛",
+   "points": 6.8,
+   "years_in_top": 16
+  },
+  {
+   "rank": 132,
+   "name": "心晴",
+   "points": 6.8,
+   "years_in_top": 15
+  },
+  {
+   "rank": 133,
+   "name": "咲希",
+   "points": 6.69,
+   "years_in_top": 16
+  },
+  {
+   "rank": 134,
+   "name": "一華",
+   "points": 6.54,
+   "years_in_top": 14
+  },
+  {
+   "rank": 135,
+   "name": "紬希",
+   "points": 6.53,
+   "years_in_top": 8
+  },
+  {
+   "rank": 136,
+   "name": "菜々子",
+   "points": 6.44,
+   "years_in_top": 7
+  },
+  {
+   "rank": 137,
+   "name": "咲茉",
+   "points": 6.32,
+   "years_in_top": 7
+  },
+  {
+   "rank": 138,
+   "name": "和奏",
+   "points": 6.28,
+   "years_in_top": 15
+  },
+  {
+   "rank": 139,
+   "name": "蘭",
+   "points": 6.08,
+   "years_in_top": 14
+  },
+  {
+   "rank": 140,
+   "name": "あゆみ",
+   "points": 6.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 141,
+   "name": "浩子",
+   "points": 6.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 142,
+   "name": "百花",
+   "points": 5.93,
+   "years_in_top": 17
+  },
+  {
+   "rank": 143,
+   "name": "美空",
+   "points": 5.93,
+   "years_in_top": 13
+  },
+  {
+   "rank": 144,
+   "name": "奈々",
+   "points": 5.85,
+   "years_in_top": 12
+  },
+  {
+   "rank": 145,
+   "name": "桜",
+   "points": 5.73,
+   "years_in_top": 13
+  },
+  {
+   "rank": 146,
+   "name": "千夏",
+   "points": 5.68,
+   "years_in_top": 8
+  },
+  {
+   "rank": 147,
+   "name": "愛梨",
+   "points": 5.58,
+   "years_in_top": 12
+  },
+  {
+   "rank": 148,
+   "name": "紗菜",
+   "points": 5.5,
+   "years_in_top": 11
+  },
+  {
+   "rank": 149,
+   "name": "心菜",
+   "points": 5.49,
+   "years_in_top": 14
+  },
+  {
+   "rank": 150,
+   "name": "朱莉",
+   "points": 5.48,
+   "years_in_top": 12
+  },
+  {
+   "rank": 151,
+   "name": "一花",
+   "points": 5.45,
+   "years_in_top": 17
+  },
+  {
+   "rank": 152,
+   "name": "莉奈",
+   "points": 5.33,
+   "years_in_top": 10
+  },
+  {
+   "rank": 153,
+   "name": "凪",
+   "points": 5.32,
+   "years_in_top": 8
+  },
+  {
+   "rank": 154,
+   "name": "ひかり",
+   "points": 5.19,
+   "years_in_top": 12
+  },
+  {
+   "rank": 155,
+   "name": "結",
+   "points": 5.13,
+   "years_in_top": 16
+  },
+  {
+   "rank": 156,
+   "name": "心咲",
+   "points": 5.12,
+   "years_in_top": 9
+  },
+  {
+   "rank": 157,
+   "name": "心音",
+   "points": 5.1,
+   "years_in_top": 15
+  },
+  {
+   "rank": 158,
+   "name": "こころ",
+   "points": 5.02,
+   "years_in_top": 12
+  },
+  {
+   "rank": 159,
+   "name": "優月",
+   "points": 5.0,
+   "years_in_top": 11
+  },
+  {
+   "rank": 160,
+   "name": "友美",
+   "points": 5.0,
+   "years_in_top": 3
+  },
+  {
+   "rank": 161,
+   "name": "瞳",
+   "points": 5.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 162,
+   "name": "優菜",
+   "points": 4.94,
+   "years_in_top": 9
+  },
+  {
+   "rank": 163,
+   "name": "柚葉",
+   "points": 4.75,
+   "years_in_top": 10
+  },
+  {
+   "rank": 164,
+   "name": "和花",
+   "points": 4.6,
+   "years_in_top": 15
+  },
+  {
+   "rank": 165,
+   "name": "鈴",
+   "points": 4.6,
+   "years_in_top": 12
+  },
+  {
+   "rank": 166,
+   "name": "紗奈",
+   "points": 4.6,
+   "years_in_top": 10
+  },
+  {
+   "rank": 167,
+   "name": "桃花",
+   "points": 4.51,
+   "years_in_top": 9
+  },
+  {
+   "rank": 168,
+   "name": "華",
+   "points": 4.45,
+   "years_in_top": 12
+  },
+  {
+   "rank": 169,
+   "name": "莉愛",
+   "points": 4.28,
+   "years_in_top": 15
+  },
+  {
+   "rank": 170,
+   "name": "陽菜乃",
+   "points": 4.16,
+   "years_in_top": 11
+  },
+  {
+   "rank": 171,
+   "name": "典子",
+   "points": 4.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 172,
+   "name": "栄子",
+   "points": 4.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 173,
+   "name": "智美",
+   "points": 4.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 174,
+   "name": "直子",
+   "points": 4.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 175,
+   "name": "陽咲",
+   "points": 3.88,
+   "years_in_top": 9
+  },
+  {
+   "rank": 176,
+   "name": "ひより",
+   "points": 3.76,
+   "years_in_top": 10
+  },
+  {
+   "rank": 177,
+   "name": "ひまり",
+   "points": 3.75,
+   "years_in_top": 13
+  },
+  {
+   "rank": 178,
+   "name": "紗良",
+   "points": 3.69,
+   "years_in_top": 16
+  },
+  {
+   "rank": 179,
+   "name": "心美",
+   "points": 3.65,
+   "years_in_top": 12
+  },
+  {
+   "rank": 180,
+   "name": "すみれ",
+   "points": 3.54,
+   "years_in_top": 12
+  },
+  {
+   "rank": 181,
+   "name": "美緒",
+   "points": 3.42,
+   "years_in_top": 13
+  },
+  {
+   "rank": 182,
+   "name": "芽衣",
+   "points": 3.38,
+   "years_in_top": 11
+  },
+  {
+   "rank": 183,
+   "name": "雫",
+   "points": 3.38,
+   "years_in_top": 9
+  },
+  {
+   "rank": 184,
+   "name": "心",
+   "points": 3.18,
+   "years_in_top": 11
+  },
+  {
+   "rank": 185,
+   "name": "詩織",
+   "points": 3.16,
+   "years_in_top": 9
+  },
+  {
+   "rank": 186,
+   "name": "明莉",
+   "points": 3.14,
+   "years_in_top": 9
+  },
+  {
+   "rank": 187,
+   "name": "絢音",
+   "points": 3.08,
+   "years_in_top": 6
+  },
+  {
+   "rank": 188,
+   "name": "依茉",
+   "points": 3.06,
+   "years_in_top": 6
+  },
+  {
+   "rank": 189,
+   "name": "菜摘",
+   "points": 3.01,
+   "years_in_top": 2
+  },
+  {
+   "rank": 190,
+   "name": "きみ",
+   "points": 3.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 191,
+   "name": "啓子",
+   "points": 3.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 192,
+   "name": "孝子",
+   "points": 3.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 193,
+   "name": "めぐみ",
+   "points": 3.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 194,
+   "name": "トミ",
+   "points": 3.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 195,
+   "name": "由佳",
+   "points": 3.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 196,
+   "name": "彩夏",
+   "points": 2.84,
+   "years_in_top": 4
+  },
+  {
+   "rank": 197,
+   "name": "日和",
+   "points": 2.82,
+   "years_in_top": 12
+  },
+  {
+   "rank": 198,
+   "name": "朱里",
+   "points": 2.76,
+   "years_in_top": 11
+  },
+  {
+   "rank": 199,
+   "name": "柚月",
+   "points": 2.75,
+   "years_in_top": 9
+  },
+  {
+   "rank": 200,
+   "name": "凪咲",
+   "points": 2.73,
+   "years_in_top": 4
+  },
+  {
+   "rank": 201,
+   "name": "彩音",
+   "points": 2.56,
+   "years_in_top": 7
+  },
+  {
+   "rank": 202,
+   "name": "美海",
+   "points": 2.48,
+   "years_in_top": 7
+  },
+  {
+   "rank": 203,
+   "name": "彩羽",
+   "points": 2.47,
+   "years_in_top": 8
+  },
+  {
+   "rank": 204,
+   "name": "栞奈",
+   "points": 2.46,
+   "years_in_top": 7
+  },
+  {
+   "rank": 205,
+   "name": "風花",
+   "points": 2.44,
+   "years_in_top": 8
+  },
+  {
+   "rank": 206,
+   "name": "菫",
+   "points": 2.42,
+   "years_in_top": 8
+  },
+  {
+   "rank": 207,
+   "name": "愛茉",
+   "points": 2.38,
+   "years_in_top": 5
+  },
+  {
+   "rank": 208,
+   "name": "綾乃",
+   "points": 2.36,
+   "years_in_top": 12
+  },
+  {
+   "rank": 209,
+   "name": "里桜",
+   "points": 2.34,
+   "years_in_top": 8
+  },
+  {
+   "rank": 210,
+   "name": "光莉",
+   "points": 2.27,
+   "years_in_top": 7
+  },
+  {
+   "rank": 211,
+   "name": "はな",
+   "points": 2.24,
+   "years_in_top": 5
+  },
+  {
+   "rank": 212,
+   "name": "愛奈",
+   "points": 2.23,
+   "years_in_top": 9
+  },
+  {
+   "rank": 213,
+   "name": "菜々美",
+   "points": 2.17,
+   "years_in_top": 5
+  },
+  {
+   "rank": 214,
+   "name": "優",
+   "points": 2.16,
+   "years_in_top": 6
+  },
+  {
+   "rank": 215,
+   "name": "紬葵",
+   "points": 2.11,
+   "years_in_top": 5
+  },
+  {
+   "rank": 216,
+   "name": "結心",
+   "points": 2.08,
+   "years_in_top": 5
+  },
+  {
+   "rank": 217,
+   "name": "叶愛",
+   "points": 2.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 218,
+   "name": "はる",
+   "points": 2.0,
+   "years_in_top": 2
+  },
+  {
+   "rank": 219,
+   "name": "マサ",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 220,
+   "name": "早紀",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 221,
+   "name": "良子",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 222,
+   "name": "麻衣子",
+   "points": 2.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 223,
+   "name": "すず",
+   "points": 1.89,
+   "years_in_top": 8
+  },
+  {
+   "rank": 224,
+   "name": "怜奈",
+   "points": 1.89,
+   "years_in_top": 6
+  },
+  {
+   "rank": 225,
+   "name": "莉乃",
+   "points": 1.87,
+   "years_in_top": 6
+  },
+  {
+   "rank": 226,
+   "name": "莉桜",
+   "points": 1.85,
+   "years_in_top": 5
+  },
+  {
+   "rank": 227,
+   "name": "咲",
+   "points": 1.83,
+   "years_in_top": 11
+  },
+  {
+   "rank": 228,
+   "name": "実桜",
+   "points": 1.8,
+   "years_in_top": 7
+  },
+  {
+   "rank": 229,
+   "name": "藍",
+   "points": 1.78,
+   "years_in_top": 3
+  },
+  {
+   "rank": 230,
+   "name": "碧",
+   "points": 1.73,
+   "years_in_top": 7
+  },
+  {
+   "rank": 231,
+   "name": "優愛",
+   "points": 1.7,
+   "years_in_top": 7
+  },
+  {
+   "rank": 232,
+   "name": "春菜",
+   "points": 1.68,
+   "years_in_top": 4
+  },
+  {
+   "rank": 233,
+   "name": "陽向",
+   "points": 1.67,
+   "years_in_top": 9
+  },
+  {
+   "rank": 234,
+   "name": "美織",
+   "points": 1.65,
+   "years_in_top": 5
+  },
+  {
+   "rank": 235,
+   "name": "彩華",
+   "points": 1.62,
+   "years_in_top": 4
+  },
+  {
+   "rank": 236,
+   "name": "くるみ",
+   "points": 1.61,
+   "years_in_top": 5
+  },
+  {
+   "rank": 237,
+   "name": "唯",
+   "points": 1.59,
+   "years_in_top": 6
+  },
+  {
+   "rank": 238,
+   "name": "夏帆",
+   "points": 1.59,
+   "years_in_top": 6
+  },
+  {
+   "rank": 239,
+   "name": "萌花",
+   "points": 1.58,
+   "years_in_top": 5
+  },
+  {
+   "rank": 240,
+   "name": "優芽",
+   "points": 1.57,
+   "years_in_top": 6
+  },
+  {
+   "rank": 241,
+   "name": "寧々",
+   "points": 1.55,
+   "years_in_top": 6
+  },
+  {
+   "rank": 242,
+   "name": "絃葉",
+   "points": 1.54,
+   "years_in_top": 3
+  },
+  {
+   "rank": 243,
+   "name": "凪紗",
+   "points": 1.51,
+   "years_in_top": 5
+  },
+  {
+   "rank": 244,
+   "name": "詩乃",
+   "points": 1.48,
+   "years_in_top": 5
+  },
+  {
+   "rank": 245,
+   "name": "愛華",
+   "points": 1.47,
+   "years_in_top": 7
+  },
+  {
+   "rank": 246,
+   "name": "小春",
+   "points": 1.47,
+   "years_in_top": 6
+  },
+  {
+   "rank": 247,
+   "name": "綾音",
+   "points": 1.4,
+   "years_in_top": 4
+  },
+  {
+   "rank": 248,
+   "name": "瑠菜",
+   "points": 1.39,
+   "years_in_top": 5
+  },
+  {
+   "rank": 249,
+   "name": "音羽",
+   "points": 1.35,
+   "years_in_top": 6
+  },
+  {
+   "rank": 250,
+   "name": "希",
+   "points": 1.35,
+   "years_in_top": 5
+  },
+  {
+   "rank": 251,
+   "name": "希美",
+   "points": 1.29,
+   "years_in_top": 4
+  },
+  {
+   "rank": 252,
+   "name": "凛音",
+   "points": 1.28,
+   "years_in_top": 6
+  },
+  {
+   "rank": 253,
+   "name": "栞",
+   "points": 1.26,
+   "years_in_top": 7
+  },
+  {
+   "rank": 254,
+   "name": "ひなの",
+   "points": 1.26,
+   "years_in_top": 6
+  },
+  {
+   "rank": 255,
+   "name": "葉月",
+   "points": 1.21,
+   "years_in_top": 6
+  },
+  {
+   "rank": 256,
+   "name": "帆花",
+   "points": 1.18,
+   "years_in_top": 4
+  },
+  {
+   "rank": 257,
+   "name": "美琴",
+   "points": 1.17,
+   "years_in_top": 6
+  },
+  {
+   "rank": 258,
+   "name": "桃香",
+   "points": 1.17,
+   "years_in_top": 3
+  },
+  {
+   "rank": 259,
+   "name": "咲那",
+   "points": 1.16,
+   "years_in_top": 6
+  },
+  {
+   "rank": 260,
+   "name": "和",
+   "points": 1.15,
+   "years_in_top": 6
+  },
+  {
+   "rank": 261,
+   "name": "心花",
+   "points": 1.13,
+   "years_in_top": 5
+  },
+  {
+   "rank": 262,
+   "name": "遥香",
+   "points": 1.11,
+   "years_in_top": 6
+  },
+  {
+   "rank": 263,
+   "name": "由奈",
+   "points": 1.1,
+   "years_in_top": 3
+  },
+  {
+   "rank": 264,
+   "name": "陽愛",
+   "points": 1.09,
+   "years_in_top": 4
+  },
+  {
+   "rank": 265,
+   "name": "桜都",
+   "points": 1.09,
+   "years_in_top": 3
+  },
+  {
+   "rank": 266,
+   "name": "夏希",
+   "points": 1.07,
+   "years_in_top": 6
+  },
+  {
+   "rank": 267,
+   "name": "優希",
+   "points": 1.04,
+   "years_in_top": 3
+  },
+  {
+   "rank": 268,
+   "name": "咲奈",
+   "points": 1.03,
+   "years_in_top": 4
+  },
+  {
+   "rank": 269,
+   "name": "梨乃",
+   "points": 1.01,
+   "years_in_top": 10
+  },
+  {
+   "rank": 270,
+   "name": "晴",
+   "points": 1.0,
+   "years_in_top": 5
+  },
+  {
+   "rank": 271,
+   "name": "ゆかり",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 272,
+   "name": "君子",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 273,
+   "name": "美紀",
+   "points": 1.0,
+   "years_in_top": 1
+  },
+  {
+   "rank": 274,
+   "name": "ほのか",
+   "points": 0.99,
+   "years_in_top": 5
+  },
+  {
+   "rank": 275,
+   "name": "愛海",
+   "points": 0.98,
+   "years_in_top": 5
+  },
+  {
+   "rank": 276,
+   "name": "六花",
+   "points": 0.98,
+   "years_in_top": 4
+  },
+  {
+   "rank": 277,
+   "name": "彩心",
+   "points": 0.96,
+   "years_in_top": 6
+  },
+  {
+   "rank": 278,
+   "name": "穂香",
+   "points": 0.94,
+   "years_in_top": 3
+  },
+  {
+   "rank": 279,
+   "name": "優那",
+   "points": 0.93,
+   "years_in_top": 4
+  },
+  {
+   "rank": 280,
+   "name": "望愛",
+   "points": 0.92,
+   "years_in_top": 8
+  },
+  {
+   "rank": 281,
+   "name": "日葵",
+   "points": 0.91,
+   "years_in_top": 4
+  },
+  {
+   "rank": 282,
+   "name": "璃子",
+   "points": 0.91,
+   "years_in_top": 4
+  },
+  {
+   "rank": 283,
+   "name": "めい",
+   "points": 0.9,
+   "years_in_top": 2
+  },
+  {
+   "rank": 284,
+   "name": "茉莉",
+   "points": 0.88,
+   "years_in_top": 3
+  },
+  {
+   "rank": 285,
+   "name": "愛桜",
+   "points": 0.86,
+   "years_in_top": 3
+  },
+  {
+   "rank": 286,
+   "name": "永茉",
+   "points": 0.83,
+   "years_in_top": 3
+  },
+  {
+   "rank": 287,
+   "name": "梨花",
+   "points": 0.83,
+   "years_in_top": 2
+  },
+  {
+   "rank": 288,
+   "name": "いろは",
+   "points": 0.82,
+   "years_in_top": 5
+  },
+  {
+   "rank": 289,
+   "name": "華音",
+   "points": 0.82,
+   "years_in_top": 2
+  },
+  {
+   "rank": 290,
+   "name": "日菜",
+   "points": 0.81,
+   "years_in_top": 5
+  },
+  {
+   "rank": 291,
+   "name": "陽",
+   "points": 0.8,
+   "years_in_top": 4
+  },
+  {
+   "rank": 292,
+   "name": "璃音",
+   "points": 0.79,
+   "years_in_top": 5
+  },
+  {
+   "rank": 293,
+   "name": "愛花",
+   "points": 0.79,
+   "years_in_top": 2
+  },
+  {
+   "rank": 294,
+   "name": "美音",
+   "points": 0.78,
+   "years_in_top": 4
+  },
+  {
+   "rank": 295,
+   "name": "由依",
+   "points": 0.76,
+   "years_in_top": 6
+  },
+  {
+   "rank": 296,
+   "name": "百華",
+   "points": 0.76,
+   "years_in_top": 3
+  },
+  {
+   "rank": 297,
+   "name": "七瀬",
+   "points": 0.73,
+   "years_in_top": 3
+  },
+  {
+   "rank": 298,
+   "name": "悠月",
+   "points": 0.71,
+   "years_in_top": 2
+  },
+  {
+   "rank": 299,
+   "name": "真帆",
+   "points": 0.7,
+   "years_in_top": 5
+  },
+  {
+   "rank": 300,
+   "name": "柚菜",
+   "points": 0.7,
+   "years_in_top": 2
+  },
+  {
+   "rank": 301,
+   "name": "暖",
+   "points": 0.7,
+   "years_in_top": 1
+  },
+  {
+   "rank": 302,
+   "name": "優羽",
+   "points": 0.69,
+   "years_in_top": 2
+  },
+  {
+   "rank": 303,
+   "name": "柚乃",
+   "points": 0.68,
+   "years_in_top": 5
+  },
+  {
+   "rank": 304,
+   "name": "紗凪",
+   "points": 0.68,
+   "years_in_top": 2
+  },
+  {
+   "rank": 305,
+   "name": "椿",
+   "points": 0.66,
+   "years_in_top": 3
+  },
+  {
+   "rank": 306,
+   "name": "奏",
+   "points": 0.65,
+   "years_in_top": 5
+  },
+  {
+   "rank": 307,
+   "name": "真緒",
+   "points": 0.65,
+   "years_in_top": 3
+  },
+  {
+   "rank": 308,
+   "name": "双葉",
+   "points": 0.65,
+   "years_in_top": 2
+  },
+  {
+   "rank": 309,
+   "name": "優香",
+   "points": 0.64,
+   "years_in_top": 3
+  },
+  {
+   "rank": 310,
+   "name": "優里",
+   "points": 0.64,
+   "years_in_top": 2
+  },
+  {
+   "rank": 311,
+   "name": "結羽",
+   "points": 0.64,
+   "years_in_top": 2
+  },
+  {
+   "rank": 312,
+   "name": "光",
+   "points": 0.61,
+   "years_in_top": 4
+  },
+  {
+   "rank": 313,
+   "name": "陽彩",
+   "points": 0.61,
+   "years_in_top": 4
+  },
+  {
+   "rank": 314,
+   "name": "涼葉",
+   "points": 0.61,
+   "years_in_top": 2
+  },
+  {
+   "rank": 315,
+   "name": "彩愛",
+   "points": 0.6,
+   "years_in_top": 4
+  },
+  {
+   "rank": 316,
+   "name": "遥菜",
+   "points": 0.6,
+   "years_in_top": 4
+  },
+  {
+   "rank": 317,
+   "name": "芽郁",
+   "points": 0.6,
+   "years_in_top": 2
+  },
+  {
+   "rank": 318,
+   "name": "悠",
+   "points": 0.59,
+   "years_in_top": 3
+  },
+  {
+   "rank": 319,
+   "name": "そら",
+   "points": 0.59,
+   "years_in_top": 2
+  },
+  {
+   "rank": 320,
+   "name": "紗希",
+   "points": 0.59,
+   "years_in_top": 2
+  },
+  {
+   "rank": 321,
+   "name": "愛唯",
+   "points": 0.59,
+   "years_in_top": 1
+  },
+  {
+   "rank": 322,
+   "name": "悠乃",
+   "points": 0.58,
+   "years_in_top": 5
+  },
+  {
+   "rank": 323,
+   "name": "琉愛",
+   "points": 0.58,
+   "years_in_top": 3
+  },
+  {
+   "rank": 324,
+   "name": "夢",
+   "points": 0.58,
+   "years_in_top": 1
+  },
+  {
+   "rank": 325,
+   "name": "奈央",
+   "points": 0.57,
+   "years_in_top": 6
+  },
+  {
+   "rank": 326,
+   "name": "桜叶",
+   "points": 0.57,
+   "years_in_top": 1
+  },
+  {
+   "rank": 327,
+   "name": "紬生",
+   "points": 0.56,
+   "years_in_top": 2
+  },
+  {
+   "rank": 328,
+   "name": "柚奈",
+   "points": 0.55,
+   "years_in_top": 5
+  },
+  {
+   "rank": 329,
+   "name": "結香",
+   "points": 0.53,
+   "years_in_top": 6
+  },
+  {
+   "rank": 330,
+   "name": "花菜",
+   "points": 0.53,
+   "years_in_top": 3
+  },
+  {
+   "rank": 331,
+   "name": "莉心",
+   "points": 0.52,
+   "years_in_top": 2
+  },
+  {
+   "rank": 332,
+   "name": "結音",
+   "points": 0.51,
+   "years_in_top": 4
+  },
+  {
+   "rank": 333,
+   "name": "葵衣",
+   "points": 0.51,
+   "years_in_top": 3
+  },
+  {
+   "rank": 334,
+   "name": "咲凪",
+   "points": 0.51,
+   "years_in_top": 2
+  },
+  {
+   "rank": 335,
+   "name": "志歩",
+   "points": 0.51,
+   "years_in_top": 1
+  },
+  {
+   "rank": 336,
+   "name": "茉子",
+   "points": 0.51,
+   "years_in_top": 1
+  },
+  {
+   "rank": 337,
+   "name": "香帆",
+   "points": 0.51,
+   "years_in_top": 1
+  },
+  {
+   "rank": 338,
+   "name": "依采",
+   "points": 0.5,
+   "years_in_top": 3
+  },
+  {
+   "rank": 339,
+   "name": "玲菜",
+   "points": 0.5,
+   "years_in_top": 3
+  },
+  {
+   "rank": 340,
+   "name": "のどか",
+   "points": 0.49,
+   "years_in_top": 1
+  },
+  {
+   "rank": 341,
+   "name": "紗那",
+   "points": 0.48,
+   "years_in_top": 3
+  },
+  {
+   "rank": 342,
+   "name": "晴香",
+   "points": 0.47,
+   "years_in_top": 1
+  },
+  {
+   "rank": 343,
+   "name": "愛実",
+   "points": 0.46,
+   "years_in_top": 3
+  },
+  {
+   "rank": 344,
+   "name": "つむぎ",
+   "points": 0.46,
+   "years_in_top": 2
+  },
+  {
+   "rank": 345,
+   "name": "あおい",
+   "points": 0.45,
+   "years_in_top": 3
+  },
+  {
+   "rank": 346,
+   "name": "文乃",
+   "points": 0.45,
+   "years_in_top": 2
+  },
+  {
+   "rank": 347,
+   "name": "愛理",
+   "points": 0.44,
+   "years_in_top": 4
+  },
+  {
+   "rank": 348,
+   "name": "寧音",
+   "points": 0.44,
+   "years_in_top": 3
+  },
+  {
+   "rank": 349,
+   "name": "渚",
+   "points": 0.44,
+   "years_in_top": 3
+  },
+  {
+   "rank": 350,
+   "name": "結子",
+   "points": 0.44,
+   "years_in_top": 2
+  },
+  {
+   "rank": 351,
+   "name": "莉帆",
+   "points": 0.44,
+   "years_in_top": 2
+  },
+  {
+   "rank": 352,
+   "name": "瑞希",
+   "points": 0.43,
+   "years_in_top": 4
+  },
+  {
+   "rank": 353,
+   "name": "琴",
+   "points": 0.43,
+   "years_in_top": 1
+  },
+  {
+   "rank": 354,
+   "name": "美晴",
+   "points": 0.43,
+   "years_in_top": 1
+  },
+  {
+   "rank": 355,
+   "name": "蒼依",
+   "points": 0.42,
+   "years_in_top": 4
+  },
+  {
+   "rank": 356,
+   "name": "楓花",
+   "points": 0.42,
+   "years_in_top": 2
+  },
+  {
+   "rank": 357,
+   "name": "唯愛",
+   "points": 0.41,
+   "years_in_top": 4
+  },
+  {
+   "rank": 358,
+   "name": "萌愛",
+   "points": 0.41,
+   "years_in_top": 1
+  },
+  {
+   "rank": 359,
+   "name": "麻央",
+   "points": 0.4,
+   "years_in_top": 2
+  },
+  {
+   "rank": 360,
+   "name": "綾香",
+   "points": 0.4,
+   "years_in_top": 1
+  },
+  {
+   "rank": 361,
+   "name": "瑠奈",
+   "points": 0.39,
+   "years_in_top": 5
+  },
+  {
+   "rank": 362,
+   "name": "こはる",
+   "points": 0.39,
+   "years_in_top": 4
+  },
+  {
+   "rank": 363,
+   "name": "千晴",
+   "points": 0.36,
+   "years_in_top": 4
+  },
+  {
+   "rank": 364,
+   "name": "真奈",
+   "points": 0.36,
+   "years_in_top": 2
+  },
+  {
+   "rank": 365,
+   "name": "若菜",
+   "points": 0.36,
+   "years_in_top": 2
+  },
+  {
+   "rank": 366,
+   "name": "柚花",
+   "points": 0.35,
+   "years_in_top": 4
+  },
+  {
+   "rank": 367,
+   "name": "向日葵",
+   "points": 0.35,
+   "years_in_top": 3
+  },
+  {
+   "rank": 368,
+   "name": "結葵",
+   "points": 0.35,
+   "years_in_top": 3
+  },
+  {
+   "rank": 369,
+   "name": "もも",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 370,
+   "name": "晴菜",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 371,
+   "name": "桃華",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 372,
+   "name": "理子",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 373,
+   "name": "聖奈",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 374,
+   "name": "陽菜子",
+   "points": 0.35,
+   "years_in_top": 1
+  },
+  {
+   "rank": 375,
+   "name": "心桜",
+   "points": 0.34,
+   "years_in_top": 2
+  },
+  {
+   "rank": 376,
+   "name": "花梨",
+   "points": 0.34,
+   "years_in_top": 2
+  },
+  {
+   "rank": 377,
+   "name": "唯花",
+   "points": 0.33,
+   "years_in_top": 3
+  },
+  {
+   "rank": 378,
+   "name": "乙葉",
+   "points": 0.33,
+   "years_in_top": 1
+  },
+  {
+   "rank": 379,
+   "name": "由芽",
+   "points": 0.33,
+   "years_in_top": 1
+  },
+  {
+   "rank": 380,
+   "name": "瑚都",
+   "points": 0.32,
+   "years_in_top": 2
+  },
+  {
+   "rank": 381,
+   "name": "雅",
+   "points": 0.32,
+   "years_in_top": 2
+  },
+  {
+   "rank": 382,
+   "name": "唯乃",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 383,
+   "name": "夏芽",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 384,
+   "name": "律花",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 385,
+   "name": "心都",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 386,
+   "name": "椛",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 387,
+   "name": "絃",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 388,
+   "name": "陽依",
+   "points": 0.31,
+   "years_in_top": 1
+  },
+  {
+   "rank": 389,
+   "name": "春花",
+   "points": 0.3,
+   "years_in_top": 3
+  },
+  {
+   "rank": 390,
+   "name": "凛花",
+   "points": 0.29,
+   "years_in_top": 2
+  },
+  {
+   "rank": 391,
+   "name": "穂乃花",
+   "points": 0.29,
+   "years_in_top": 2
+  },
+  {
+   "rank": 392,
+   "name": "莉菜",
+   "points": 0.28,
+   "years_in_top": 3
+  },
+  {
+   "rank": 393,
+   "name": "希帆",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 394,
+   "name": "希愛",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 395,
+   "name": "柚羽",
+   "points": 0.28,
+   "years_in_top": 2
+  },
+  {
+   "rank": 396,
+   "name": "千愛",
+   "points": 0.28,
+   "years_in_top": 1
+  },
+  {
+   "rank": 397,
+   "name": "美玲",
+   "points": 0.28,
+   "years_in_top": 1
+  },
+  {
+   "rank": 398,
+   "name": "莉音",
+   "points": 0.28,
+   "years_in_top": 1
+  },
+  {
+   "rank": 399,
+   "name": "萌々香",
+   "points": 0.27,
+   "years_in_top": 2
+  },
+  {
+   "rank": 400,
+   "name": "しおり",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 401,
+   "name": "彩未",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 402,
+   "name": "珠莉",
+   "points": 0.27,
+   "years_in_top": 1
+  },
+  {
+   "rank": 403,
+   "name": "桜子",
+   "points": 0.26,
+   "years_in_top": 4
+  },
+  {
+   "rank": 404,
+   "name": "朱音",
+   "points": 0.26,
+   "years_in_top": 2
+  },
+  {
+   "rank": 405,
+   "name": "舞桜",
+   "points": 0.26,
+   "years_in_top": 2
+  },
+  {
+   "rank": 406,
+   "name": "光希",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 407,
+   "name": "杏樹",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 408,
+   "name": "桃音",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 409,
+   "name": "璃桜",
+   "points": 0.26,
+   "years_in_top": 1
+  },
+  {
+   "rank": 410,
+   "name": "結花",
+   "points": 0.25,
+   "years_in_top": 6
+  },
+  {
+   "rank": 411,
+   "name": "ゆい",
+   "points": 0.25,
+   "years_in_top": 1
+  },
+  {
+   "rank": 412,
+   "name": "詩音",
+   "points": 0.25,
+   "years_in_top": 1
+  },
+  {
+   "rank": 413,
+   "name": "悠花",
+   "points": 0.24,
+   "years_in_top": 2
+  },
+  {
+   "rank": 414,
+   "name": "杏菜",
+   "points": 0.23,
+   "years_in_top": 4
+  },
+  {
+   "rank": 415,
+   "name": "未羽",
+   "points": 0.23,
+   "years_in_top": 1
+  },
+  {
+   "rank": 416,
+   "name": "美玖",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 417,
+   "name": "萌香",
+   "points": 0.22,
+   "years_in_top": 1
+  },
+  {
+   "rank": 418,
+   "name": "結奈",
+   "points": 0.21,
+   "years_in_top": 4
+  },
+  {
+   "rank": 419,
+   "name": "咲月",
+   "points": 0.21,
+   "years_in_top": 3
+  },
+  {
+   "rank": 420,
+   "name": "はるか",
+   "points": 0.21,
+   "years_in_top": 2
+  },
+  {
+   "rank": 421,
+   "name": "天音",
+   "points": 0.21,
+   "years_in_top": 2
+  },
+  {
+   "rank": 422,
+   "name": "結乃",
+   "points": 0.21,
+   "years_in_top": 2
+  },
+  {
+   "rank": 423,
+   "name": "羽菜",
+   "points": 0.21,
+   "years_in_top": 2
+  },
+  {
+   "rank": 424,
+   "name": "陽香",
+   "points": 0.21,
+   "years_in_top": 2
+  },
+  {
+   "rank": 425,
+   "name": "咲花",
+   "points": 0.2,
+   "years_in_top": 5
+  },
+  {
+   "rank": 426,
+   "name": "菜々",
+   "points": 0.2,
+   "years_in_top": 3
+  },
+  {
+   "rank": 427,
+   "name": "麗",
+   "points": 0.2,
+   "years_in_top": 3
+  },
+  {
+   "rank": 428,
+   "name": "咲愛",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 429,
+   "name": "心葉",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 430,
+   "name": "恵茉",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 431,
+   "name": "愛香",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 432,
+   "name": "美来",
+   "points": 0.2,
+   "years_in_top": 1
+  },
+  {
+   "rank": 433,
+   "name": "咲来",
+   "points": 0.19,
+   "years_in_top": 4
+  },
+  {
+   "rank": 434,
+   "name": "いちか",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 435,
+   "name": "姫菜",
+   "points": 0.19,
+   "years_in_top": 2
+  },
+  {
+   "rank": 436,
+   "name": "心遥",
+   "points": 0.18,
+   "years_in_top": 2
+  },
+  {
+   "rank": 437,
+   "name": "未桜",
+   "points": 0.18,
+   "years_in_top": 2
+  },
+  {
+   "rank": 438,
+   "name": "向葵",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 439,
+   "name": "帆夏",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 440,
+   "name": "未來",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 441,
+   "name": "瑠南",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 442,
+   "name": "紗愛",
+   "points": 0.18,
+   "years_in_top": 1
+  },
+  {
+   "rank": 443,
+   "name": "笑愛",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 444,
+   "name": "結望",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 445,
+   "name": "茉優",
+   "points": 0.16,
+   "years_in_top": 1
+  },
+  {
+   "rank": 446,
+   "name": "一葉",
+   "points": 0.1,
+   "years_in_top": 1
+  },
+  {
+   "rank": 447,
+   "name": "瑠花",
+   "points": 0.06,
+   "years_in_top": 6
+  },
+  {
+   "rank": 448,
+   "name": "仁菜",
+   "points": 0.04,
+   "years_in_top": 4
+  },
+  {
+   "rank": 449,
+   "name": "雪乃",
+   "points": 0.04,
+   "years_in_top": 4
+  },
+  {
+   "rank": 450,
+   "name": "明里",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 451,
+   "name": "玲",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 452,
+   "name": "結凪",
+   "points": 0.03,
+   "years_in_top": 3
+  },
+  {
+   "rank": 453,
+   "name": "えま",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 454,
+   "name": "みずき",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 455,
+   "name": "充希",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 456,
+   "name": "凛桜",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 457,
+   "name": "凪桜",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 458,
+   "name": "友菜",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 459,
+   "name": "咲耶",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 460,
+   "name": "夏音",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 461,
+   "name": "奏音",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 462,
+   "name": "心寧",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 463,
+   "name": "心海",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 464,
+   "name": "志帆",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 465,
+   "name": "愛結",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 466,
+   "name": "杏莉",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 467,
+   "name": "梓",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 468,
+   "name": "理央",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 469,
+   "name": "瑛菜",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 470,
+   "name": "真優",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 471,
+   "name": "美波",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 472,
+   "name": "美陽",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 473,
+   "name": "茉央",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 474,
+   "name": "菜乃",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 475,
+   "name": "菜央",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 476,
+   "name": "萌衣",
+   "points": 0.02,
+   "years_in_top": 2
+  },
+  {
+   "rank": 477,
+   "name": "にこ",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 478,
+   "name": "ひな",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 479,
+   "name": "まお",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 480,
+   "name": "みう",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 481,
+   "name": "みなみ",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 482,
+   "name": "みのり",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 483,
+   "name": "りん",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 484,
+   "name": "優亜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 485,
+   "name": "優妃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 486,
+   "name": "凪沙",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 487,
+   "name": "凪葵",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 488,
+   "name": "千紗",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 489,
+   "name": "叶夢",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 490,
+   "name": "和心",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 491,
+   "name": "咲桜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 492,
+   "name": "咲空",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 493,
+   "name": "咲菜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 494,
+   "name": "唯華",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 495,
+   "name": "夏妃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 496,
+   "name": "夢叶",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 497,
+   "name": "奈々美",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 498,
+   "name": "奏愛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 499,
+   "name": "妃那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 500,
+   "name": "実咲",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 501,
+   "name": "寧",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 502,
+   "name": "希実",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 503,
+   "name": "彩希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 504,
+   "name": "彩晴",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 505,
+   "name": "彩月",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 506,
+   "name": "彩菜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 507,
+   "name": "彩葵",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 508,
+   "name": "心暖",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 509,
+   "name": "心絆",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 510,
+   "name": "心羽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 511,
+   "name": "心那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 512,
+   "name": "怜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 513,
+   "name": "悠愛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 514,
+   "name": "想乃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 515,
+   "name": "愛乃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 516,
+   "name": "愛佳",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 517,
+   "name": "愛依",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 518,
+   "name": "新菜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 519,
+   "name": "日向",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 520,
+   "name": "星那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 521,
+   "name": "春",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 522,
+   "name": "春香",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 523,
+   "name": "杏珠",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 524,
+   "name": "柚",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 525,
+   "name": "柚咲",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 526,
+   "name": "柚子",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 527,
+   "name": "柚葵",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 528,
+   "name": "栞那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 529,
+   "name": "桃佳",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 530,
+   "name": "桃奈",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 531,
+   "name": "梛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 532,
+   "name": "梨央",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 533,
+   "name": "梨桜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 534,
+   "name": "楓乃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 535,
+   "name": "楓夏",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 536,
+   "name": "楓果",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 537,
+   "name": "樹里",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 538,
+   "name": "歩",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 539,
+   "name": "涼香",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 540,
+   "name": "澪奈",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 541,
+   "name": "珠希",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 542,
+   "name": "珠愛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 543,
+   "name": "琴美",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 544,
+   "name": "琴羽",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 545,
+   "name": "瑞稀",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 546,
+   "name": "瑠夏",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 547,
+   "name": "瑠愛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 548,
+   "name": "瑠璃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 549,
+   "name": "瑠那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 550,
+   "name": "璃乃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 551,
+   "name": "環那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 552,
+   "name": "由衣",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 553,
+   "name": "真愛",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 554,
+   "name": "真菜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 555,
+   "name": "真衣",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 556,
+   "name": "穂花",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 557,
+   "name": "笑茉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 558,
+   "name": "絃巴",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 559,
+   "name": "結唯",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 560,
+   "name": "結彩",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 561,
+   "name": "結莉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 562,
+   "name": "結華",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 563,
+   "name": "結那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 564,
+   "name": "美姫",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 565,
+   "name": "美心",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 566,
+   "name": "美憂",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 567,
+   "name": "美里",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 568,
+   "name": "羽那",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 569,
+   "name": "翠唯",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 570,
+   "name": "翼",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 571,
+   "name": "胡桃",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 572,
+   "name": "花帆",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 573,
+   "name": "花歩",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 574,
+   "name": "花蓮",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 575,
+   "name": "花鈴",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 576,
+   "name": "苺花",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 577,
+   "name": "菫花",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 578,
+   "name": "華恋",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 579,
+   "name": "萌恵",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 580,
+   "name": "萌生",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 581,
+   "name": "萌華",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 582,
+   "name": "葵唯",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 583,
+   "name": "虹心",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 584,
+   "name": "詩葉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 585,
+   "name": "那奈",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 586,
+   "name": "里咲",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 587,
+   "name": "里彩",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 588,
+   "name": "里菜",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 589,
+   "name": "鈴音",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 590,
+   "name": "陽和",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 591,
+   "name": "陽花",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 592,
+   "name": "陽茉梨",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 593,
+   "name": "陽莉",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 594,
+   "name": "雪穂",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 595,
+   "name": "青空",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 596,
+   "name": "香歩",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 597,
+   "name": "麗奈",
+   "points": 0.01,
+   "years_in_top": 1
+  },
+  {
+   "rank": 598,
+   "name": "麦",
+   "points": 0.01,
+   "years_in_top": 1
+  }
+ ]
+}
