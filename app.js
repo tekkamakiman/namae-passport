@@ -165,8 +165,8 @@ function init() {
       var path = facePath(country, sex, idx);
       // 公開版（GitHub Pages）は顔を Base64 テキスト (NNN.b64) で配信する。
       // まず .b64 を試し、無ければ通常の JPEG を読みに行く。
-      return fetch(path + '.b64').then(function (r) {
-        if (!r.ok) throw new Error(path + '.b64 -> ' + r.status);
+      return fetch(path.replace(/\.jpg$/, '.b64')).then(function (r) {
+        if (!r.ok) throw new Error('face b64 -> ' + r.status);
         return r.text();
       }).then(function (b64) {
         return { dataUri: 'data:image/jpeg;base64,' + b64.trim(), path: path, index: idx };
