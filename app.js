@@ -12,6 +12,8 @@ var COUNTRIES = {
 };
 var COUNTRY_ORDER = ['jp', 'us', 'uk', 'fr', 'cn', 'kr'];
 
+var SITE_URL = 'https://tekkamakiman.github.io/namae-passport/';
+
 var SERIF = "'Playfair Display','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho',Georgia,'Times New Roman',serif";
 var SANS = "'Helvetica Neue',Helvetica,Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans SC','Noto Sans KR',sans-serif";
 var GOLD = '#D9C7A0';
@@ -40,9 +42,10 @@ var I18N = {
     sexLabel: '性別', sexMale: '男', sexFemale: '女',
     countryLabel: '変換先の国', convertBtn: '変換する',
     cardPlaceholder: 'ここにパスポート風カードが出ます',
-    rerollBtn: '珍しい名前を再抽選', shareBtn: '画像を保存', downloadBtn: 'PNGをダウンロード',
+    rerollBtn: '珍しい名前を再抽選', saveBtn: '画像を保存',
+    shareXBtn: 'Xでシェア', shareThreadsBtn: 'Threadsでシェア', shareLineBtn: 'LINEでシェア',
     saveHint: '画像を長押しして「写真に追加」してください', saveClose: '閉じる',
-    shareTitle: 'わたしの外国版の名前',
+    snsText: function (origName, countryName, fullName) { return origName + '、' + countryName + 'だと『' + fullName + '』になるらしい。名前の人気順位そのままで変換するジョークサイト。あなたの名前だとどうなる？'; },
     msgNeedBoth: '苗字と下の名前の両方を入れてください。',
     msgNotReady: '日本側データがまだ届いていないので変換できません。',
     msgLoadFailed: '変換先データの読み込みに失敗しました。',
@@ -87,9 +90,10 @@ var I18N = {
     sexLabel: 'Sex', sexMale: 'Male', sexFemale: 'Female',
     countryLabel: 'Destination country', convertBtn: 'Convert',
     cardPlaceholder: 'Your passport-style card will appear here',
-    rerollBtn: 'Re-roll rare names', shareBtn: 'Save image', downloadBtn: 'Download PNG',
+    rerollBtn: 'Re-roll rare names', saveBtn: 'Save image',
+    shareXBtn: 'Share on X', shareThreadsBtn: 'Share on Threads', shareLineBtn: 'Share on LINE',
     saveHint: 'Long-press the image and choose "Add to Photos"', saveClose: 'Close',
-    shareTitle: 'My name, foreign edition',
+    snsText: function (origName, countryName, fullName) { return 'The ' + countryName + ' version of my name (' + origName + ') is apparently "' + fullName + '". This joke site converts your name by its exact popularity rank. What would yours be?'; },
     msgNeedBoth: 'Please enter both your family name and given name.',
     msgNotReady: 'The Japanese data has not loaded yet, so conversion is unavailable.',
     msgLoadFailed: 'Failed to load the destination data.',
@@ -134,9 +138,10 @@ var I18N = {
     sexLabel: 'Sexe', sexMale: 'Homme', sexFemale: 'Femme',
     countryLabel: 'Pays de destination', convertBtn: 'Convertir',
     cardPlaceholder: 'Votre carte façon passeport apparaîtra ici',
-    rerollBtn: 'Relancer les noms rares', shareBtn: "Enregistrer l'image", downloadBtn: 'Télécharger le PNG',
+    rerollBtn: 'Relancer les noms rares', saveBtn: "Enregistrer l'image",
+    shareXBtn: 'Partager sur X', shareThreadsBtn: 'Partager sur Threads', shareLineBtn: 'Partager sur LINE',
     saveHint: 'Appuyez longuement sur l’image, puis choisissez « Ajouter à Photos »', saveClose: 'Fermer',
-    shareTitle: 'Mon nom en version étrangère',
+    snsText: function (origName, countryName, fullName) { return 'Apparemment, ' + origName + ' deviendrait « ' + fullName + ' » (' + countryName + '). Un site décalé qui convertit les noms selon leur rang exact de popularité. Et vous, ça donnerait quoi ?'; },
     msgNeedBoth: 'Veuillez saisir votre nom et votre prénom.',
     msgNotReady: 'Les données japonaises ne sont pas encore chargées.',
     msgLoadFailed: 'Échec du chargement des données du pays choisi.',
@@ -181,9 +186,10 @@ var I18N = {
     sexLabel: '性别', sexMale: '男', sexFemale: '女',
     countryLabel: '目的地国家', convertBtn: '转换',
     cardPlaceholder: '护照风格卡片将显示在这里',
-    rerollBtn: '重新抽取稀有名字', shareBtn: '保存图片', downloadBtn: '下载 PNG',
+    rerollBtn: '重新抽取稀有名字', saveBtn: '保存图片',
+    shareXBtn: '在 X 上分享', shareThreadsBtn: '在 Threads 上分享', shareLineBtn: '在 LINE 上分享',
     saveHint: '长按图片，选择「添加到照片」', saveClose: '关闭',
-    shareTitle: '我的外国版名字',
+    snsText: function (origName, countryName, fullName) { return '听说' + origName + '换成' + countryName + '版，就会变成"' + fullName + '"。一个按名字人气排名原样转换的搞笑网站。你的名字会变成什么？'; },
     msgNeedBoth: '请输入姓氏和名字。',
     msgNotReady: '日本数据尚未加载，无法转换。',
     msgLoadFailed: '目的地数据加载失败。',
@@ -228,9 +234,10 @@ var I18N = {
     sexLabel: '성별', sexMale: '남성', sexFemale: '여성',
     countryLabel: '변환할 국가', convertBtn: '변환하기',
     cardPlaceholder: '여권 스타일 카드가 여기에 표시됩니다',
-    rerollBtn: '희귀 이름 다시 뽑기', shareBtn: '이미지 저장', downloadBtn: 'PNG 다운로드',
+    rerollBtn: '희귀 이름 다시 뽑기', saveBtn: '이미지 저장',
+    shareXBtn: 'X에 공유', shareThreadsBtn: 'Threads에 공유', shareLineBtn: 'LINE에 공유',
     saveHint: '이미지를 길게 눌러 "사진에 추가"를 선택하세요', saveClose: '닫기',
-    shareTitle: '내 이름 외국 버전',
+    snsText: function (origName, countryName, fullName) { return origName + ', ' + countryName + ' 버전으로는 "' + fullName + '"가 된대요. 이름 인기 순위를 그대로 바꿔주는 조크 사이트. 당신의 이름은 어떻게 바뀔까요?'; },
     msgNeedBoth: '성과 이름을 모두 입력해 주세요.',
     msgNotReady: '일본 데이터가 아직 로드되지 않아 변환할 수 없습니다.',
     msgLoadFailed: '목적지 데이터를 불러오지 못했습니다.',
@@ -327,8 +334,38 @@ function pickFaceIndex(count, rng) {
   return 1 + (Math.floor(r * n) % n);
 }
 
+/* ---------- SNSシェア文・URL（純粋関数） ---------- */
+// シェア文に使う変換後フルネーム（カード表示に合わせ、西洋圏は姓→名・大文字、中韓日は姓＋名を連結）
+function shareFullName(r) {
+  if (COUNTRIES[r.country].order === 'givenFirst') {
+    return (r.surnameOut.name + ' ' + r.givenOut.name).toUpperCase();
+  }
+  return r.surnameOut.name + r.givenOut.name;
+}
+
+function snsTextFor(lang, r) {
+  var t = I18N[lang] || I18N.ja;
+  var names = COUNTRY_NAMES[lang] || COUNTRY_NAMES.ja;
+  return t.snsText(r.surnameIn + r.givenIn, names[r.country], shareFullName(r));
+}
+
+function snsShareUrl(sns, lang, r) {
+  var text = snsTextFor(lang, r);
+  if (sns === 'x') {
+    // ハッシュタグを文末に置くため、URLまで含めた全文を text に入れる
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' ' + SITE_URL + ' #世界名前変換局');
+  }
+  if (sns === 'threads') {
+    return 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text + '\n' + SITE_URL);
+  }
+  if (sns === 'line') {
+    return 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(SITE_URL) + '&text=' + encodeURIComponent(text);
+  }
+  return null;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { COUNTRIES: COUNTRIES, COUNTRY_ORDER: COUNTRY_ORDER, I18N: I18N, COUNTRY_NAMES: COUNTRY_NAMES, buildRankMap: buildRankMap, rarePool: rarePool, pickRandom: pickRandom, convertPart: convertPart, FACE_POOL_SIZE: FACE_POOL_SIZE, faceFileName: faceFileName, facePath: facePath, pickFaceIndex: pickFaceIndex };
+  module.exports = { COUNTRIES: COUNTRIES, COUNTRY_ORDER: COUNTRY_ORDER, I18N: I18N, COUNTRY_NAMES: COUNTRY_NAMES, buildRankMap: buildRankMap, rarePool: rarePool, pickRandom: pickRandom, convertPart: convertPart, FACE_POOL_SIZE: FACE_POOL_SIZE, faceFileName: faceFileName, facePath: facePath, pickFaceIndex: pickFaceIndex, SITE_URL: SITE_URL, shareFullName: shareFullName, snsTextFor: snsTextFor, snsShareUrl: snsShareUrl };
 }
 
 /* ---------- ブラウザ側 ---------- */
@@ -357,8 +394,10 @@ function init() {
   var statusEl = $('dataStatus');
   var convertBtn = $('convertBtn');
   var rerollBtn = $('rerollBtn');
-  var shareBtn = $('shareBtn');
-  var downloadBtn = $('downloadBtn');
+  var saveBtn = $('saveBtn');
+  var shareXBtn = $('shareXBtn');
+  var shareThreadsBtn = $('shareThreadsBtn');
+  var shareLineBtn = $('shareLineBtn');
   var saveModal = $('saveModal');
   var saveModalImg = $('saveModalImg');
   var saveModalText = $('saveModalText');
@@ -413,8 +452,10 @@ function init() {
     convertBtn.textContent = t.convertBtn;
     setText('cardPlaceholder', t.cardPlaceholder);
     rerollBtn.textContent = t.rerollBtn;
-    shareBtn.textContent = t.shareBtn;
-    downloadBtn.textContent = t.downloadBtn;
+    saveBtn.textContent = t.saveBtn;
+    if (shareXBtn) shareXBtn.textContent = t.shareXBtn;
+    if (shareThreadsBtn) shareThreadsBtn.textContent = t.shareThreadsBtn;
+    if (shareLineBtn) shareLineBtn.textContent = t.shareLineBtn;
     setText('saveModalText', t.saveHint);
     setText('saveModalClose', t.saveClose);
     setText('aboutTitle', t.aboutTitle);
@@ -971,11 +1012,6 @@ function init() {
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
-  downloadBtn.addEventListener('click', function () {
-    cardToPngBlob().then(downloadBlob)
-      .catch(function () { msgEl.textContent = T().msgPngFailed; });
-  });
-
   /* スマート保存: 共有シート → iOSモーダル → ダウンロード の順に振り分け */
   function isIOS() {
     var ua = navigator.userAgent || '';
@@ -1006,11 +1042,11 @@ function init() {
     });
   }
 
-  shareBtn.addEventListener('click', function () {
+  saveBtn.addEventListener('click', function () {
     cardToPngBlob().then(function (b) {
       var file = new File([b], fileName(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: T().shareTitle }).catch(function () {});
+        navigator.share({ files: [file], title: T().h1 }).catch(function () {});
       } else if (isIOS()) {
         openSaveModal(b);
       } else {
@@ -1018,6 +1054,16 @@ function init() {
       }
     }).catch(function () { msgEl.textContent = T().msgPngFailed; });
   });
+
+  /* SNS別シェア: 各サービスの投稿画面を新しいタブで開く */
+  function openSns(sns) {
+    if (!state.lastResult) return;
+    var url = snsShareUrl(sns, state.uiLang, state.lastResult);
+    if (url) window.open(url, '_blank', 'noopener');
+  }
+  if (shareXBtn) shareXBtn.addEventListener('click', function () { openSns('x'); });
+  if (shareThreadsBtn) shareThreadsBtn.addEventListener('click', function () { openSns('threads'); });
+  if (shareLineBtn) shareLineBtn.addEventListener('click', function () { openSns('line'); });
 
   applyLang(state.uiLang);
 }
