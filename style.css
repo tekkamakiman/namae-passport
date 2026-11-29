@@ -133,3 +133,33 @@ button.secondary { background: #fff; color: var(--sky-dark); font-size: 14px; }
   .site-header h1 { font-size: 25px; }
   .form { padding: 16px; }
 }
+
+/* 言語セレクタ */
+.lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.lang-bar select {
+  font-size: 14px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+
+/* 変換の根拠テキスト（カード外・カードの下に表示） */
+.basis-text {
+  margin: 10px auto 0;
+  max-width: 640px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+}
+.basis-text p { margin: 2px 0; }

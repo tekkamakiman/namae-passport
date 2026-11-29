@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>世界名前変換局｜あなたの名前、外国だと何位の名前？</title>
 <meta name="description" content="自分の名前を入れると、人気順位をもとに「他の国だとどういう名前か」が分かるジョークサイト。苗字も下の名前も順位で変換します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
-  <h1>世界名前変換局</h1>
-  <p class="tagline">あなたの名前、外国だと「何位の名前」？<br>
+  <div class="lang-bar">
+    <label for="langSelect"><span id="langLabel">言語</span></label>
+    <select id="langSelect">
+      <option value="ja" selected>日本語</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="zh">简体中文</option>
+      <option value="ko">한국어</option>
+    </select>
+  </div>
+  <h1 id="siteTitle">世界名前変換局</h1>
+  <p class="tagline" id="tagline">あなたの名前、外国だと「何位の名前」？<br>
   苗字と下の名前を、日本での人気順位 → 行き先の国の同じ順位の名前に変換します。</p>
 </header>
 
@@ -18,25 +31,26 @@
   <p id="dataStatus" class="status loading">データを読み込んでいます…</p>
 
   <form id="convertForm" class="form" onsubmit="return false;">
-    <label class="field-label" for="surname">苗字（漢字）</label>
+    <label class="field-label" for="surname" id="surnameLabel">苗字（漢字）</label>
     <input id="surname" type="text" placeholder="例：佐藤" autocomplete="family-name">
 
-    <label class="field-label" for="given">下の名前（漢字）</label>
+    <label class="field-label" for="given" id="givenLabel">下の名前（漢字）</label>
     <input id="given" type="text" placeholder="例：太郎" autocomplete="given-name">
 
-    <span class="field-label">性別</span>
+    <span class="field-label" id="sexLabel">性別</span>
     <div class="pill-group" role="radiogroup" aria-label="性別">
-      <label><input type="radio" name="sex" value="male" checked><span>男</span></label>
-      <label><input type="radio" name="sex" value="female"><span>女</span></label>
+      <label><input type="radio" name="sex" value="male" checked><span id="sexMale">男</span></label>
+      <label><input type="radio" name="sex" value="female"><span id="sexFemale">女</span></label>
     </div>
 
-    <span class="field-label">変換先の国</span>
+    <span class="field-label" id="countryLabel">変換先の国</span>
     <div class="pill-group" role="radiogroup" aria-label="変換先の国">
-      <label><input type="radio" name="country" value="us" checked><span>アメリカ</span></label>
-      <label><input type="radio" name="country" value="uk"><span>イギリス</span></label>
-      <label><input type="radio" name="country" value="fr"><span>フランス</span></label>
-      <label><input type="radio" name="country" value="cn"><span>中国</span></label>
-      <label><input type="radio" name="country" value="kr"><span>韓国</span></label>
+      <label><input type="radio" name="country" value="jp"><span id="countryName-jp">日本</span></label>
+      <label><input type="radio" name="country" value="us" checked><span id="countryName-us">アメリカ</span></label>
+      <label><input type="radio" name="country" value="uk"><span id="countryName-uk">イギリス</span></label>
+      <label><input type="radio" name="country" value="fr"><span id="countryName-fr">フランス</span></label>
+      <label><input type="radio" name="country" value="cn"><span id="countryName-cn">中国</span></label>
+      <label><input type="radio" name="country" value="kr"><span id="countryName-kr">韓国</span></label>
     </div>
 
     <button id="convertBtn" class="primary" type="button" disabled>変換する</button>
@@ -45,7 +59,11 @@
 
   <section class="result">
     <div id="cardWrap" class="card-wrap">
-      <p class="card-placeholder">ここにパスポート風カードが出ます</p>
+      <p class="card-placeholder" id="cardPlaceholder">ここにパスポート風カードが出ます</p>
+    </div>
+    <div id="basisText" class="basis-text" style="display:none">
+      <p id="basisLine1"></p>
+      <p id="basisLine2"></p>
     </div>
     <div id="resultTools" class="result-tools" style="display:none">
       <button id="rerollBtn" class="secondary" type="button" style="display:none">🎲 珍しい名前を再抽選</button>
@@ -55,21 +73,21 @@
   </section>
 
   <section class="about">
-    <h2>しくみ</h2>
+    <h2 id="aboutTitle">しくみ</h2>
     <ul>
-      <li>苗字：日本の苗字ランキングの順位 → 変換先の国の同じ順位の苗字。</li>
-      <li>下の名前：日本の歴代ランキング（1912年〜のデータを全部プールしたオールタイム集計）の順位 → 変換先の国の歴代同じ順位の名前。</li>
-      <li>ランキングに無い珍しい名前は、その国の「珍しい名前群」からランダムで出します（再抽選できます）。</li>
-      <li>中国・韓国のデータは公表資料の範囲です（中国の苗字は公安部公表の102件、韓国の下の名前は大法院の年次トップ20を2008〜2025年分プールした集計）。日本の順位がその深さを超える場合は、珍しい名前群からのランダムになります。中国は簡体字・姓名順、韓国はハングル・姓名順で表示します。</li>
+      <li id="about1">苗字：日本の苗字ランキングの順位 → 変換先の国の同じ順位の苗字。</li>
+      <li id="about2">下の名前：日本の歴代ランキング（1912年〜のデータを全部プールしたオールタイム集計）の順位 → 変換先の国の歴代同じ順位の名前。</li>
+      <li id="about3">ランキングに無い珍しい名前は、その国の「珍しい名前群」からランダムで出します（再抽選できます）。</li>
+      <li id="about4">中国・韓国のデータは公表資料の範囲です（中国の苗字は公安部公表の102件、韓国の下の名前は大法院の年次トップ20を2008〜2025年分プールした集計）。日本の順位がその深さを超える場合は、珍しい名前群からのランダムになります。中国は簡体字・姓名順、韓国はハングル・姓名順で表示します。</li>
     </ul>
-    <p class="note">このカードはジョーク用のパロディです。本物のパスポート・身分証ではありません（PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT）。顔写真は、AI生成の架空の人物の顔からランダムで表示しています（実在の人物ではありません）。</p>
+    <p class="note" id="aboutNote">このカードはジョーク用のパロディです。本物のパスポート・身分証ではありません（PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT）。顔写真は、AI生成の架空の人物の顔からランダムで表示しています（実在の人物ではありません）。</p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>世界名前変換局 World Name Rank Office（架空の機関です）</p>
+  <p id="footerText">世界名前変換局 World Name Rank Office（架空の機関です）</p>
 </footer>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

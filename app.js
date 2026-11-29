@@ -1,26 +1,262 @@
 'use strict';
-/* 名前順位変換ジョークサイト — 変換ロジック + UI
+/* 名前順位変換ジョークサイト — 変換ロジック + UI（多言語対応・国別カードデザイン）
    純粋ロジック部分は Node テストからも呼べるよう export してある。 */
 
 var COUNTRIES = {
-  us: { label: 'アメリカ', en: 'UNITED STATES', local: 'UNITED STATES', file: 'us', order: 'givenFirst',
-        labels: { name: 'NAME', nationality: 'NATIONALITY', sex: 'SEX', photo: 'PHOTO' },
-        theme: { bg1: '#0c2350', bg2: '#050d20', accent: '#c9a24b', accentHi: '#f3d98b', text: '#f6f0de', ribbon: null } },
-  uk: { label: 'イギリス', en: 'UNITED KINGDOM', local: 'UNITED KINGDOM', file: 'uk', order: 'givenFirst',
-        labels: { name: 'NAME', nationality: 'NATIONALITY', sex: 'SEX', photo: 'PHOTO' },
-        theme: { bg1: '#5c1428', bg2: '#27060f', accent: '#c9a24b', accentHi: '#f3d98b', text: '#f8eee0', ribbon: null } },
-  fr: { label: 'フランス', en: 'FRANCE', local: 'FRANCE', file: 'fr', order: 'givenFirst',
-        labels: { name: 'NOM', nationality: 'NATIONALITÉ', sex: 'SEXE', photo: 'PHOTO' },
-        theme: { bg1: '#172a63', bg2: '#090f2c', accent: '#d8c690', accentHi: '#f8eecb', text: '#f3efe0', ribbon: ['#2a4a9e', '#f2f2f2', '#b03a48'] } },
-  cn: { label: '中国', en: 'CHINA', local: '中国', file: 'cn', order: 'familyFirst',
-        labels: { name: '姓名', nationality: '国籍', sex: '性别', photo: '照片' },
-        theme: { bg1: '#821b12', bg2: '#360a06', accent: '#d9ab4e', accentHi: '#fce5a4', text: '#fbf1db', ribbon: null } },
-  kr: { label: '韓国', en: 'KOREA', local: '한국', file: 'kr', order: 'familyFirst',
-        labels: { name: '성명', nationality: '국적', sex: '성별', photo: '사진' },
-        theme: { bg1: '#132c55', bg2: '#071326', accent: '#ccd5e6', accentHi: '#ffffff', text: '#eff2f8', ribbon: ['#c33a4a', '#e9e9e9', '#2a4a9e'] } }
+  jp: { label: '日本', file: 'jp', order: 'familyFirst' },
+  us: { label: 'アメリカ', file: 'us', order: 'givenFirst' },
+  uk: { label: 'イギリス', file: 'uk', order: 'givenFirst' },
+  fr: { label: 'フランス', file: 'fr', order: 'givenFirst' },
+  cn: { label: '中国', file: 'cn', order: 'familyFirst' },
+  kr: { label: '韓国', file: 'kr', order: 'familyFirst' }
+};
+var COUNTRY_ORDER = ['jp', 'us', 'uk', 'fr', 'cn', 'kr'];
+
+var SERIF = "'Playfair Display','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho',Georgia,'Times New Roman',serif";
+var SANS = "'Helvetica Neue',Helvetica,Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans SC','Noto Sans KR',sans-serif";
+var GOLD = '#D9C7A0';
+
+/* ---------- UI多言語辞書 ---------- */
+var COUNTRY_NAMES = {
+  ja: { jp: '日本', us: 'アメリカ', uk: 'イギリス', fr: 'フランス', cn: '中国', kr: '韓国' },
+  en: { jp: 'Japan', us: 'United States', uk: 'United Kingdom', fr: 'France', cn: 'China', kr: 'South Korea' },
+  fr: { jp: 'Japon', us: 'États-Unis', uk: 'Royaume-Uni', fr: 'France', cn: 'Chine', kr: 'Corée du Sud' },
+  zh: { jp: '日本', us: '美国', uk: '英国', fr: '法国', cn: '中国', kr: '韩国' },
+  ko: { jp: '일본', us: '미국', uk: '영국', fr: '프랑스', cn: '중국', kr: '한국' }
 };
 
-var SERIF = "'Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR',Georgia,'Times New Roman',serif";
+var I18N = {
+  ja: {
+    htmlLang: 'ja',
+    title: '世界名前変換局｜あなたの名前、外国だと何位の名前？',
+    h1: '世界名前変換局',
+    tagline: 'あなたの名前、外国だと「何位の名前」？<br>苗字と下の名前を、日本での人気順位 → 行き先の国の同じ順位の名前に変換します。',
+    langLabel: '言語',
+    statusLoading: 'データを読み込んでいます…',
+    statusReady: function (a, b, c) { return 'データ読み込み完了（日本の苗字 ' + a + ' 件／下の名前 男 ' + b + ' 件・女 ' + c + ' 件）'; },
+    statusPreparing: '日本側データは準備中です。データが届き次第、変換できるようになります。',
+    surnameLabel: '苗字（漢字）', givenLabel: '下の名前（漢字）',
+    surnamePh: '例：佐藤', givenPh: '例：太郎',
+    sexLabel: '性別', sexMale: '男', sexFemale: '女',
+    countryLabel: '変換先の国', convertBtn: '変換する',
+    cardPlaceholder: 'ここにパスポート風カードが出ます',
+    rerollBtn: '🎲 珍しい名前を再抽選', shareBtn: '画像をシェア', downloadBtn: 'PNGをダウンロード',
+    shareTitle: 'わたしの外国版の名前',
+    msgNeedBoth: '苗字と下の名前の両方を入れてください。',
+    msgNotReady: '日本側データがまだ届いていないので変換できません。',
+    msgLoadFailed: '変換先データの読み込みに失敗しました。',
+    msgPngFailed: '画像の作成に失敗しました。',
+    aboutTitle: 'しくみ',
+    about1: '苗字：日本の苗字ランキングの順位 → 変換先の国の同じ順位の苗字。',
+    about2: '下の名前：日本の歴代ランキング（1912年〜のデータを全部プールしたオールタイム集計）の順位 → 変換先の国の歴代同じ順位の名前。',
+    about3: 'ランキングに無い珍しい名前は、その国の「珍しい名前群」からランダムで出します（再抽選できます）。',
+    about4: '中国・韓国のデータは公表資料の範囲です（中国の苗字は公安部公表の102件、韓国の下の名前は大法院の年次トップ20を2008〜2025年分プールした集計）。日本の順位がその深さを超える場合は、珍しい名前群からのランダムになります。中国は簡体字・姓名順、韓国はハングル・姓名順で表示します。',
+    aboutNote: 'このカードはジョーク用のパロディです。本物のパスポート・身分証ではありません（PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT）。顔写真は、AI生成の架空の人物の顔からランダムで表示しています（実在の人物ではありません）。',
+    footer: '世界名前変換局 World Name Rank Office（架空の機関です）',
+    basis: {
+      surname: '苗字', given: '名前',
+      rank: function (kind, input, jpRank, country, outRank, outName, alltime) {
+        return kind + '：' + input + '（日本 ' + (alltime ? '歴代' : '') + jpRank + '位）→ ' + country + ' ' + (alltime ? '歴代' : '') + outRank + '位「' + outName + '」';
+      },
+      random: function (kind, input, outName) {
+        return kind + '：' + input + '（日本のランキング圏外）→ 珍しい名前群からランダムで「' + outName + '」';
+      },
+      overflow: function (kind, input, jpRank, country, outName, alltime) {
+        return kind + '：' + input + '（日本 ' + (alltime ? '歴代' : '') + jpRank + '位）は ' + country + 'のリストより深いため、珍しい名前群からランダムで「' + outName + '」';
+      },
+      selfRank: function (kind, input, jpRank, alltime) {
+        return alltime ? kind + '：' + input + '（日本の歴代' + jpRank + '位）' : kind + '：' + input + '（日本 ' + jpRank + '位）';
+      },
+      selfOut: function (kind, input, alltime) {
+        return alltime ? kind + '：' + input + '（日本の歴代ランキング圏外）' : kind + '：' + input + '（日本の苗字ランキング圏外）';
+      }
+    }
+  },
+  en: {
+    htmlLang: 'en',
+    title: 'World Name Rank Office | What would your name be abroad?',
+    h1: 'World Name Rank Office',
+    tagline: 'What rank is your name in another country?<br>We convert your family name and given name by popularity rank — into the name with the same rank in the destination country.',
+    langLabel: 'Language',
+    statusLoading: 'Loading data…',
+    statusReady: function (a, b, c) { return 'Data loaded (Japanese surnames: ' + a + ' / given names: ' + b + ' male, ' + c + ' female)'; },
+    statusPreparing: 'The Japanese data is still being prepared. Conversion will be available once it arrives.',
+    surnameLabel: 'Family name (kanji)', givenLabel: 'Given name (kanji)',
+    surnamePh: 'e.g. 佐藤', givenPh: 'e.g. 太郎',
+    sexLabel: 'Sex', sexMale: 'Male', sexFemale: 'Female',
+    countryLabel: 'Destination country', convertBtn: 'Convert',
+    cardPlaceholder: 'Your passport-style card will appear here',
+    rerollBtn: '🎲 Re-roll rare names', shareBtn: 'Share image', downloadBtn: 'Download PNG',
+    shareTitle: 'My name, foreign edition',
+    msgNeedBoth: 'Please enter both your family name and given name.',
+    msgNotReady: 'The Japanese data has not loaded yet, so conversion is unavailable.',
+    msgLoadFailed: 'Failed to load the destination data.',
+    msgPngFailed: 'Failed to create the image.',
+    aboutTitle: 'How it works',
+    about1: 'Family name: your rank in the Japanese surname ranking → the surname with the same rank in the destination country.',
+    about2: "Given name: your rank in Japan's all-time ranking (pooled from every year since 1912) → the given name with the same all-time rank in the destination country.",
+    about3: "Rare names that are not in the ranking are drawn at random from that country's pool of rare names (you can re-roll).",
+    about4: 'Chinese and Korean data cover what official sources publish (Chinese surnames: the 102 published by the Ministry of Public Security; Korean given names: pooled annual top-20 lists from the Supreme Court, 2008–2025). If your Japanese rank is deeper than the list, the name is drawn from the rare-name pool. China is shown in simplified characters, family name first; Korea in Hangul, family name first.',
+    aboutNote: 'This card is a parody made for fun. It is not a real passport or ID document (PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT). The face photo is chosen at random from AI-generated fictional faces (not a real person).',
+    footer: 'World Name Rank Office (a fictional agency)',
+    basis: {
+      surname: 'Surname', given: 'Given name',
+      rank: function (kind, input, jpRank, country, outRank, outName, alltime) {
+        return kind + ': ' + input + ' (Japan ' + (alltime ? 'all-time ' : '') + '#' + jpRank + ') → ' + country + ' ' + (alltime ? 'all-time ' : '') + '#' + outRank + ' "' + outName + '"';
+      },
+      random: function (kind, input, outName) {
+        return kind + ': ' + input + ' (not in the Japanese ranking) → drawn at random from rare names: "' + outName + '"';
+      },
+      overflow: function (kind, input, jpRank, country, outName, alltime) {
+        return kind + ': ' + input + ' (Japan ' + (alltime ? 'all-time ' : '') + '#' + jpRank + ') is beyond the ' + country + ' list → drawn at random from rare names: "' + outName + '"';
+      },
+      selfRank: function (kind, input, jpRank, alltime) {
+        return kind + ': ' + input + ' (Japan ' + (alltime ? 'all-time ' : '') + '#' + jpRank + ')';
+      },
+      selfOut: function (kind, input, alltime) {
+        return kind + ': ' + input + (alltime ? " (not in Japan's all-time ranking)" : ' (not in the Japanese surname ranking)');
+      }
+    }
+  },
+  fr: {
+    htmlLang: 'fr',
+    title: 'World Name Rank Office | Votre nom, dans un autre pays ?',
+    h1: 'World Name Rank Office',
+    tagline: 'Quel rang occupe votre nom dans un autre pays ?<br>Nous convertissons votre nom et votre prénom selon leur rang de popularité : le nom de même rang dans le pays de destination.',
+    langLabel: 'Langue',
+    statusLoading: 'Chargement des données…',
+    statusReady: function (a, b, c) { return 'Données chargées (noms de famille japonais : ' + a + ' / prénoms : ' + b + ' masculins, ' + c + ' féminins)'; },
+    statusPreparing: 'Les données japonaises sont en préparation. La conversion sera disponible dès leur arrivée.',
+    surnameLabel: 'Nom de famille (kanji)', givenLabel: 'Prénom (kanji)',
+    surnamePh: 'ex. : 佐藤', givenPh: 'ex. : 太郎',
+    sexLabel: 'Sexe', sexMale: 'Homme', sexFemale: 'Femme',
+    countryLabel: 'Pays de destination', convertBtn: 'Convertir',
+    cardPlaceholder: 'Votre carte façon passeport apparaîtra ici',
+    rerollBtn: '🎲 Relancer les noms rares', shareBtn: "Partager l'image", downloadBtn: 'Télécharger le PNG',
+    shareTitle: 'Mon nom en version étrangère',
+    msgNeedBoth: 'Veuillez saisir votre nom et votre prénom.',
+    msgNotReady: 'Les données japonaises ne sont pas encore chargées.',
+    msgLoadFailed: 'Échec du chargement des données du pays choisi.',
+    msgPngFailed: "Échec de la création de l'image.",
+    aboutTitle: 'Comment ça marche',
+    about1: 'Nom : votre rang dans le classement japonais des noms → le nom de même rang dans le pays de destination.',
+    about2: 'Prénom : votre rang dans le classement japonais de tous les temps (données regroupées depuis 1912) → le prénom de même rang historique dans le pays de destination.',
+    about3: 'Les noms rares absents du classement sont tirés au hasard dans le vivier de noms rares du pays (nouveau tirage possible).',
+    about4: 'Les données chinoises et coréennes couvrent les sources officielles publiées (noms chinois : les 102 publiés par le ministère de la Sécurité publique ; prénoms coréens : tops 20 annuels de la Cour suprême regroupés, 2008–2025). Si votre rang japonais dépasse la liste, le nom est tiré du vivier de noms rares. La Chine s\'affiche en caractères simplifiés, nom d\'abord ; la Corée en hangul, nom d\'abord.',
+    aboutNote: "Cette carte est une parodie humoristique. Ce n'est ni un passeport ni un document d'identité officiel (PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT). Le portrait est choisi au hasard parmi des visages fictifs générés par IA (personne réelle).",
+    footer: 'World Name Rank Office (agence fictive)',
+    basis: {
+      surname: 'Nom', given: 'Prénom',
+      rank: function (kind, input, jpRank, country, outRank, outName, alltime) {
+        return kind + ' : ' + input + ' (' + (alltime ? 'Japon, n°' + jpRank + ' de tous les temps' : 'Japon, n°' + jpRank) + ') → ' + country + ' : ' + (alltime ? 'n°' + outRank + ' de tous les temps' : 'n°' + outRank) + ' « ' + outName + ' »';
+      },
+      random: function (kind, input, outName) {
+        return kind + ' : ' + input + ' (hors classement japonais) → tiré au hasard parmi les noms rares : « ' + outName + ' »';
+      },
+      overflow: function (kind, input, jpRank, country, outName, alltime) {
+        return kind + ' : ' + input + ' (' + (alltime ? 'Japon, n°' + jpRank + ' de tous les temps' : 'Japon, n°' + jpRank) + ') est au-delà de la liste disponible → tiré au hasard parmi les noms rares : « ' + outName + ' »';
+      },
+      selfRank: function (kind, input, jpRank, alltime) {
+        return kind + ' : ' + input + ' (' + (alltime ? 'Japon, n°' + jpRank + ' de tous les temps' : 'Japon, n°' + jpRank) + ')';
+      },
+      selfOut: function (kind, input, alltime) {
+        return kind + ' : ' + input + (alltime ? ' (hors du classement japonais de tous les temps)' : ' (hors du classement japonais des noms)');
+      }
+    }
+  },
+  zh: {
+    htmlLang: 'zh-CN',
+    title: '世界名字转换局｜你的名字在国外会变成什么？',
+    h1: '世界名字转换局',
+    tagline: '你的名字在国外是"第几名"？<br>我们按人气排名转换姓氏和名字：换成目的地国家相同排名的名字。',
+    langLabel: '语言',
+    statusLoading: '正在加载数据…',
+    statusReady: function (a, b, c) { return '数据加载完成（日本姓氏 ' + a + ' 个／名字：男 ' + b + ' 个、女 ' + c + ' 个）'; },
+    statusPreparing: '日本数据正在准备中，数据就绪后即可转换。',
+    surnameLabel: '姓氏（汉字）', givenLabel: '名字（汉字）',
+    surnamePh: '例：佐藤', givenPh: '例：太郎',
+    sexLabel: '性别', sexMale: '男', sexFemale: '女',
+    countryLabel: '目的地国家', convertBtn: '转换',
+    cardPlaceholder: '护照风格卡片将显示在这里',
+    rerollBtn: '🎲 重新抽取稀有名字', shareBtn: '分享图片', downloadBtn: '下载 PNG',
+    shareTitle: '我的外国版名字',
+    msgNeedBoth: '请输入姓氏和名字。',
+    msgNotReady: '日本数据尚未加载，无法转换。',
+    msgLoadFailed: '目的地数据加载失败。',
+    msgPngFailed: '图片生成失败。',
+    aboutTitle: '原理',
+    about1: '姓氏：日本姓氏排名中的名次 → 目的地国家相同名次的姓氏。',
+    about2: '名字：日本历代排名（汇总1912年以来全部数据的全时段统计）中的名次 → 目的地国家历代相同名次的名字。',
+    about3: '不在排名中的稀有名字，会从该国的"稀有名字库"中随机抽取（可以重新抽取）。',
+    about4: '中国和韩国的数据以官方公布资料为准（中国姓氏为公安部公布的102个；韩国名字为大法院2008—2025年每年前20名的汇总）。若日本排名超出名单深度，将从稀有名字库中随机抽取。中国以简体字、姓名顺序显示；韩国以谚文、姓名顺序显示。',
+    aboutNote: '这张卡片是搞笑戏仿作品，并非真正的护照或身份证件（PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT）。人脸照片从 AI 生成的虚构人物面孔中随机选取（并非真实人物）。',
+    footer: '世界名字转换局 World Name Rank Office（虚构机构）',
+    basis: {
+      surname: '姓氏', given: '名字',
+      rank: function (kind, input, jpRank, country, outRank, outName, alltime) {
+        return kind + '：' + input + '（日本' + (alltime ? '历代' : '') + '第' + jpRank + '位）→ ' + country + (alltime ? '历代' : '') + '第' + outRank + '位"' + outName + '"';
+      },
+      random: function (kind, input, outName) {
+        return kind + '：' + input + '（不在日本排名中）→ 从稀有名字库中随机抽取"' + outName + '"';
+      },
+      overflow: function (kind, input, jpRank, country, outName, alltime) {
+        return kind + '：' + input + '（日本' + (alltime ? '历代' : '') + '第' + jpRank + '位）超出' + country + '名单深度，从稀有名字库中随机抽取"' + outName + '"';
+      },
+      selfRank: function (kind, input, jpRank, alltime) {
+        return kind + '：' + input + '（日本' + (alltime ? '历代' : '') + '第' + jpRank + '位）';
+      },
+      selfOut: function (kind, input, alltime) {
+        return kind + '：' + input + (alltime ? '（不在日本历代排名中）' : '（不在日本姓氏排名中）');
+      }
+    }
+  },
+  ko: {
+    htmlLang: 'ko',
+    title: '세계 이름 변환국 | 당신의 이름, 외국에서는 몇 위?',
+    h1: '세계 이름 변환국',
+    tagline: '당신의 이름, 외국에서는 "몇 위"일까요?<br>성과 이름을 일본에서의 인기 순위 → 목적지 국가의 같은 순위 이름으로 변환합니다.',
+    langLabel: '언어',
+    statusLoading: '데이터를 불러오는 중…',
+    statusReady: function (a, b, c) { return '데이터 로드 완료 (일본 성씨 ' + a + '개 / 이름: 남 ' + b + '개, 여 ' + c + '개)'; },
+    statusPreparing: '일본 데이터가 준비 중입니다. 데이터가 도착하면 변환할 수 있습니다.',
+    surnameLabel: '성 (한자)', givenLabel: '이름 (한자)',
+    surnamePh: '예: 佐藤', givenPh: '예: 太郎',
+    sexLabel: '성별', sexMale: '남성', sexFemale: '여성',
+    countryLabel: '변환할 국가', convertBtn: '변환하기',
+    cardPlaceholder: '여권 스타일 카드가 여기에 표시됩니다',
+    rerollBtn: '🎲 희귀 이름 다시 뽑기', shareBtn: '이미지 공유', downloadBtn: 'PNG 다운로드',
+    shareTitle: '내 이름 외국 버전',
+    msgNeedBoth: '성과 이름을 모두 입력해 주세요.',
+    msgNotReady: '일본 데이터가 아직 로드되지 않아 변환할 수 없습니다.',
+    msgLoadFailed: '목적지 데이터를 불러오지 못했습니다.',
+    msgPngFailed: '이미지를 만들지 못했습니다.',
+    aboutTitle: '작동 방식',
+    about1: '성: 일본 성씨 순위 → 목적지 국가의 같은 순위 성씨.',
+    about2: '이름: 일본 역대 순위(1912년부터의 데이터를 모두 모은 올타임 집계) → 목적지 국가의 역대 같은 순위 이름.',
+    about3: '순위에 없는 희귀한 이름은 그 나라의 "희귀 이름 풀"에서 무작위로 뽑습니다 (다시 뽑기 가능).',
+    about4: '중국·한국 데이터는 공표 자료 범위입니다 (중국 성씨는 공안부가 발표한 102개, 한국 이름은 대법원 연간 톱20을 2008~2025년분 모은 집계). 일본 순위가 그 깊이를 넘으면 희귀 이름 풀에서 무작위로 뽑습니다. 중국은 간체자·성명 순, 한국은 한글·성명 순으로 표시합니다.',
+    aboutNote: '이 카드는 조크용 패러디입니다. 실제 여권이나 신분증이 아닙니다 (PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT). 얼굴 사진은 AI가 생성한 가상의 인물 얼굴 중에서 무작위로 표시됩니다 (실존 인물이 아닙니다).',
+    footer: '세계 이름 변환국 World Name Rank Office (가상의 기관입니다)',
+    basis: {
+      surname: '성', given: '이름',
+      rank: function (kind, input, jpRank, country, outRank, outName, alltime) {
+        return kind + ': ' + input + ' (일본 ' + (alltime ? '역대 ' : '') + jpRank + '위) → ' + country + ' ' + (alltime ? '역대 ' : '') + outRank + '위 "' + outName + '"';
+      },
+      random: function (kind, input, outName) {
+        return kind + ': ' + input + ' (일본 순위권 밖) → 희귀 이름 풀에서 무작위로 "' + outName + '"';
+      },
+      overflow: function (kind, input, jpRank, country, outName, alltime) {
+        return kind + ': ' + input + ' (일본 ' + (alltime ? '역대 ' : '') + jpRank + '위)는 ' + country + ' 목록보다 깊어 희귀 이름 풀에서 무작위로 "' + outName + '"';
+      },
+      selfRank: function (kind, input, jpRank, alltime) {
+        return kind + ': ' + input + ' (일본 ' + (alltime ? '역대 ' : '') + jpRank + '위)';
+      },
+      selfOut: function (kind, input, alltime) {
+        return kind + ': ' + input + (alltime ? ' (일본 역대 순위권 밖)' : ' (일본 성씨 순위권 밖)');
+      }
+    }
+  }
+};
 
 /* ---------- 純粋ロジック ---------- */
 
@@ -48,12 +284,7 @@ function pickRandom(pool, rng) {
 
 /*
  * 1件分の変換。
- * jpRank: 日本側順位（圏外なら null）
- * targetList: 変換先リスト [{rank, name}]
  * 戻り値: { name, rank, mode: 'rank'|'random'|'overflow'|'none' }
- *   rank  … そのまま同順位変換
- *   random… 日本側が圏外なので珍しい群からランダム
- *   overflow… 日本側順位が変換先リストの深さを超えたので珍しい群からランダム
  */
 function convertPart(jpRank, targetList, rng) {
   if (!targetList || !targetList.length) return { name: null, rank: null, mode: 'none' };
@@ -63,7 +294,6 @@ function convertPart(jpRank, targetList, rng) {
   }
   if (jpRank >= 1 && jpRank <= targetList.length) {
     var hit = targetList[jpRank - 1];
-    // rank フィールドと配列順が一致している前提だが、念のため rank で引く
     var byRank = null;
     for (var i = 0; i < targetList.length; i++) {
       if (targetList[i].rank === jpRank) { byRank = targetList[i]; break; }
@@ -76,7 +306,6 @@ function convertPart(jpRank, targetList, rng) {
 }
 
 /* ---------- 顔プール（事前生成した架空の顔写真） ---------- */
-// site/faces/{country}/{sex}/001.jpg 〜 100.jpg（各フォルダに manifest.json）
 var FACE_POOL_SIZE = 100;
 
 function faceFileName(i) {
@@ -87,7 +316,6 @@ function facePath(country, sex, i) {
   return 'faces/' + country + '/' + sex + '/' + faceFileName(i);
 }
 
-// 1..count の一様ランダムなインデックス
 function pickFaceIndex(count, rng) {
   var n = (count && count > 0) ? count : FACE_POOL_SIZE;
   var r = (typeof rng === 'function') ? rng() : Math.random();
@@ -95,7 +323,7 @@ function pickFaceIndex(count, rng) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { COUNTRIES: COUNTRIES, buildRankMap: buildRankMap, rarePool: rarePool, pickRandom: pickRandom, convertPart: convertPart, FACE_POOL_SIZE: FACE_POOL_SIZE, faceFileName: faceFileName, facePath: facePath, pickFaceIndex: pickFaceIndex };
+  module.exports = { COUNTRIES: COUNTRIES, COUNTRY_ORDER: COUNTRY_ORDER, I18N: I18N, COUNTRY_NAMES: COUNTRY_NAMES, buildRankMap: buildRankMap, rarePool: rarePool, pickRandom: pickRandom, convertPart: convertPart, FACE_POOL_SIZE: FACE_POOL_SIZE, faceFileName: faceFileName, facePath: facePath, pickFaceIndex: pickFaceIndex };
 }
 
 /* ---------- ブラウザ側 ---------- */
@@ -105,14 +333,20 @@ if (typeof document !== 'undefined') {
 
 function init() {
   var state = {
-    jpSurnames: null,      // Map
-    jpGiven: null,         // { male: Map, female: Map }
+    jpSurnames: null,
+    jpGiven: null,
     jpReady: false,
-    targetCache: {},       // country -> { surnames: [], given: {male:[],female:[]} }
-    faceCountCache: {},    // 'us/male' -> Promise<count>
+    counts: null,
+    targetCache: {},
+    faceCountCache: {},
     lastInput: null,
-    lastResult: null
+    lastResult: null,
+    uiLang: 'ja'
   };
+  try {
+    var saved = window.localStorage.getItem('nr-ui-lang');
+    if (saved && I18N[saved]) state.uiLang = saved;
+  } catch (e) { /* localStorage 不可の環境では既定の日本語 */ }
 
   var $ = function (id) { return document.getElementById(id); };
   var statusEl = $('dataStatus');
@@ -122,6 +356,72 @@ function init() {
   var downloadBtn = $('downloadBtn');
   var msgEl = $('formMsg');
 
+  function T() { return I18N[state.uiLang]; }
+
+  function setText(id, text) {
+    var el = $(id);
+    if (el) el.textContent = text;
+  }
+
+  function updateStatus() {
+    var t = T();
+    if (state.jpReady && state.counts) {
+      statusEl.textContent = t.statusReady(state.counts.surnames, state.counts.male, state.counts.female);
+      statusEl.className = 'status ok';
+    } else if (state.jpReady === false && state.loadFailed) {
+      statusEl.textContent = t.statusPreparing;
+      statusEl.className = 'status preparing';
+    } else {
+      statusEl.textContent = t.statusLoading;
+      statusEl.className = 'status loading';
+    }
+  }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = 'ja';
+    state.uiLang = lang;
+    try { window.localStorage.setItem('nr-ui-lang', lang); } catch (e) {}
+    var t = T();
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.title;
+    var sel = $('langSelect');
+    if (sel) sel.value = lang;
+    setText('siteTitle', t.h1);
+    var tag = $('tagline');
+    if (tag) tag.innerHTML = t.tagline;
+    setText('langLabel', t.langLabel);
+    setText('surnameLabel', t.surnameLabel);
+    setText('givenLabel', t.givenLabel);
+    var sIn = $('surname'); if (sIn) sIn.setAttribute('placeholder', t.surnamePh);
+    var gIn = $('given'); if (gIn) gIn.setAttribute('placeholder', t.givenPh);
+    setText('sexLabel', t.sexLabel);
+    setText('sexMale', t.sexMale);
+    setText('sexFemale', t.sexFemale);
+    setText('countryLabel', t.countryLabel);
+    COUNTRY_ORDER.forEach(function (cc) {
+      setText('countryName-' + cc, COUNTRY_NAMES[lang][cc]);
+    });
+    convertBtn.textContent = t.convertBtn;
+    setText('cardPlaceholder', t.cardPlaceholder);
+    rerollBtn.textContent = t.rerollBtn;
+    shareBtn.textContent = t.shareBtn;
+    downloadBtn.textContent = t.downloadBtn;
+    setText('aboutTitle', t.aboutTitle);
+    setText('about1', t.about1);
+    setText('about2', t.about2);
+    setText('about3', t.about3);
+    setText('about4', t.about4);
+    setText('aboutNote', t.aboutNote);
+    setText('footerText', t.footer);
+    updateStatus();
+    if (state.lastResult) renderBasis(state.lastResult);
+  }
+
+  var langSel = $('langSelect');
+  if (langSel) {
+    langSel.addEventListener('change', function () { applyLang(langSel.value); });
+  }
+
   function fetchJson(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error(url + ' -> ' + r.status);
@@ -129,7 +429,7 @@ function init() {
     });
   }
 
-  // 日本側データ（未着の場合は graceful に「準備中」表示）
+  // 日本側データ
   Promise.all([
     fetchJson('data/jp_surnames.json'),
     fetchJson('data/jp_given_alltime.json')
@@ -139,15 +439,14 @@ function init() {
       male: buildRankMap(res[1].male || []),
       female: buildRankMap(res[1].female || [])
     };
+    state.counts = { surnames: state.jpSurnames.size, male: state.jpGiven.male.size, female: state.jpGiven.female.size };
     state.jpReady = true;
-    statusEl.textContent = 'データ読み込み完了（日本の苗字 ' + state.jpSurnames.size +
-      ' 件／下の名前 男 ' + state.jpGiven.male.size + ' 件・女 ' + state.jpGiven.female.size + ' 件）';
-    statusEl.className = 'status ok';
+    updateStatus();
     convertBtn.disabled = false;
   }).catch(function () {
     state.jpReady = false;
-    statusEl.textContent = '日本側データは準備中です。データが届き次第、変換できるようになります。';
-    statusEl.className = 'status preparing';
+    state.loadFailed = true;
+    updateStatus();
     convertBtn.disabled = true;
   });
 
@@ -164,9 +463,8 @@ function init() {
     });
   }
 
-  // 顔プールからランダムに1枚選び、data URI 化して返す。
-  // SVGを画像化（PNG化）すると外部参照の画像は読み込まれないため、
-  // data URI で埋め込める形にする。失敗時は null（プレースホルダ表示）。
+  // 顔プールからランダムに1枚選び、data URI 化して返す（失敗時は null → プレースホルダ）。
+  // 公開用（GitHub Pages）: push-files がテキストのみのため、顔JPEGは .b64 テキストで配置する。
   function loadFace(country, sex) {
     var key = country + '/' + sex;
     if (!state.faceCountCache[key]) {
@@ -177,25 +475,13 @@ function init() {
     return state.faceCountCache[key].then(function (count) {
       var idx = pickFaceIndex(count);
       var path = facePath(country, sex, idx);
-      // 公開版（GitHub Pages）は顔を Base64 テキスト (NNN.b64) で配信する。
-      // まず .b64 を試し、無ければ通常の JPEG を読みに行く。
-      return fetch(path.replace(/\.jpg$/, '.b64')).then(function (r) {
-        if (!r.ok) throw new Error('face b64 -> ' + r.status);
+      var b64Path = path.replace(/\.jpg$/, '.b64');
+      return fetch(b64Path).then(function (r) {
+        if (!r.ok) throw new Error(b64Path + ' -> ' + r.status);
         return r.text();
       }).then(function (b64) {
-        return { dataUri: 'data:image/jpeg;base64,' + b64.trim(), path: path, index: idx };
-      }).catch(function () {
-        return fetch(path).then(function (r) {
-          if (!r.ok) throw new Error(path + ' -> ' + r.status);
-          return r.blob();
-        }).then(function (blob) {
-          return new Promise(function (resolve, reject) {
-            var fr = new FileReader();
-            fr.onload = function () { resolve({ dataUri: fr.result, path: path, index: idx }); };
-            fr.onerror = function () { reject(new Error('FileReader failed')); };
-            fr.readAsDataURL(blob);
-          });
-        });
+        var dataUri = 'data:image/jpeg;base64,' + b64.replace(/\s+/g, '');
+        return { dataUri: dataUri, path: path, index: idx };
       });
     }).catch(function () { return null; });
   }
@@ -206,6 +492,27 @@ function init() {
     return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
   }
 
+  /* ---------- 根拠テキスト（カード外・UI言語に追随） ---------- */
+  function basisLine(part, inputName, jpRank, out, countryCode, alltime) {
+    var B = T().basis;
+    var kind = B[part];
+    var country = COUNTRY_NAMES[state.uiLang][countryCode];
+    if (out.mode === 'self') {
+      return jpRank == null ? B.selfOut(kind, inputName, alltime) : B.selfRank(kind, inputName, jpRank, alltime);
+    }
+    if (out.mode === 'rank') return B.rank(kind, inputName, jpRank, country, out.rank, out.name, alltime);
+    if (out.mode === 'overflow') return B.overflow(kind, inputName, jpRank, country, out.name, alltime);
+    return B.random(kind, inputName, out.name);
+  }
+
+  function renderBasis(r) {
+    var l1 = $('basisLine1'), l2 = $('basisLine2'), wrap = $('basisText');
+    if (!l1 || !l2 || !wrap) return;
+    l1.textContent = basisLine('surname', r.surnameIn, r.jpSurnameRank, r.surnameOut, r.country, false);
+    l2.textContent = basisLine('given', r.givenIn, r.jpGivenRank, r.givenOut, r.country, true);
+    wrap.style.display = '';
+  }
+
   function doConvert(isReroll) {
     msgEl.textContent = '';
     var surname = $('surname').value.trim();
@@ -213,18 +520,25 @@ function init() {
     var sex = document.querySelector('input[name="sex"]:checked').value;
     var country = document.querySelector('input[name="country"]:checked').value;
     if (!surname || !given) {
-      msgEl.textContent = '苗字と下の名前の両方を入れてください。';
+      msgEl.textContent = T().msgNeedBoth;
       return;
     }
     if (!state.jpReady) {
-      msgEl.textContent = '日本側データがまだ届いていないので変換できません。';
+      msgEl.textContent = T().msgNotReady;
       return;
     }
     loadTarget(country).then(function (t) {
       var jpSurnameRank = state.jpSurnames.has(surname) ? state.jpSurnames.get(surname) : null;
       var jpGivenRank = state.jpGiven[sex].has(given) ? state.jpGiven[sex].get(given) : null;
-      var s = convertPart(jpSurnameRank, t.surnames);
-      var g = convertPart(jpGivenRank, t.given[sex]);
+      var s, g;
+      if (country === 'jp') {
+        // 日本版は入力そのものを表示し、順位は日本の順位そのもの
+        s = { name: surname, rank: jpSurnameRank, mode: 'self' };
+        g = { name: given, rank: jpGivenRank, mode: 'self' };
+      } else {
+        s = convertPart(jpSurnameRank, t.surnames);
+        g = convertPart(jpGivenRank, t.given[sex]);
+      }
       var result = {
         surnameIn: surname, givenIn: given, sex: sex, country: country,
         jpSurnameRank: jpSurnameRank, jpGivenRank: jpGivenRank,
@@ -236,180 +550,371 @@ function init() {
         result.faceDataUri = face ? face.dataUri : null;
         result.facePath = face ? face.path : null;
         renderCard(result);
-        var hasRandom = (s.mode !== 'rank' || g.mode !== 'rank');
+        renderBasis(result);
+        var hasRandom = (s.mode === 'random' || s.mode === 'overflow' || g.mode === 'random' || g.mode === 'overflow');
         rerollBtn.style.display = hasRandom ? '' : 'none';
         $('resultTools').style.display = '';
         $('cardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     }).catch(function () {
-      msgEl.textContent = '変換先データの読み込みに失敗しました。';
+      msgEl.textContent = T().msgLoadFailed;
     });
   }
 
   convertBtn.addEventListener('click', function () { doConvert(false); });
   rerollBtn.addEventListener('click', function () { doConvert(true); });
 
-  /* ---------- カード描画（SVG直描き） ---------- */
+  /* ---------- カード描画の共通部品 ---------- */
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
 
-  function basisLine(kind, inputName, jpRank, out, countryLabel, alltime) {
-    if (out.mode === 'rank') {
-      return kind + '：' + inputName + '（日本 ' + (alltime ? '歴代' : '') + jpRank + '位）→ ' +
-        countryLabel + ' ' + (alltime ? '歴代' : '') + out.rank + '位「' + out.name + '」';
-    }
-    if (out.mode === 'overflow') {
-      return kind + '：' + inputName + '（日本 ' + (alltime ? '歴代' : '') + jpRank + '位）は ' + countryLabel +
-        'のリストより深いため、珍しい名前群からランダムで「' + out.name + '」';
-    }
-    return kind + '：' + inputName + '（日本のランキング圏外）→ 珍しい名前群からランダムで「' + out.name + '」';
+  // 地紋パターン群（織り地紋＋細密地紋＋ロゼット＋紋章＋イーグル風モチーフ）。
+  // line: 地紋の線色。実在の国章・紋章の複製ではなく、線画のオリジナルモチーフのみ。
+  function patternDefs(line) {
+    var w = '<path d="M0 6q12-10 24 0t24 0M0 6q12 10 24 0t24 0" fill="none" stroke="' + line + '" stroke-width=".35"/>';
+    var wf = '<path d="M0 3q6-5 12 0t12 0M0 3q6 5 12 0t12 0" fill="none" stroke="' + line + '" stroke-width=".25"/>';
+    return '' +
+    '<pattern id="weave" width="48" height="12" patternUnits="userSpaceOnUse">' + w + '</pattern>' +
+    '<pattern id="weaveB" width="48" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(60)">' + w + '</pattern>' +
+    '<pattern id="weaveC" width="48" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(120)">' + w + '</pattern>' +
+    '<pattern id="weaveF" width="24" height="6" patternUnits="userSpaceOnUse">' + wf + '</pattern>' +
+    '<pattern id="weaveFB" width="24" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">' + wf + '</pattern>' +
+    '<pattern id="hatch" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<path d="M0 0V3.5" stroke="' + line + '" stroke-width=".3"/>' +
+    '</pattern>' +
+    '<g id="ros1"><ellipse rx="230" ry="84"/><ellipse rx="230" ry="84" transform="rotate(7.5)"/></g>' +
+    '<g id="ros2"><use href="#ros1" xlink:href="#ros1"/><use href="#ros1" xlink:href="#ros1" transform="rotate(15)"/></g>' +
+    '<g id="ros3"><use href="#ros2" xlink:href="#ros2"/><use href="#ros2" xlink:href="#ros2" transform="rotate(30)"/></g>' +
+    '<g id="rosette"><use href="#ros3" xlink:href="#ros3"/><use href="#ros3" xlink:href="#ros3" transform="rotate(60)"/><use href="#ros3" xlink:href="#ros3" transform="rotate(120)"/></g>' +
+    '<g id="petal"><path d="M0-3C-5.5-8-5.5-15 0-20C5.5-15 5.5-8 0-3Z"/><path d="M0-6.5V-16"/></g>' +
+    '<g id="pt2"><use href="#petal" xlink:href="#petal"/><use href="#petal" xlink:href="#petal" transform="rotate(45)"/></g>' +
+    '<g id="pt4"><use href="#pt2" xlink:href="#pt2"/><use href="#pt2" xlink:href="#pt2" transform="rotate(90)"/></g>' +
+    '<g id="pt8"><use href="#pt4" xlink:href="#pt4"/><use href="#pt4" xlink:href="#pt4" transform="rotate(180)"/></g>' +
+    '<g id="leaf">' +
+      '<path d="M0 0C-3 5-9 8-14 6C-11 1-5-1 0 0Z"/><path d="M-2.5 1.2L-11 5"/>' +
+      '<path d="M0 0C-3-5-9-8-14-6C-11-1-5 1 0 0Z"/><path d="M-2.5-1.2L-11-5"/>' +
+    '</g>' +
+    '<g id="branch">' +
+      '<path d="M-3.4 32.8A33 33 0 0 1-18.5-27.4"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(14) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(32) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(50) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(68) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(86) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(104) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(122) translate(0 33)"/>' +
+      '<use href="#leaf" xlink:href="#leaf" transform="rotate(138) translate(0 33) scale(.8)"/>' +
+      '<path d="M-18.5-27.4C-17-32-14-35.5-10-37.5C-11-33-13.5-29.5-18.5-27.4Z"/>' +
+    '</g>' +
+    '<g id="emblem" fill="none" stroke="' + line + '" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">' +
+      '<use href="#branch" xlink:href="#branch"/><use href="#branch" xlink:href="#branch" transform="scale(-1 1)"/>' +
+      '<path d="M-6 30.5Q0 36 6 30.5M-6 35.5Q0 30 6 35.5"/>' +
+      '<use href="#pt8" xlink:href="#pt8"/>' +
+      '<use href="#pt8" xlink:href="#pt8" transform="rotate(22.5) scale(.62)"/>' +
+      '<circle r="3.2"/><circle r="1" fill="' + line + '" stroke="none"/>' +
+      '<circle r="22.5" stroke-width=".35" stroke-dasharray=".4 2.2"/>' +
+    '</g>' +
+    // 星の印章「風」の汎用モチーフ（実在の国章・紋章の複製ではなく、星＋二重円の抽象線画）
+    '<g id="starSeal" fill="none" stroke="' + line + '" stroke-linejoin="round">' +
+      '<circle r="38" stroke-width="1.4"/>' +
+      '<circle r="33" stroke-width=".5"/>' +
+      '<path stroke-width="1.4" d="M0-26 L6.1-8.4 L24.7-8 L9.9 3.2 L15.3 21 L0 10.4 L-15.3 21 L-9.9 3.2 L-24.7-8 L-6.1-8.4 Z"/>' +
+    '</g>' +
+    '<filter id="grain" x="0" y="0" width="100%" height="100%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>' +
+      '<feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  .5 0 0 0 -.22"/>' +
+    '</filter>';
   }
 
-  // ギョーシェ風ロゼット（回転楕円のスピログラフ＋同心円）。地紋として薄く敷く。
-  function guilloche(cx, cy, R, color, opacity) {
-    var s = '<g transform="translate(' + cx + ',' + cy + ')" fill="none" stroke="' + color + '" stroke-width="0.6" opacity="' + opacity + '">';
-    for (var i = 0; i < 18; i++) {
-      s += '<ellipse rx="' + R + '" ry="' + Math.round(R * 0.38) + '" transform="rotate(' + (i * 10) + ')"/>';
+  function guillocheLayers(line) {
+    return '<g opacity=".55">' +
+      '<rect width="1000" height="618" fill="url(#weave)" opacity=".30"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveB)" opacity=".20"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveC)" opacity=".20"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveF)" opacity=".16"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveFB)" opacity=".12"/>' +
+    '</g>' +
+    '<g transform="translate(862,392)" fill="none" stroke="' + line + '" opacity=".13">' +
+      '<use href="#rosette" xlink:href="#rosette" stroke-width=".5"/>' +
+      '<use href="#rosette" xlink:href="#rosette" transform="rotate(3.75) scale(.5)" stroke-width=".8"/>' +
+    '</g>' +
+    '<g transform="translate(150,556)" fill="none" stroke="' + line + '" opacity=".09">' +
+      '<use href="#rosette" xlink:href="#rosette" transform="scale(.45)" stroke-width=".9"/>' +
+    '</g>';
+  }
+
+  // 顔写真（data URI があれば実画像、無ければシルエット）。p = {x,y,w,h}
+  function photoBlock(r, p, frameColor, line) {
+    var inner;
+    if (r.faceDataUri) {
+      inner = '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#phClip)"/>';
+    } else {
+      var cx = p.x + p.w / 2;
+      inner = '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="#000000" opacity=".16"/>' +
+        '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="url(#hatch)" opacity=".25"/>' +
+        '<g clip-path="url(#phClip)" fill="' + line + '" opacity=".3">' +
+          '<ellipse cx="' + cx + '" cy="' + (p.y + p.h * 0.38) + '" rx="' + (p.w * 0.19) + '" ry="' + (p.h * 0.17) + '"/>' +
+          '<path d="M' + (p.x + p.w * 0.16) + ' ' + (p.y + p.h) + ' C' + (p.x + p.w * 0.2) + ' ' + (p.y + p.h * 0.72) + ' ' + (p.x + p.w * 0.36) + ' ' + (p.y + p.h * 0.66) + ' ' + cx + ' ' + (p.y + p.h * 0.66) +
+            ' C' + (p.x + p.w * 0.64) + ' ' + (p.y + p.h * 0.66) + ' ' + (p.x + p.w * 0.8) + ' ' + (p.y + p.h * 0.72) + ' ' + (p.x + p.w * 0.84) + ' ' + (p.y + p.h) + ' Z"/>' +
+        '</g>';
     }
-    for (var j = 1; j <= 3; j++) {
-      s += '<circle r="' + Math.round(R * j / 3) + '"/>';
-    }
-    return s + '</g>';
+    return inner +
+      '<g fill="none" stroke="' + frameColor + '">' +
+        '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" stroke-width="1.4"/>' +
+        '<rect x="' + (p.x + 5) + '" y="' + (p.y + 5) + '" width="' + (p.w - 10) + '" height="' + (p.h - 10) + '" stroke-width=".4" opacity=".7"/>' +
+      '</g>';
+  }
+
+  // ゴーストイメージ（同じ顔の薄いコピー）
+  function ghostBlock(r, g) {
+    if (!r.faceDataUri || !g) return '';
+    return '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" preserveAspectRatio="xMidYMid slice" opacity="' + g.op + '"/>';
+  }
+
+  // 順位変換済ハンコ（架空機関のジョーク印。公印の複製ではない）
+  function stampBlock(x, y, scale, dateStr) {
+    return '<g transform="translate(' + x + ',' + y + ') rotate(-12) scale(' + scale + ')" opacity=".92">' +
+      '<circle r="30" fill="none" stroke="#b4503f" stroke-width="2"/>' +
+      '<circle r="24" fill="none" stroke="#b4503f" stroke-width=".8"/>' +
+      '<text y="-14.5" font-size="5.5" letter-spacing=".5" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">世界名前変換局</text>' +
+      '<text y="-1" font-size="12.5" font-weight="700" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">順位</text>' +
+      '<text y="12" font-size="12.5" font-weight="700" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">変換済</text>' +
+      '<text y="21" font-size="6" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">' + dateStr + '</text>' +
+    '</g>';
+  }
+
+  // 項目（主ラベル＋小さい副ラベル／値）
+  function field2(x, y, main, sub, value, d) {
+    var subPart = sub ? ' <tspan font-size="8" opacity=".62">' + esc(sub) + '</tspan>' : '';
+    return '<text x="' + x + '" y="' + y + '" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(main) + subPart + '</text>' +
+      '<text x="' + x + '" y="' + (y + 27) + '" font-family="' + SERIF + '" font-size="19" font-weight="600" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(value) + '</text>' +
+      '<path d="M' + x + ' ' + (y + 36) + 'H' + (x + 248) + '" stroke="' + d.labelColor + '" stroke-width=".4" opacity=".35" fill="none"/>';
+  }
+
+  /* ---------- 国別カードデザイン（実物のデータページの表記慣行に寄せる） ---------- */
+  // 記載事項は「その国の言語（＋実物慣行の副言語）」で固定し、UI言語には連動しない。
+  // 全版共通: 発行体は架空の世界名前変換局を明記、PARODY透かし＋下部の英語注記、
+  // 順位変換済スタンプ、カード番号は RANK- 形式、MRZ・署名欄・実在紋章の複製は無し。
+  function designsFor(r, cardNo) {
+    var male = r.sex === 'male';
+    var D = {
+      jp: {
+        bg: '#f8f3e6', line: '#c08a7e', frame: '#8a1220', titleColor: '#8a1220',
+        labelColor: '#96604f', valueColor: '#2e2a26',
+        titleMain: '日本国', titleMainSize: 38, titleAlign: 'left', titleSub: 'JAPAN',
+        docWord: '旅券', docWordSub: 'PASSPORT',
+        photo: { x: 64, y: 196, w: 236, h: 296 }, ghost: { x: 772, y: 296, w: 180, h: 180, op: 0.10 },
+        motif: { kind: 'emblem', x: 806, y: 318, scale: 2.3, op: 0.07 },
+        nameMode: 'split', nameLabels: [['姓', 'SURNAME'], ['名', 'GIVEN NAMES']],
+        fields: [
+          ['国籍', 'NATIONALITY', '日本 JAPAN'], ['性別', 'SEX', male ? '男 M' : '女 F'],
+          ['カード番号', 'CARD No.', cardNo], ['有効期間満了日', 'DATE OF EXPIRY', '一生有効'],
+          ['発行日', 'DATE OF ISSUE', r.date], ['発行機関', 'ISSUING AUTHORITY', '世界名前変換局']
+        ],
+        parodyNote: '本カードはパロディです。本物の身分証ではありません', parodyColor: '#8a1220', ribbon: null, accentLine: null
+      },
+      us: {
+        bg: '#dce9f4', line: '#7ea6cc', frame: '#1d3f66', titleColor: '#1d3f66',
+        labelColor: '#52719c', valueColor: '#1d2f47',
+        titleMain: 'THE UNITED STATES OF AMERICA', titleMainSize: 29, titleAlign: 'center', titleSub: 'PASSPORT',
+        docWord: '', docWordSub: '',
+        photo: { x: 64, y: 190, w: 250, h: 310 }, ghost: { x: 336, y: 336, w: 108, h: 108, op: 0.18 },
+        motif: { kind: 'starSeal', x: 790, y: 300, scale: 2.0, op: 0.12 },
+        nameMode: 'split', nameLabels: [['SURNAME', ''], ['GIVEN NAMES', '']],
+        fields: [
+          ['NATIONALITY', '', 'UNITED STATES'], ['SEX', '', male ? 'M' : 'F'],
+          ['CARD No.', '', cardNo], ['DATE OF EXPIRY', '', 'LIFETIME'],
+          ['DATE OF ISSUE', '', r.date], ['ISSUING AUTHORITY', '', 'WORLD NAME RANK OFFICE']
+        ],
+        parodyNote: null, parodyColor: '#b03a48', ribbon: null, accentLine: null
+      },
+      uk: {
+        bg: '#182c50', line: '#8fa3cc', frame: '#c9b98f', titleColor: '#f0e7d3',
+        labelColor: '#c8b98f', valueColor: '#f4efe2',
+        titleMain: 'UNITED KINGDOM', titleMainSize: 34, titleAlign: 'center', titleSub: 'PASSPORT · PASSEPORT',
+        docWord: '', docWordSub: '',
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 764, y: 292, w: 190, h: 190, op: 0.12 },
+        motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.08 },
+        nameMode: 'split', nameLabels: [['SURNAME', 'NOM'], ['GIVEN NAMES', 'PRÉNOMS']],
+        fields: [
+          ['NATIONALITY', 'NATIONALITÉ', 'UNITED KINGDOM'], ['SEX', 'SEXE', male ? 'M' : 'F'],
+          ['CARD No.', 'N° DE CARTE', cardNo], ['DATE OF EXPIRY', "DATE D'EXPIRATION", 'LIFETIME'],
+          ['DATE OF ISSUE', 'DATE DE DÉLIVRANCE', r.date], ['ISSUING AUTHORITY', 'AUTORITÉ DE DÉLIVRANCE', 'WORLD NAME RANK OFFICE']
+        ],
+        parodyNote: null, parodyColor: '#d98c7d', ribbon: null, accentLine: '#7a1f2b'
+      },
+      fr: {
+        bg: '#f4eeee', line: '#9db6d9', frame: '#27418f', titleColor: '#27418f',
+        labelColor: '#5b74a8', valueColor: '#26324a',
+        titleMain: 'RÉPUBLIQUE FRANÇAISE', titleMainSize: 35, titleAlign: 'center', titleSub: 'PASSEPORT · PASSPORT',
+        docWord: '', docWordSub: '',
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 772, y: 296, w: 180, h: 180, op: 0.10 },
+        motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.07 },
+        nameMode: 'split', nameLabels: [['Nom', 'Surname'], ['Prénoms', 'Given names']],
+        fields: [
+          ['Nationalité', 'Nationality', 'FRANCE'], ['Sexe', 'Sex', male ? 'M' : 'F'],
+          ['N° de carte', 'Card No.', cardNo], ["Date d'expiration", 'Date of expiry', 'À VIE'],
+          ['Date de délivrance', 'Date of issue', r.date], ['Autorité de délivrance', 'Issuing authority', 'WORLD NAME RANK OFFICE']
+        ],
+        parodyNote: "Document parodique — ceci n'est pas un document officiel", parodyColor: '#b03a48',
+        ribbon: ['#2a4a9e', '#f2f2f2', '#b03a48'], accentLine: null
+      },
+      cn: {
+        bg: '#f6e8e4', line: '#d9a08e', frame: '#a31621', titleColor: '#a31621',
+        labelColor: '#b06a55', valueColor: '#3a2c28',
+        titleMain: '中华人民共和国', titleMainSize: 36, titleAlign: 'center', titleSub: "PEOPLE'S REPUBLIC OF CHINA · PASSPORT",
+        docWord: '', docWordSub: '',
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 796, y: 300, w: 140, h: 140, op: 0.15 },
+        motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.07 },
+        nameMode: 'single', nameLabels: [['姓名', 'Name']],
+        fields: [
+          ['国籍', 'Nationality', '中国'], ['性别', 'Sex', male ? '男' : '女'],
+          ['卡号', 'Card No.', cardNo], ['有效期', 'Date of expiry', '终身有效'],
+          ['签发日期', 'Date of issue', r.date], ['签发机关', 'Issuing authority', '世界名字转换局']
+        ],
+        parodyNote: '本卡为戏仿作品，并非官方证件', parodyColor: '#a31621', ribbon: null, accentLine: null
+      },
+      kr: {
+        bg: '#f3ead8', line: '#c2a878', frame: '#8a6d3f', titleColor: '#5a4632',
+        labelColor: '#97794e', valueColor: '#3d3226',
+        titleMain: '대한민국', titleMainSize: 36, titleAlign: 'center', titleSub: 'REPUBLIC OF KOREA · 여권 PASSPORT',
+        docWord: '', docWordSub: '',
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 716, y: 238, w: 228, h: 228, op: 0.10 },
+        motif: null,
+        nameMode: 'single', nameLabels: [['성명', 'Name']],
+        fields: [
+          ['국적', 'Nationality', '대한민국'], ['성별', 'Sex', male ? '남' : '여'],
+          ['카드 번호', 'Card No.', cardNo], ['유효기간', 'Date of expiry', '평생 유효'],
+          ['발급일', 'Date of issue', r.date], ['발급 기관', 'Issuing authority', 'WORLD NAME RANK OFFICE']
+        ],
+        parodyNote: '패러디 샘플 — 공식 신분증이 아닙니다', parodyColor: '#b4503f', ribbon: null, accentLine: null
+      }
+    };
+    return D[r.country];
   }
 
   function renderCard(r) {
     var c = COUNTRIES[r.country];
-    var t = c.theme;
-    // 姓名の並び・表記は変換先の国の慣習に合わせる（中韓は姓→名でスペースなし）
-    var fullName = c.order === 'familyFirst'
-      ? (r.surnameOut.name + r.givenOut.name)
-      : (r.givenOut.name + ' ' + r.surnameOut.name).toUpperCase();
-    var sexLabel = r.sex === 'male' ? '男（M）' : '女（F）';
-    var cardNo = r.surnameOut.mode === 'rank'
+    var cardNo = r.jpSurnameRank != null
       ? 'RANK-' + ('0000' + r.jpSurnameRank).slice(-4)
       : 'RANK-RARE';
-    var line1 = basisLine('苗字', r.surnameIn, r.jpSurnameRank, r.surnameOut, c.label, false);
-    var line2 = basisLine('名前', r.givenIn, r.jpGivenRank, r.givenOut, c.label, true);
-    var headerMain = (c.order === 'familyFirst') ? c.local : c.en;
-    var headerSub = (c.order === 'familyFirst') ? (c.en + ' — PASSPORT-STYLE NAME CARD') : 'PASSPORT-STYLE NAME CARD';
-    var natDisp = (c.order === 'familyFirst') ? (c.local + ' ' + c.en) : c.en;
+    var d = designsFor(r, cardNo);
+    var p = d.photo;
+    var fieldsX = p.x + p.w + 44;
+    var upper = c.order === 'givenFirst';
 
-    // オリジナルの花マーク（実在の紋章の複製ではない）
-    var petals = '';
-    for (var i = 0; i < 8; i++) {
-      petals += '<ellipse cx="0" cy="-10" rx="4.5" ry="10" transform="rotate(' + (i * 45) + ')"/>';
-    }
-
-    // 顔写真: data URI があれば埋め込み（PNG化でも欠けない）、無ければプレースホルダ
-    var photoBlock;
-    if (r.faceDataUri) {
-      photoBlock =
-        '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="40" y="118" width="128" height="164" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/>' +
-        '<rect x="40" y="118" width="128" height="164" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
-        '<rect x="35" y="113" width="138" height="174" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>';
+    var nameArea = '';
+    if (d.nameMode === 'split') {
+      var sv = upper ? r.surnameOut.name.toUpperCase() : r.surnameOut.name;
+      var gv = upper ? r.givenOut.name.toUpperCase() : r.givenOut.name;
+      nameArea =
+        '<text x="' + fieldsX + '" y="208" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
+          (d.nameLabels[0][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="surnameText" x="' + (fieldsX - 2) + '" y="240" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(sv) + '</text>' +
+        '<text x="' + fieldsX + '" y="278" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[1][0]) +
+          (d.nameLabels[1][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[1][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="givenText" x="' + (fieldsX - 2) + '" y="310" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(gv) + '</text>' +
+        '<path d="M' + fieldsX + ' 326H938" stroke="' + d.labelColor + '" stroke-width=".5" opacity=".5" fill="none"/>';
     } else {
-      photoBlock =
-        '<rect x="40" y="118" width="128" height="164" fill="#ffffff" opacity="0.06"/>' +
-        '<circle cx="104" cy="176" r="24" fill="' + t.accent + '" opacity="0.35"/>' +
-        '<path d="M68 282 C68 248 84 238 104 238 C124 238 140 248 140 282 Z" fill="' + t.accent + '" opacity="0.35"/>' +
-        '<rect x="40" y="118" width="128" height="164" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
-        '<rect x="35" y="113" width="138" height="174" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>';
+      var fullName = r.surnameOut.name + r.givenOut.name;
+      nameArea =
+        '<text x="' + fieldsX + '" y="212" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
+          (d.nameLabels[0][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="fullNameText" x="' + (fieldsX - 2) + '" y="256" font-family="' + SERIF + '" font-size="38" font-weight="700" letter-spacing="1" fill="' + d.valueColor + '">' + esc(fullName) + '</text>' +
+        '<path d="M' + fieldsX + ' 276H938" stroke="' + d.labelColor + '" stroke-width=".5" opacity=".5" fill="none"/>';
     }
 
-    // 仏・韓のみ、ヘッダー下に3色のリボン（国旗そのものや国章の複製ではない色帯）
-    var ribbon = '';
-    if (t.ribbon) {
-      ribbon = '<rect x="28" y="97" width="208" height="3.5" fill="' + t.ribbon[0] + '"/>' +
-        '<rect x="236" y="97" width="208" height="3.5" fill="' + t.ribbon[1] + '"/>' +
-        '<rect x="444" y="97" width="208" height="3.5" fill="' + t.ribbon[2] + '"/>';
+    var gridStartY = d.nameMode === 'split' ? 356 : 308;
+    var grid = '';
+    for (var i = 0; i < d.fields.length; i++) {
+      var fx = fieldsX + (i % 2) * 316;
+      var fy = gridStartY + Math.floor(i / 2) * 66;
+      grid += field2(fx, fy, d.fields[i][0], d.fields[i][1], d.fields[i][2], d);
     }
+
+    var header = '';
+    if (d.titleAlign === 'left') {
+      header =
+        '<text x="64" y="94" font-family="' + SERIF + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="4" fill="' + d.titleColor + '">' + esc(d.titleMain) + '</text>' +
+        '<text x="66" y="122" font-family="' + SANS + '" font-size="12" letter-spacing="6" fill="' + d.labelColor + '">' + esc(d.titleSub) + '</text>' +
+        '<text x="938" y="94" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing="6" fill="' + d.titleColor + '" text-anchor="end">' + esc(d.docWord) + '</text>' +
+        '<text x="938" y="118" font-family="' + SANS + '" font-size="9" letter-spacing="3" fill="' + d.labelColor + '" text-anchor="end">' + esc(d.docWordSub) + '</text>';
+    } else {
+      header =
+        '<text x="500" y="96" font-family="' + SERIF + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="2" fill="' + d.titleColor + '" text-anchor="middle">' + esc(d.titleMain) + '</text>' +
+        '<text x="500" y="124" font-family="' + SANS + '" font-size="12" letter-spacing="4" fill="' + d.labelColor + '" text-anchor="middle">' + esc(d.titleSub) + '</text>';
+    }
+
+    var ribbon = '';
+    if (d.ribbon) {
+      ribbon = '<rect x="30" y="140" width="313" height="4" fill="' + d.ribbon[0] + '"/>' +
+        '<rect x="343" y="140" width="313" height="4" fill="' + d.ribbon[1] + '"/>' +
+        '<rect x="656" y="140" width="314" height="4" fill="' + d.ribbon[2] + '"/>';
+    }
+    var accentLine = d.accentLine
+      ? '<rect x="30" y="140" width="940" height="3" fill="' + d.accentLine + '" opacity=".85"/>'
+      : '';
+
+    var motif = '';
+    if (d.motif) {
+      motif = '<use href="#' + d.motif.kind + '" xlink:href="#' + d.motif.kind + '" transform="translate(' + d.motif.x + ',' + d.motif.y + ') scale(' + d.motif.scale + ')" opacity="' + d.motif.op + '"/>';
+    }
+
+    var parodyNote = d.parodyNote
+      ? '<text x="500" y="562" font-size="10.5" letter-spacing="2" text-anchor="middle" fill="' + d.parodyColor + '" opacity=".9" font-family="' + SERIF + '">' + esc(d.parodyNote) + '</text>'
+      : '';
 
     var svg =
-    '<svg id="cardSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 420" role="img" aria-label="変換結果カード">' +
+    '<svg id="cardSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 618" role="img" aria-label="変換結果カード">' +
       '<defs>' +
-        '<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0" stop-color="' + t.bg1 + '"/><stop offset="1" stop-color="' + t.bg2 + '"/>' +
-        '</linearGradient>' +
-        '<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0" stop-color="' + t.accent + '"/><stop offset="0.5" stop-color="' + t.accentHi + '"/><stop offset="1" stop-color="' + t.accent + '"/>' +
-        '</linearGradient>' +
-        '<pattern id="gpat" width="34" height="34" patternUnits="userSpaceOnUse">' +
-          '<g fill="none" stroke="' + t.accent + '" stroke-width="0.5">' +
-            '<circle cx="17" cy="17" r="16"/><circle cx="0" cy="0" r="16"/><circle cx="34" cy="0" r="16"/>' +
-            '<circle cx="0" cy="34" r="16"/><circle cx="34" cy="34" r="16"/>' +
-          '</g>' +
-        '</pattern>' +
-        '<clipPath id="photoClip"><rect x="40" y="118" width="128" height="164"/></clipPath>' +
+        '<clipPath id="cardClip"><rect width="1000" height="618" rx="30"/></clipPath>' +
+        '<clipPath id="phClip"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>' +
+        patternDefs(d.line) +
       '</defs>' +
-      // 地: 深色グラデーション＋ギョーシェ地紋＋ロゼット
-      '<rect x="2" y="2" width="676" height="416" rx="20" fill="url(#bg)"/>' +
-      '<rect x="2" y="2" width="676" height="416" rx="20" fill="url(#gpat)" opacity="0.05"/>' +
-      guilloche(352, 208, 148, t.accent, 0.09) +
-      guilloche(612, 356, 74, t.accent, 0.07) +
-      // 二重の細罫フレーム
-      '<rect x="10" y="10" width="660" height="400" rx="16" fill="none" stroke="' + t.accent + '" stroke-width="2"/>' +
-      '<rect x="16" y="16" width="648" height="388" rx="12" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.65"/>' +
-      // ヘッダー
-      '<circle cx="56" cy="56" r="25" fill="none" stroke="url(#gold)" stroke-width="1.5"/>' +
-      '<g transform="translate(56,56)" fill="' + t.accent + '">' + petals + '<circle r="4" fill="' + t.accentHi + '"/></g>' +
-      '<text x="94" y="54" font-family="' + SERIF + '" font-size="21" font-weight="bold" letter-spacing="1" fill="url(#gold)">世界名前変換局</text>' +
-      '<text x="94" y="74" font-size="9" letter-spacing="3.5" fill="' + t.accent + '">WORLD NAME RANK OFFICE</text>' +
-      '<text x="626" y="36" font-size="10" letter-spacing="1" fill="' + t.text + '" opacity="0.8" text-anchor="end">' + esc(c.label) + '版 パスポート風カード</text>' +
-      '<text x="626" y="66" font-family="' + SERIF + '" font-size="26" font-weight="bold" letter-spacing="1" fill="url(#gold)" text-anchor="end">' + esc(headerMain) + '</text>' +
-      '<text x="626" y="84" font-size="8.5" letter-spacing="2" fill="' + t.accent + '" text-anchor="end">' + esc(headerSub) + '</text>' +
-      '<line x1="28" y1="101" x2="652" y2="101" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.6"/>' +
-      ribbon +
-      // 顔写真（プールからランダム表示／取得失敗時はプレースホルダ）
-      photoBlock +
-      '<text x="104" y="304" font-size="8.5" letter-spacing="3" fill="' + t.accent + '" text-anchor="middle">' + esc(c.labels.photo) + '</text>' +
-      // 氏名
-      '<text x="196" y="138" font-size="10" letter-spacing="2.5" fill="' + t.accent + '">氏名 / ' + esc(c.labels.name) + '</text>' +
-      '<text id="fullNameText" x="196" y="182" font-family="' + SERIF + '" font-size="42" font-weight="bold" letter-spacing="0.5" fill="url(#gold)">' + esc(fullName) + '</text>' +
-      '<line x1="196" y1="198" x2="652" y2="198" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.55"/>' +
-      // 項目
-      field(196, 220, '国籍 / ' + c.labels.nationality, c.label + '（' + natDisp + '）', t) +
-      field(428, 220, '性別 / ' + c.labels.sex, sexLabel, t) +
-      field(196, 262, '発行日 / DATE OF ISSUE', r.date, t) +
-      field(428, 262, '有効期限 / EXPIRY', '一生有効（LIFETIME）', t) +
-      field(196, 304, '発行機関 / AUTHORITY', '世界名前変換局', t) +
-      field(428, 304, 'カード番号 / CARD No.', cardNo, t) +
-      // 根拠
-      '<rect x="28" y="330" width="624" height="44" rx="8" fill="#ffffff" opacity="0.07"/>' +
-      '<rect x="28" y="330" width="624" height="44" rx="8" fill="none" stroke="' + t.accent + '" stroke-width="0.75" opacity="0.8"/>' +
-      '<text x="42" y="350" font-size="12" fill="' + t.text + '">' + esc(line1) + '</text>' +
-      '<text x="42" y="367" font-size="12" fill="' + t.text + '">' + esc(line2) + '</text>' +
-      // ハンコ（架空機関のジョーク印。公印の複製ではない）
-      '<g transform="translate(598,246) rotate(-14)" opacity="0.94">' +
-        '<circle r="47" fill="none" stroke="#e0483a" stroke-width="3"/>' +
-        '<circle r="39" fill="none" stroke="#e0483a" stroke-width="1.2"/>' +
-        '<text y="-22" font-size="8" fill="#e0483a" text-anchor="middle">世界名前変換局</text>' +
-        '<text y="1" font-size="16" font-weight="bold" fill="#e0483a" text-anchor="middle">順位</text>' +
-        '<text y="20" font-size="16" font-weight="bold" fill="#e0483a" text-anchor="middle">変換済</text>' +
-        '<text y="33" font-size="8" fill="#e0483a" text-anchor="middle">' + r.date + '</text>' +
+      '<g clip-path="url(#cardClip)">' +
+        '<rect width="1000" height="618" fill="' + d.bg + '"/>' +
+        guillocheLayers(d.line) +
+        motif +
+        ghostBlock(r, d.ghost) +
+        '<rect width="1000" height="618" filter="url(#grain)" opacity=".35"/>' +
+        // フレーム
+        '<rect x="14" y="14" width="972" height="590" rx="18" fill="none" stroke="' + d.frame + '" stroke-width="1.2"/>' +
+        '<rect x="20" y="20" width="960" height="578" rx="14" fill="none" stroke="' + d.frame + '" stroke-width=".4" opacity=".6"/>' +
+        header +
+        ribbon +
+        accentLine +
+        '<path d="M30 148H970" stroke="' + d.frame + '" stroke-width=".6" opacity=".55" fill="none"/>' +
+        // 顔写真＋項目
+        photoBlock(r, p, d.frame, d.line) +
+        nameArea +
+        grid +
+        // PARODY 透かし（斜め・全面）
+        '<text x="500" y="352" font-family="' + SERIF + '" font-size="118" font-weight="800" letter-spacing="12" fill="' + d.parodyColor + '" opacity=".10" text-anchor="middle" transform="rotate(-22 500 330)">PARODY</text>' +
+        // ハンコ（写真の隅に重ねる）
+        stampBlock(p.x + p.w - 2, p.y + p.h - 2, 0.95, r.date) +
+        // フッター注記（全版共通）
+        parodyNote +
+        '<text x="500" y="588" font-family="' + SANS + '" font-size="8.5" letter-spacing="3" text-anchor="middle" fill="' + d.labelColor + '">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT</text>' +
       '</g>' +
-      // フッター（免責）
-      '<text x="340" y="397" font-size="11" font-weight="bold" fill="#ff9a86" text-anchor="middle">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT（本物の身分証ではありません）</text>' +
     '</svg>';
 
     $('cardWrap').innerHTML = svg;
-    fitName();
+    if (d.nameMode === 'split') {
+      fitText('surnameText', 592, 30);
+      fitText('givenText', 592, 30);
+    } else {
+      fitText('fullNameText', 592, 38);
+    }
   }
 
-  function field(x, y, label, value, t) {
-    return '<text x="' + x + '" y="' + y + '" font-size="9.5" letter-spacing="1.5" fill="' + t.accent + '">' + esc(label) + '</text>' +
-      '<text x="' + x + '" y="' + (y + 19) + '" font-size="14.5" font-weight="bold" fill="' + t.text + '">' + esc(value) + '</text>';
-  }
-
-  function fitName() {
-    var el = document.getElementById('fullNameText');
+  function fitText(id, max, size) {
+    var el = document.getElementById(id);
     if (!el) return;
-    var max = 450, size = 42;
     el.setAttribute('font-size', size);
-    // SVGTextContentElement.getComputedTextLength はブラウザ依存だが主要環境で動作
     try {
-      while (el.getComputedTextLength() > max && size > 16) {
+      while (el.getComputedTextLength() > max && size > 14) {
         size -= 2;
         el.setAttribute('font-size', size);
       }
@@ -428,8 +933,8 @@ function init() {
       img.onload = function () {
         var scale = 2;
         var canvas = document.createElement('canvas');
-        canvas.width = 680 * scale;
-        canvas.height = 420 * scale;
+        canvas.width = 1000 * scale;
+        canvas.height = 618 * scale;
         var ctx = canvas.getContext('2d');
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -454,22 +959,23 @@ function init() {
       a.download = fileName();
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    }).catch(function () { msgEl.textContent = '画像の作成に失敗しました。'; });
+    }).catch(function () { msgEl.textContent = T().msgPngFailed; });
   });
 
   shareBtn.addEventListener('click', function () {
     cardToPngBlob().then(function (b) {
       var file = new File([b], fileName(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: 'わたしの' + '外国版の名前' }).catch(function () {});
+        navigator.share({ files: [file], title: T().shareTitle }).catch(function () {});
       } else {
-        // フォールバック: ダウンロード
         var a = document.createElement('a');
         a.href = URL.createObjectURL(b);
         a.download = fileName();
         a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       }
-    }).catch(function () { msgEl.textContent = '画像の作成に失敗しました。'; });
+    }).catch(function () { msgEl.textContent = T().msgPngFailed; });
   });
+
+  applyLang(state.uiLang);
 }
