@@ -1,17 +1,18 @@
 :root {
-  --sky: #3f9fd8;
-  --sky-dark: #1d6fa8;
-  --sky-light: #e8f7ff;
-  --ink: #123a52;
-  --muted: #5b8db0;
-  --border: #bfe6fa;
-  --danger: #c0392b;
+  --paper: #f7f4ee;
+  --navy: #23406b;
+  --navy-dark: #1a3050;
+  --gold: #b39b5e;
+  --ink: #1f2a37;
+  --muted: #6f7a6a;
+  --border: #ddd5c4;
+  --danger: #b03a2e;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-  background: linear-gradient(180deg, #f2fbff 0%, #dff3ff 100%);
+  background: linear-gradient(180deg, #faf8f3 0%, #f3efe6 100%);
   color: var(--ink);
   min-height: 100vh;
 }
@@ -21,46 +22,50 @@ body {
 }
 .site-header h1 {
   margin: 0 0 8px;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-size: 30px;
-  color: var(--sky-dark);
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--navy-dark);
+  letter-spacing: 0.08em;
 }
 .tagline { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 main { max-width: 720px; margin: 0 auto; padding: 12px 16px 32px; }
 
 .status {
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 10px 14px;
   font-size: 13px;
   margin: 8px 0 16px;
-  background: #fff;
+  background: #fffdf8;
   border: 1px solid var(--border);
   color: var(--muted);
 }
-.status.ok { color: var(--sky-dark); border-color: var(--sky); }
-.status.preparing { color: #a86a1d; border-color: #f0d9a8; background: #fffaf0; }
+.status.ok { color: var(--navy); border-color: var(--gold); }
+.status.preparing { color: #8a6d1f; border-color: #e3d194; background: #fffaf0; }
 
 .form {
-  background: #fff;
+  background: #fffdf8;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: 0 4px 18px rgba(63, 159, 216, 0.12);
+  box-shadow: 0 2px 10px rgba(31, 42, 55, 0.06);
 }
-.field-label { font-size: 13px; font-weight: bold; color: var(--sky-dark); margin-top: 10px; }
+.field-label { font-size: 13px; font-weight: bold; color: var(--navy); margin-top: 10px; }
 .field-label:first-child { margin-top: 0; }
 .form input[type="text"] {
   font-size: 18px;
   padding: 12px 14px;
-  border: 2px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   outline: none;
   width: 100%;
+  background: #fff;
+  color: var(--ink);
 }
-.form input[type="text"]:focus { border-color: var(--sky); }
+.form input[type="text"]:focus { border-color: var(--gold); }
 .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
 .pill-group label { flex: 1; min-width: 84px; }
 .pill-group input { position: absolute; opacity: 0; pointer-events: none; }
@@ -68,46 +73,46 @@ main { max-width: 720px; margin: 0 auto; padding: 12px 16px 32px; }
   display: block;
   text-align: center;
   padding: 11px 8px;
-  border: 2px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
   background: #fff;
   color: var(--ink);
 }
 .pill-group input:checked + span {
-  background: var(--sky);
-  border-color: var(--sky);
+  background: var(--navy);
+  border-color: var(--navy);
   color: #fff;
   font-weight: bold;
 }
-.pill-group input:focus-visible + span { outline: 3px solid #9fd3f2; outline-offset: 2px; }
+.pill-group input:focus-visible + span { outline: 3px solid #cdbd93; outline-offset: 2px; }
 
 button {
   font: inherit;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 13px 20px;
   cursor: pointer;
-  border: 2px solid var(--sky);
+  border: 1px solid var(--navy);
 }
 button.primary {
-  background: var(--sky);
+  background: var(--navy);
   color: #fff;
   font-weight: bold;
   font-size: 16px;
 }
-button.primary:disabled { background: #b9dcee; border-color: #b9dcee; cursor: not-allowed; }
-button.secondary { background: #fff; color: var(--sky-dark); font-size: 14px; }
+button.primary:disabled { background: #a7b2c2; border-color: #a7b2c2; cursor: not-allowed; }
+button.secondary { background: #fff; color: var(--navy); font-size: 14px; }
 #convertBtn { margin-top: 16px; width: 100%; }
 .form-msg { color: var(--danger); font-size: 13px; margin: 6px 0 0; min-height: 1em; }
 
 .result { margin-top: 24px; }
 .card-wrap {
-  background: #fff;
+  background: #fffdf8;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 12px;
-  box-shadow: 0 4px 18px rgba(63, 159, 216, 0.12);
+  box-shadow: 0 2px 10px rgba(31, 42, 55, 0.06);
 }
 .card-wrap svg { width: 100%; height: auto; display: block; }
 .card-placeholder { text-align: center; color: var(--muted); padding: 32px 0; margin: 0; font-size: 14px; }
@@ -116,14 +121,20 @@ button.secondary { background: #fff; color: var(--sky-dark); font-size: 14px; }
 
 .about {
   margin-top: 28px;
-  background: #fff;
+  background: #fffdf8;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 18px 20px;
   font-size: 14px;
   line-height: 1.8;
 }
-.about h2 { margin: 0 0 6px; font-size: 17px; color: var(--sky-dark); }
+.about h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  color: var(--navy-dark);
+  letter-spacing: 0.04em;
+}
 .about ul { margin: 0; padding-left: 20px; }
 .about .note { color: var(--muted); font-size: 12.5px; }
 
@@ -148,7 +159,7 @@ button.secondary { background: #fff; color: var(--sky-dark); font-size: 14px; }
   font-size: 14px;
   padding: 5px 8px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   background: #fff;
   color: inherit;
 }
@@ -163,3 +174,28 @@ button.secondary { background: #fff; color: var(--sky-dark); font-size: 14px; }
   text-align: center;
 }
 .basis-text p { margin: 2px 0; }
+
+/* 画像保存モーダル（iOS向け：長押しで写真に追加） */
+.save-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 42, 55, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.save-modal-box {
+  background: #fffdf8;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(31, 42, 55, 0.25);
+}
+.save-modal-box img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.save-modal-box p { font-size: 14px; line-height: 1.7; color: var(--ink); margin: 12px 0; }
+.save-modal-box button { min-width: 140px; }

@@ -66,8 +66,8 @@
       <p id="basisLine2"></p>
     </div>
     <div id="resultTools" class="result-tools" style="display:none">
-      <button id="rerollBtn" class="secondary" type="button" style="display:none">🎲 珍しい名前を再抽選</button>
-      <button id="shareBtn" class="primary" type="button">画像をシェア</button>
+      <button id="rerollBtn" class="secondary" type="button" style="display:none">珍しい名前を再抽選</button>
+      <button id="shareBtn" class="primary" type="button">画像を保存</button>
       <button id="downloadBtn" class="secondary" type="button">PNGをダウンロード</button>
     </div>
   </section>
@@ -88,6 +88,14 @@
   <p id="footerText">世界名前変換局 World Name Rank Office（架空の機関です）</p>
 </footer>
 
-<script src="app.js?v=5"></script>
+<div id="saveModal" class="save-modal" style="display:none" role="dialog" aria-modal="true">
+  <div class="save-modal-box">
+    <img id="saveModalImg" alt="">
+    <p id="saveModalText">画像を長押しして「写真に追加」してください</p>
+    <button id="saveModalClose" class="secondary" type="button">閉じる</button>
+  </div>
+</div>
+
+<script src="app.js?v=6"></script>
 </body>
 </html>

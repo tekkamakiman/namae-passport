@@ -40,7 +40,8 @@ var I18N = {
     sexLabel: '性別', sexMale: '男', sexFemale: '女',
     countryLabel: '変換先の国', convertBtn: '変換する',
     cardPlaceholder: 'ここにパスポート風カードが出ます',
-    rerollBtn: '🎲 珍しい名前を再抽選', shareBtn: '画像をシェア', downloadBtn: 'PNGをダウンロード',
+    rerollBtn: '珍しい名前を再抽選', shareBtn: '画像を保存', downloadBtn: 'PNGをダウンロード',
+    saveHint: '画像を長押しして「写真に追加」してください', saveClose: '閉じる',
     shareTitle: 'わたしの外国版の名前',
     msgNeedBoth: '苗字と下の名前の両方を入れてください。',
     msgNotReady: '日本側データがまだ届いていないので変換できません。',
@@ -86,7 +87,8 @@ var I18N = {
     sexLabel: 'Sex', sexMale: 'Male', sexFemale: 'Female',
     countryLabel: 'Destination country', convertBtn: 'Convert',
     cardPlaceholder: 'Your passport-style card will appear here',
-    rerollBtn: '🎲 Re-roll rare names', shareBtn: 'Share image', downloadBtn: 'Download PNG',
+    rerollBtn: 'Re-roll rare names', shareBtn: 'Save image', downloadBtn: 'Download PNG',
+    saveHint: 'Long-press the image and choose "Add to Photos"', saveClose: 'Close',
     shareTitle: 'My name, foreign edition',
     msgNeedBoth: 'Please enter both your family name and given name.',
     msgNotReady: 'The Japanese data has not loaded yet, so conversion is unavailable.',
@@ -132,7 +134,8 @@ var I18N = {
     sexLabel: 'Sexe', sexMale: 'Homme', sexFemale: 'Femme',
     countryLabel: 'Pays de destination', convertBtn: 'Convertir',
     cardPlaceholder: 'Votre carte façon passeport apparaîtra ici',
-    rerollBtn: '🎲 Relancer les noms rares', shareBtn: "Partager l'image", downloadBtn: 'Télécharger le PNG',
+    rerollBtn: 'Relancer les noms rares', shareBtn: "Enregistrer l'image", downloadBtn: 'Télécharger le PNG',
+    saveHint: 'Appuyez longuement sur l’image, puis choisissez « Ajouter à Photos »', saveClose: 'Fermer',
     shareTitle: 'Mon nom en version étrangère',
     msgNeedBoth: 'Veuillez saisir votre nom et votre prénom.',
     msgNotReady: 'Les données japonaises ne sont pas encore chargées.',
@@ -178,7 +181,8 @@ var I18N = {
     sexLabel: '性别', sexMale: '男', sexFemale: '女',
     countryLabel: '目的地国家', convertBtn: '转换',
     cardPlaceholder: '护照风格卡片将显示在这里',
-    rerollBtn: '🎲 重新抽取稀有名字', shareBtn: '分享图片', downloadBtn: '下载 PNG',
+    rerollBtn: '重新抽取稀有名字', shareBtn: '保存图片', downloadBtn: '下载 PNG',
+    saveHint: '长按图片，选择「添加到照片」', saveClose: '关闭',
     shareTitle: '我的外国版名字',
     msgNeedBoth: '请输入姓氏和名字。',
     msgNotReady: '日本数据尚未加载，无法转换。',
@@ -224,7 +228,8 @@ var I18N = {
     sexLabel: '성별', sexMale: '남성', sexFemale: '여성',
     countryLabel: '변환할 국가', convertBtn: '변환하기',
     cardPlaceholder: '여권 스타일 카드가 여기에 표시됩니다',
-    rerollBtn: '🎲 희귀 이름 다시 뽑기', shareBtn: '이미지 공유', downloadBtn: 'PNG 다운로드',
+    rerollBtn: '희귀 이름 다시 뽑기', shareBtn: '이미지 저장', downloadBtn: 'PNG 다운로드',
+    saveHint: '이미지를 길게 눌러 "사진에 추가"를 선택하세요', saveClose: '닫기',
     shareTitle: '내 이름 외국 버전',
     msgNeedBoth: '성과 이름을 모두 입력해 주세요.',
     msgNotReady: '일본 데이터가 아직 로드되지 않아 변환할 수 없습니다.',
@@ -354,6 +359,10 @@ function init() {
   var rerollBtn = $('rerollBtn');
   var shareBtn = $('shareBtn');
   var downloadBtn = $('downloadBtn');
+  var saveModal = $('saveModal');
+  var saveModalImg = $('saveModalImg');
+  var saveModalText = $('saveModalText');
+  var saveModalClose = $('saveModalClose');
   var msgEl = $('formMsg');
 
   function T() { return I18N[state.uiLang]; }
@@ -406,6 +415,8 @@ function init() {
     rerollBtn.textContent = t.rerollBtn;
     shareBtn.textContent = t.shareBtn;
     downloadBtn.textContent = t.downloadBtn;
+    setText('saveModalText', t.saveHint);
+    setText('saveModalClose', t.saveClose);
     setText('aboutTitle', t.aboutTitle);
     setText('about1', t.about1);
     setText('about2', t.about2);
@@ -952,27 +963,58 @@ function init() {
     return r ? ('name-card-' + r.country + '.png') : 'name-card.png';
   }
 
+  function downloadBlob(b) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = fileName();
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
   downloadBtn.addEventListener('click', function () {
-    cardToPngBlob().then(function (b) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
-      a.download = fileName();
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    }).catch(function () { msgEl.textContent = T().msgPngFailed; });
+    cardToPngBlob().then(downloadBlob)
+      .catch(function () { msgEl.textContent = T().msgPngFailed; });
   });
+
+  /* スマート保存: 共有シート → iOSモーダル → ダウンロード の順に振り分け */
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function openSaveModal(b) {
+    if (!saveModal || !saveModalImg) { downloadBlob(b); return; }
+    if (saveModalImg.src) URL.revokeObjectURL(saveModalImg.src);
+    saveModalImg.src = URL.createObjectURL(b);
+    saveModal.style.display = 'flex';
+  }
+
+  function closeSaveModal() {
+    if (!saveModal) return;
+    saveModal.style.display = 'none';
+    if (saveModalImg && saveModalImg.src) {
+      URL.revokeObjectURL(saveModalImg.src);
+      saveModalImg.removeAttribute('src');
+    }
+  }
+
+  if (saveModalClose) saveModalClose.addEventListener('click', closeSaveModal);
+  if (saveModal) {
+    saveModal.addEventListener('click', function (e) {
+      if (e.target === saveModal) closeSaveModal();
+    });
+  }
 
   shareBtn.addEventListener('click', function () {
     cardToPngBlob().then(function (b) {
       var file = new File([b], fileName(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         navigator.share({ files: [file], title: T().shareTitle }).catch(function () {});
+      } else if (isIOS()) {
+        openSaveModal(b);
       } else {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(b);
-        a.download = fileName();
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        downloadBlob(b);
       }
     }).catch(function () { msgEl.textContent = T().msgPngFailed; });
   });
