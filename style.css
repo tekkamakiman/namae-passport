@@ -145,6 +145,7 @@ button.secondary { background: var(--panel); color: var(--navy); font-size: 14px
 .card-placeholder { text-align: center; color: var(--muted); padding: 32px 0; margin: 0; font-size: 14px; }
 .result-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .result-tools button { flex: 1; min-width: 140px; }
+.share-img-hint { margin: 10px auto 0; max-width: 640px; font-size: 13px; line-height: 1.7; color: var(--navy); text-align: center; }
 
 .about {
   margin-top: 28px;

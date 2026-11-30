@@ -47,6 +47,8 @@ var I18N = {
     cardPlaceholder: 'ここにパスポート風カードが出ます',
     rerollBtn: '珍しい名前を再抽選', saveBtn: '画像を保存',
     shareXBtn: 'Xでシェア', shareThreadsBtn: 'Threadsでシェア', shareLineBtn: 'LINEでシェア',
+    shareImgBtn: '画像つきでシェア',
+    shareImgHint: '画像を保存しました。投稿するときに添付してね',
     saveHint: '画像を長押しして「写真に追加」してください', saveClose: '閉じる',
     animInquiry: '照会中…', animChecking: '順位を確認中…', animPrinting: '印字中…', animIssued: '発行しました。', animRerolling: '再抽選中…', animRerolled: '再抽選しました。',
     snsText: function (origName, countryName, fullName) { return origName + '、' + countryName + 'だと『' + fullName + '』になるらしい。名前の人気順位そのままで変換するジョークサイト。あなたの名前だとどうなる？'; },
@@ -96,6 +98,8 @@ var I18N = {
     cardPlaceholder: 'Your passport-style card will appear here',
     rerollBtn: 'Re-roll rare names', saveBtn: 'Save image',
     shareXBtn: 'Share on X', shareThreadsBtn: 'Share on Threads', shareLineBtn: 'Share on LINE',
+    shareImgBtn: 'Share with image',
+    shareImgHint: 'Image saved — attach it when you post!',
     saveHint: 'Long-press the image and choose "Add to Photos"', saveClose: 'Close',
     animInquiry: 'Checking records…', animChecking: 'Verifying ranks…', animPrinting: 'Printing…', animIssued: 'Issued.', animRerolling: 'Re-rolling…', animRerolled: 'Re-rolled.',
     snsText: function (origName, countryName, fullName) { return 'The ' + countryName + ' version of my name (' + origName + ') is apparently "' + fullName + '". This joke site converts your name by its exact popularity rank. What would yours be?'; },
@@ -145,6 +149,8 @@ var I18N = {
     cardPlaceholder: 'Votre carte façon passeport apparaîtra ici',
     rerollBtn: 'Relancer les noms rares', saveBtn: "Enregistrer l'image",
     shareXBtn: 'Partager sur X', shareThreadsBtn: 'Partager sur Threads', shareLineBtn: 'Partager sur LINE',
+    shareImgBtn: "Partager avec l'image",
+    shareImgHint: "Image enregistrée — pensez à la joindre à votre publication !",
     saveHint: 'Appuyez longuement sur l’image, puis choisissez « Ajouter à Photos »', saveClose: 'Fermer',
     animInquiry: 'Vérification en cours…', animChecking: 'Contrôle des rangs…', animPrinting: 'Impression…', animIssued: 'Carte délivrée.', animRerolling: 'Nouveau tirage…', animRerolled: 'Nouveau tirage effectué.',
     snsText: function (origName, countryName, fullName) { return 'Apparemment, ' + origName + ' deviendrait « ' + fullName + ' » (' + countryName + '). Un site décalé qui convertit les noms selon leur rang exact de popularité. Et vous, ça donnerait quoi ?'; },
@@ -194,6 +200,8 @@ var I18N = {
     cardPlaceholder: '护照风格卡片将显示在这里',
     rerollBtn: '重新抽取稀有名字', saveBtn: '保存图片',
     shareXBtn: '在 X 上分享', shareThreadsBtn: '在 Threads 上分享', shareLineBtn: '在 LINE 上分享',
+    shareImgBtn: '带图分享',
+    shareImgHint: '图片已保存，发布时记得附上哦',
     saveHint: '长按图片，选择「添加到照片」', saveClose: '关闭',
     animInquiry: '正在查询…', animChecking: '正在确认排名…', animPrinting: '正在打印…', animIssued: '已发行。', animRerolling: '正在重新抽取…', animRerolled: '已重新抽取。',
     snsText: function (origName, countryName, fullName) { return '听说' + origName + '换成' + countryName + '版，就会变成"' + fullName + '"。一个按名字人气排名原样转换的搞笑网站。你的名字会变成什么？'; },
@@ -243,6 +251,8 @@ var I18N = {
     cardPlaceholder: '여권 스타일 카드가 여기에 표시됩니다',
     rerollBtn: '희귀 이름 다시 뽑기', saveBtn: '이미지 저장',
     shareXBtn: 'X에 공유', shareThreadsBtn: 'Threads에 공유', shareLineBtn: 'LINE에 공유',
+    shareImgBtn: '이미지와 함께 공유',
+    shareImgHint: '이미지가 저장됐어요. 게시할 때 첨부해 주세요',
     saveHint: '이미지를 길게 눌러 "사진에 추가"를 선택하세요', saveClose: '닫기',
     animInquiry: '조회 중…', animChecking: '순위를 확인 중…', animPrinting: '인자 중…', animIssued: '발급했습니다.', animRerolling: '다시 뽑는 중…', animRerolled: '다시 뽑았습니다.',
     snsText: function (origName, countryName, fullName) { return origName + ', ' + countryName + ' 버전으로는 "' + fullName + '"가 된대요. 이름 인기 순위를 그대로 바꿔주는 조크 사이트. 당신의 이름은 어떻게 바뀔까요?'; },
@@ -410,6 +420,7 @@ function init() {
   var shareXBtn = $('shareXBtn');
   var shareThreadsBtn = $('shareThreadsBtn');
   var shareLineBtn = $('shareLineBtn');
+  var shareImgBtn = $('shareImgBtn');
   var saveModal = $('saveModal');
   var saveModalImg = $('saveModalImg');
   var saveModalText = $('saveModalText');
@@ -468,6 +479,9 @@ function init() {
     if (shareXBtn) shareXBtn.textContent = t.shareXBtn;
     if (shareThreadsBtn) shareThreadsBtn.textContent = t.shareThreadsBtn;
     if (shareLineBtn) shareLineBtn.textContent = t.shareLineBtn;
+    if (shareImgBtn) shareImgBtn.textContent = t.shareImgBtn;
+    var imgHintEl = $('shareImgHint');
+    if (imgHintEl && imgHintEl.style.display !== 'none') imgHintEl.textContent = t.shareImgHint;
     setText('saveModalText', t.saveHint);
     setText('saveModalClose', t.saveClose);
     setText('aboutTitle', t.aboutTitle);
@@ -1379,6 +1393,37 @@ function init() {
   if (shareXBtn) shareXBtn.addEventListener('click', function () { openSns('x'); });
   if (shareThreadsBtn) shareThreadsBtn.addEventListener('click', function () { openSns('threads'); });
   if (shareLineBtn) shareLineBtn.addEventListener('click', function () { openSns('line'); });
+
+  /* 画像つきシェア: Web Share API の files 共有でカードPNGを添付して投稿できるようにする */
+  function showShareImgHint() {
+    var el = $('shareImgHint');
+    if (!el) return;
+    el.textContent = T().shareImgHint;
+    el.style.display = '';
+  }
+  if (shareImgBtn) shareImgBtn.addEventListener('click', function () {
+    // 保存と同様、アニメーション途中でも書き出すのは必ず最終静止状態
+    var wasAnimating = state.animating;
+    forceFinalState();
+    if (wasAnimating) setIssue(T().animIssued);
+    cardToPngBlob().then(function (b) {
+      var file = new File([b], fileName(), { type: 'image/png' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        // 汎用のシェア文（snsText流用・ハッシュタグなし）を添えて共有シートを開く。
+        // ユーザーがキャンセルした場合（AbortError 等）は何もしない。
+        var payload = { files: [file] };
+        if (state.lastResult) payload.text = snsTextFor(state.uiLang, state.lastResult);
+        navigator.share(payload).catch(function () {});
+      } else if (isIOS()) {
+        // files共有が使えない環境では保存フローに流し、添付を促すヒントを出す
+        openSaveModal(b);
+        showShareImgHint();
+      } else {
+        downloadBlob(b);
+        showShareImgHint();
+      }
+    }).catch(function () { msgEl.textContent = T().msgPngFailed; });
+  });
 
   applyLang(state.uiLang);
 }
