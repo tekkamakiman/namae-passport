@@ -14,9 +14,12 @@ var COUNTRY_ORDER = ['jp', 'us', 'uk', 'fr', 'cn', 'kr'];
 
 var SITE_URL = 'https://tekkamakiman.github.io/namae-passport/';
 
-var SERIF = "'Playfair Display','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho',Georgia,'Times New Roman',serif";
-var SANS = "'Helvetica Neue',Helvetica,Arial,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP','Noto Sans SC','Noto Sans KR',sans-serif";
-var GOLD = '#D9C7A0';
+var TITLE_FONT = "'Cinzel','Kaisei Tokumin','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Yu Mincho',serif";
+var KAISEI = "'Kaisei Tokumin','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Yu Mincho',serif";
+var LABEL_FONT = "'Barlow Condensed','BIZ UDPGothic','Noto Sans JP','Noto Sans SC','Noto Sans KR','Hiragino Sans',sans-serif";
+var VALUE_FONT = "'Courier Prime','Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Yu Mincho',monospace";
+var SERIF_CJK = "'Shippori Mincho','Noto Serif CJK JP','Noto Serif SC','Noto Serif KR','Hiragino Mincho ProN','Yu Mincho',serif";
+var STAMP_RED = '#c93a2b';
 
 /* ---------- UI多言語辞書 ---------- */
 var COUNTRY_NAMES = {
@@ -45,6 +48,7 @@ var I18N = {
     rerollBtn: '珍しい名前を再抽選', saveBtn: '画像を保存',
     shareXBtn: 'Xでシェア', shareThreadsBtn: 'Threadsでシェア', shareLineBtn: 'LINEでシェア',
     saveHint: '画像を長押しして「写真に追加」してください', saveClose: '閉じる',
+    animInquiry: '照会中…', animChecking: '順位を確認中…', animPrinting: '印字中…', animIssued: '発行しました。', animRerolling: '再抽選中…', animRerolled: '再抽選しました。',
     snsText: function (origName, countryName, fullName) { return origName + '、' + countryName + 'だと『' + fullName + '』になるらしい。名前の人気順位そのままで変換するジョークサイト。あなたの名前だとどうなる？'; },
     msgNeedBoth: '苗字と下の名前の両方を入れてください。',
     msgNotReady: '日本側データがまだ届いていないので変換できません。',
@@ -93,6 +97,7 @@ var I18N = {
     rerollBtn: 'Re-roll rare names', saveBtn: 'Save image',
     shareXBtn: 'Share on X', shareThreadsBtn: 'Share on Threads', shareLineBtn: 'Share on LINE',
     saveHint: 'Long-press the image and choose "Add to Photos"', saveClose: 'Close',
+    animInquiry: 'Checking records…', animChecking: 'Verifying ranks…', animPrinting: 'Printing…', animIssued: 'Issued.', animRerolling: 'Re-rolling…', animRerolled: 'Re-rolled.',
     snsText: function (origName, countryName, fullName) { return 'The ' + countryName + ' version of my name (' + origName + ') is apparently "' + fullName + '". This joke site converts your name by its exact popularity rank. What would yours be?'; },
     msgNeedBoth: 'Please enter both your family name and given name.',
     msgNotReady: 'The Japanese data has not loaded yet, so conversion is unavailable.',
@@ -141,6 +146,7 @@ var I18N = {
     rerollBtn: 'Relancer les noms rares', saveBtn: "Enregistrer l'image",
     shareXBtn: 'Partager sur X', shareThreadsBtn: 'Partager sur Threads', shareLineBtn: 'Partager sur LINE',
     saveHint: 'Appuyez longuement sur l’image, puis choisissez « Ajouter à Photos »', saveClose: 'Fermer',
+    animInquiry: 'Vérification en cours…', animChecking: 'Contrôle des rangs…', animPrinting: 'Impression…', animIssued: 'Carte délivrée.', animRerolling: 'Nouveau tirage…', animRerolled: 'Nouveau tirage effectué.',
     snsText: function (origName, countryName, fullName) { return 'Apparemment, ' + origName + ' deviendrait « ' + fullName + ' » (' + countryName + '). Un site décalé qui convertit les noms selon leur rang exact de popularité. Et vous, ça donnerait quoi ?'; },
     msgNeedBoth: 'Veuillez saisir votre nom et votre prénom.',
     msgNotReady: 'Les données japonaises ne sont pas encore chargées.',
@@ -189,6 +195,7 @@ var I18N = {
     rerollBtn: '重新抽取稀有名字', saveBtn: '保存图片',
     shareXBtn: '在 X 上分享', shareThreadsBtn: '在 Threads 上分享', shareLineBtn: '在 LINE 上分享',
     saveHint: '长按图片，选择「添加到照片」', saveClose: '关闭',
+    animInquiry: '正在查询…', animChecking: '正在确认排名…', animPrinting: '正在打印…', animIssued: '已发行。', animRerolling: '正在重新抽取…', animRerolled: '已重新抽取。',
     snsText: function (origName, countryName, fullName) { return '听说' + origName + '换成' + countryName + '版，就会变成"' + fullName + '"。一个按名字人气排名原样转换的搞笑网站。你的名字会变成什么？'; },
     msgNeedBoth: '请输入姓氏和名字。',
     msgNotReady: '日本数据尚未加载，无法转换。',
@@ -237,6 +244,7 @@ var I18N = {
     rerollBtn: '희귀 이름 다시 뽑기', saveBtn: '이미지 저장',
     shareXBtn: 'X에 공유', shareThreadsBtn: 'Threads에 공유', shareLineBtn: 'LINE에 공유',
     saveHint: '이미지를 길게 눌러 "사진에 추가"를 선택하세요', saveClose: '닫기',
+    animInquiry: '조회 중…', animChecking: '순위를 확인 중…', animPrinting: '인자 중…', animIssued: '발급했습니다.', animRerolling: '다시 뽑는 중…', animRerolled: '다시 뽑았습니다.',
     snsText: function (origName, countryName, fullName) { return origName + ', ' + countryName + ' 버전으로는 "' + fullName + '"가 된대요. 이름 인기 순위를 그대로 바꿔주는 조크 사이트. 당신의 이름은 어떻게 바뀔까요?'; },
     msgNeedBoth: '성과 이름을 모두 입력해 주세요.',
     msgNotReady: '일본 데이터가 아직 로드되지 않아 변환할 수 없습니다.',
@@ -383,7 +391,11 @@ function init() {
     faceCountCache: {},
     lastInput: null,
     lastResult: null,
-    uiLang: 'ja'
+    uiLang: 'ja',
+    animTimers: [],
+    animIntervals: [],
+    displayNames: null,
+    animating: false
   };
   try {
     var saved = window.localStorage.getItem('nr-ui-lang');
@@ -544,6 +556,17 @@ function init() {
     return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
   }
 
+  // カード印字用の日付（DESIGN.md §9: 米・英・仏は「30 NOV 2026」形式、日・中・韓は yyyy.mm.dd）
+  var MONTHS_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  function cardDateStr(country) {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    if (country === 'us' || country === 'uk' || country === 'fr') {
+      return p(d.getDate()) + ' ' + MONTHS_EN[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+
   /* ---------- 根拠テキスト（カード外・UI言語に追随） ---------- */
   function basisLine(part, inputName, jpRank, out, countryCode, alltime) {
     var B = T().basis;
@@ -594,7 +617,7 @@ function init() {
       var result = {
         surnameIn: surname, givenIn: given, sex: sex, country: country,
         jpSurnameRank: jpSurnameRank, jpGivenRank: jpGivenRank,
-        surnameOut: s, givenOut: g, date: todayStr()
+        surnameOut: s, givenOut: g, date: todayStr(), dateDisp: cardDateStr(country)
       };
       state.lastInput = { surname: surname, given: given, sex: sex, country: country };
       state.lastResult = result;
@@ -607,6 +630,7 @@ function init() {
         rerollBtn.style.display = hasRandom ? '' : 'none';
         $('resultTools').style.display = '';
         $('cardWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        playIssueAnimation(isReroll);
       });
     }).catch(function () {
       msgEl.textContent = T().msgLoadFailed;
@@ -633,6 +657,12 @@ function init() {
     '<pattern id="weaveC" width="48" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(120)">' + w + '</pattern>' +
     '<pattern id="weaveF" width="24" height="6" patternUnits="userSpaceOnUse">' + wf + '</pattern>' +
     '<pattern id="weaveFB" width="24" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">' + wf + '</pattern>' +
+    '<pattern id="weaveF2" width="24" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">' + wf + '</pattern>' +
+    '<pattern id="weaveR" width="48" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">' + w + '</pattern>' +
+    '<pattern id="coarse" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="4.8" fill="#22344a"/></pattern>' +
+    '<radialGradient id="sheen" cx="30%" cy="-10%" r="130%">' +
+      '<stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity=".05"/><stop offset="100%" stop-color="#000000" stop-opacity=".06"/>' +
+    '</radialGradient>' +
     '<pattern id="hatch" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
       '<path d="M0 0V3.5" stroke="' + line + '" stroke-width=".3"/>' +
     '</pattern>' +
@@ -674,19 +704,70 @@ function init() {
       '<circle r="33" stroke-width=".5"/>' +
       '<path stroke-width="1.4" d="M0-26 L6.1-8.4 L24.7-8 L9.9 3.2 L15.3 21 L0 10.4 L-15.3 21 L-9.9 3.2 L-24.7-8 L-6.1-8.4 Z"/>' +
     '</g>' +
+    '<filter id="stampRough" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>' +
+    '</filter>' +
     '<filter id="grain" x="0" y="0" width="100%" height="100%">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>' +
       '<feColorMatrix type="matrix" values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  .5 0 0 0 -.22"/>' +
     '</filter>';
   }
 
-  function guillocheLayers(line) {
+  // 正弦波の地紋フィールド（v5/v6水準の密度。決定的な疑似ランダムで毎回同じ絵にする）
+  function wavePaths(color, op, seed, yStep, ampBase) {
+    var out = '';
+    var rows = Math.floor(618 / yStep);
+    for (var i = 0; i <= rows; i++) {
+      var y0 = i * yStep + 6;
+      var f1 = 0.004 + ((i * 7 + seed) % 5) * 0.0007;
+      var f2 = 0.011 + ((i * 3 + seed) % 4) * 0.0013;
+      var p1 = seed + i * 1.7, p2 = seed * 2 + i * 0.6;
+      var a1 = ampBase * (0.7 + ((i * 13 + seed) % 10) / 16);
+      var d = 'M-10 ' + y0.toFixed(1);
+      for (var x = 15; x <= 1010; x += 25) {
+        var y = y0 + Math.sin(x * f1 + p1) * a1 + Math.sin(x * f2 + p2) * a1 * 0.35;
+        d += 'L' + x + ' ' + y.toFixed(1);
+      }
+      out += '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width=".4" opacity="' + op + '"/>';
+    }
+    return out;
+  }
+
+  // 枠のギョーシェ二重線（矩形の周囲をサインで揺らした閉パス）
+  function borderWavePath(inset, amp, freq, phase) {
+    var x0 = inset, y0 = inset, x1 = 1000 - inset, y1 = 618 - inset;
+    var d = '', dist = 0, first = true, step = 6, x, y;
+    function pt(px, py, nx, ny) {
+      var o = Math.sin(dist * freq + phase) * amp;
+      d += (first ? 'M' : 'L') + (px + nx * o).toFixed(1) + ' ' + (py + ny * o).toFixed(1);
+      first = false;
+    }
+    for (x = x0; x <= x1; x += step) { pt(x, y0, 0, 1); dist += step; }
+    for (y = y0; y <= y1; y += step) { pt(x1, y, -1, 0); dist += step; }
+    for (x = x1; x >= x0; x -= step) { pt(x, y1, 0, -1); dist += step; }
+    for (y = y1; y >= y0; y -= step) { pt(x0, y, 1, 0); dist += step; }
+    return d + 'Z';
+  }
+
+  function guillocheLayers(line, frame) {
     return '<g opacity=".55">' +
       '<rect width="1000" height="618" fill="url(#weave)" opacity=".30"/>' +
       '<rect width="1000" height="618" fill="url(#weaveB)" opacity=".20"/>' +
       '<rect width="1000" height="618" fill="url(#weaveC)" opacity=".20"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveR)" opacity=".10"/>' +
       '<rect width="1000" height="618" fill="url(#weaveF)" opacity=".16"/>' +
       '<rect width="1000" height="618" fill="url(#weaveFB)" opacity=".12"/>' +
+      '<rect width="1000" height="618" fill="url(#weaveF2)" opacity=".12"/>' +
+    '</g>' +
+    wavePaths(line, .055, 3, 23, 7) +
+    wavePaths(STAMP_RED, .028, 8, 23, 7) +
+    '<g transform="translate(648,318)" fill="none" stroke="' + line + '">' +
+      '<use href="#rosette" xlink:href="#rosette" transform="scale(1.45)" stroke-width=".42" opacity=".13"/>' +
+      '<use href="#rosette" xlink:href="#rosette" transform="rotate(3.75) scale(.72)" stroke-width=".6" opacity=".10"/>' +
+    '</g>' +
+    '<g transform="translate(648,318)" fill="none" stroke="' + STAMP_RED + '">' +
+      '<use href="#rosette" xlink:href="#rosette" transform="rotate(1.8) scale(1.02)" stroke-width=".45" opacity=".045"/>' +
     '</g>' +
     '<g transform="translate(862,392)" fill="none" stroke="' + line + '" opacity=".13">' +
       '<use href="#rosette" xlink:href="#rosette" stroke-width=".5"/>' +
@@ -694,14 +775,30 @@ function init() {
     '</g>' +
     '<g transform="translate(150,556)" fill="none" stroke="' + line + '" opacity=".09">' +
       '<use href="#rosette" xlink:href="#rosette" transform="scale(.45)" stroke-width=".9"/>' +
-    '</g>';
+    '</g>' +
+    '<path d="' + borderWavePath(25, 1.6, 0.11, 0) + '" fill="none" stroke="' + frame + '" stroke-width=".45" opacity=".5"/>' +
+    '<path d="' + borderWavePath(25, 1.6, 0.11, 2.1) + '" fill="none" stroke="' + STAMP_RED + '" stroke-width=".35" opacity=".25"/>';
+  }
+
+  // マイクロテキスト帯（罫線代わりの極小文字の繰り返し）
+  function microBand(y, color) {
+    var s = '';
+    for (var i = 0; i < 10; i++) s += 'WORLD NAME RANK OFFICE · PARODY · ';
+    return '<text x="26" y="' + y + '" font-family="' + LABEL_FONT + '" font-size="7.5" font-weight="500" letter-spacing="1.1" fill="' + color + '" opacity=".75">' + s + '</text>';
   }
 
   // 顔写真（data URI があれば実画像、無ければシルエット）。p = {x,y,w,h}
   function photoBlock(r, p, frameColor, line) {
     var inner;
     if (r.faceDataUri) {
-      inner = '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#phClip)"/>';
+      inner = '<g id="photoImg">' +
+        '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#phClip)"/>' +
+        '<g clip-path="url(#phClip)" style="mix-blend-mode:multiply">' +
+          '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="url(#weave)" opacity=".07"/>' +
+          '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="url(#weaveF)" opacity=".06"/>' +
+        '</g>' +
+      '</g>' +
+      '<rect id="photoCoarse" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="url(#coarse)" clip-path="url(#phClip)" style="mix-blend-mode:multiply" opacity="0"/>';
     } else {
       var cx = p.x + p.w / 2;
       inner = '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="#000000" opacity=".16"/>' +
@@ -711,6 +808,8 @@ function init() {
           '<path d="M' + (p.x + p.w * 0.16) + ' ' + (p.y + p.h) + ' C' + (p.x + p.w * 0.2) + ' ' + (p.y + p.h * 0.72) + ' ' + (p.x + p.w * 0.36) + ' ' + (p.y + p.h * 0.66) + ' ' + cx + ' ' + (p.y + p.h * 0.66) +
             ' C' + (p.x + p.w * 0.64) + ' ' + (p.y + p.h * 0.66) + ' ' + (p.x + p.w * 0.8) + ' ' + (p.y + p.h * 0.72) + ' ' + (p.x + p.w * 0.84) + ' ' + (p.y + p.h) + ' Z"/>' +
         '</g>';
+      inner = '<g id="photoImg">' + inner + '</g>' +
+        '<rect id="photoCoarse" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="url(#coarse)" clip-path="url(#phClip)" style="mix-blend-mode:multiply" opacity="0"/>';
     }
     return inner +
       '<g fill="none" stroke="' + frameColor + '">' +
@@ -719,29 +818,42 @@ function init() {
       '</g>';
   }
 
-  // ゴーストイメージ（同じ顔の薄いコピー）
+  // ゴーストイメージ（同じ顔の薄いコピー。右上の空き領域に置き、縁は放射グラデーションで溶かす）
   function ghostBlock(r, g) {
     if (!r.faceDataUri || !g) return '';
-    return '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" preserveAspectRatio="xMidYMid slice" opacity="' + g.op + '"/>';
+    return '<defs>' +
+      '<radialGradient id="ghostFade" cx="50%" cy="46%" r="55%">' +
+        '<stop offset="55%" stop-color="#fff"/><stop offset="88%" stop-color="#fff" stop-opacity=".55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<mask id="ghostMask" maskUnits="userSpaceOnUse" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '">' +
+        '<rect x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" fill="url(#ghostFade)"/>' +
+      '</mask>' +
+    '</defs>' +
+    '<image href="' + r.faceDataUri + '" xlink:href="' + r.faceDataUri + '" x="' + g.x + '" y="' + g.y + '" width="' + g.w + '" height="' + g.h + '" preserveAspectRatio="xMidYMid slice" opacity="' + g.op + '" mask="url(#ghostMask)"/>';
   }
 
   // 順位変換済ハンコ（架空機関のジョーク印。公印の複製ではない）
+  // 乗算ブレンド＋輪郭のかすれ（feTurbulence変位）で「後から人が押した」質感にする。
   function stampBlock(x, y, scale, dateStr) {
-    return '<g transform="translate(' + x + ',' + y + ') rotate(-12) scale(' + scale + ')" opacity=".92">' +
-      '<circle r="30" fill="none" stroke="#b4503f" stroke-width="2"/>' +
-      '<circle r="24" fill="none" stroke="#b4503f" stroke-width=".8"/>' +
-      '<text y="-14.5" font-size="5.5" letter-spacing=".5" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">世界名前変換局</text>' +
-      '<text y="-1" font-size="12.5" font-weight="700" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">順位</text>' +
-      '<text y="12" font-size="12.5" font-weight="700" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">変換済</text>' +
-      '<text y="21" font-size="6" fill="#b4503f" text-anchor="middle" font-family="' + SERIF + '">' + dateStr + '</text>' +
+    return '<g id="stampG" opacity=".92">' +
+      '<g transform="translate(' + x + ',' + y + ') rotate(-6) scale(' + scale + ')" style="mix-blend-mode:multiply">' +
+        '<g filter="url(#stampRough)" fill="' + STAMP_RED + '">' +
+          '<circle r="30" fill="none" stroke="' + STAMP_RED + '" stroke-width="2"/>' +
+          '<circle r="24" fill="none" stroke="' + STAMP_RED + '" stroke-width=".8"/>' +
+          '<text y="-14.5" font-size="5.5" letter-spacing=".5" text-anchor="middle" font-family="' + KAISEI + '">世界名前変換局</text>' +
+          '<text y="-1" font-size="12.5" font-weight="700" text-anchor="middle" font-family="' + KAISEI + '">順位</text>' +
+          '<text y="12" font-size="12.5" font-weight="700" text-anchor="middle" font-family="' + KAISEI + '">変換済</text>' +
+          '<text y="21" font-size="6" text-anchor="middle" font-family="' + VALUE_FONT + '">' + esc(dateStr) + '</text>' +
+        '</g>' +
+      '</g>' +
     '</g>';
   }
 
   // 項目（主ラベル＋小さい副ラベル／値）
   function field2(x, y, main, sub, value, d) {
-    var subPart = sub ? ' <tspan font-size="8" opacity=".62">' + esc(sub) + '</tspan>' : '';
-    return '<text x="' + x + '" y="' + y + '" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(main) + subPart + '</text>' +
-      '<text x="' + x + '" y="' + (y + 27) + '" font-family="' + SERIF + '" font-size="19" font-weight="600" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(value) + '</text>' +
+    var subPart = sub ? ' <tspan font-size="9.5" opacity=".62">' + esc(sub) + '</tspan>' : '';
+    return '<text x="' + x + '" y="' + y + '" font-family="' + LABEL_FONT + '" font-size="12" font-weight="500" letter-spacing=".8" fill="' + d.labelColor + '">' + esc(main) + subPart + '</text>' +
+      '<text x="' + x + '" y="' + (y + 27) + '" font-family="' + VALUE_FONT + '" font-size="17.5" font-weight="700" letter-spacing="0" fill="' + d.valueColor + '">' + esc(value) + '</text>' +
       '<path d="M' + x + ' ' + (y + 36) + 'H' + (x + 248) + '" stroke="' + d.labelColor + '" stroke-width=".4" opacity=".35" fill="none"/>';
   }
 
@@ -757,13 +869,13 @@ function init() {
         labelColor: '#96604f', valueColor: '#2e2a26',
         titleMain: '日本国', titleMainSize: 38, titleAlign: 'left', titleSub: 'JAPAN',
         docWord: '旅券', docWordSub: 'PASSPORT',
-        photo: { x: 64, y: 196, w: 236, h: 296 }, ghost: { x: 772, y: 296, w: 180, h: 180, op: 0.10 },
+        photo: { x: 64, y: 196, w: 236, h: 296 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.13 },
         motif: { kind: 'emblem', x: 806, y: 318, scale: 2.3, op: 0.07 },
         nameMode: 'split', nameLabels: [['姓', 'SURNAME'], ['名', 'GIVEN NAMES']],
         fields: [
           ['国籍', 'NATIONALITY', '日本 JAPAN'], ['性別', 'SEX', male ? '男 M' : '女 F'],
           ['カード番号', 'CARD No.', cardNo], ['有効期間満了日', 'DATE OF EXPIRY', '一生有効'],
-          ['発行日', 'DATE OF ISSUE', r.date], ['発行機関', 'ISSUING AUTHORITY', '世界名前変換局']
+          ['発行日', 'DATE OF ISSUE', r.dateDisp], ['発行機関', 'ISSUING AUTHORITY', '世界名前変換局']
         ],
         parodyNote: '本カードはパロディです。本物の身分証ではありません', parodyColor: '#8a1220', ribbon: null, accentLine: null
       },
@@ -772,13 +884,13 @@ function init() {
         labelColor: '#52719c', valueColor: '#1d2f47',
         titleMain: 'THE UNITED STATES OF AMERICA', titleMainSize: 29, titleAlign: 'center', titleSub: 'PASSPORT',
         docWord: '', docWordSub: '',
-        photo: { x: 64, y: 190, w: 250, h: 310 }, ghost: { x: 336, y: 336, w: 108, h: 108, op: 0.18 },
+        photo: { x: 64, y: 190, w: 250, h: 310 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.15 },
         motif: { kind: 'starSeal', x: 790, y: 300, scale: 2.0, op: 0.12 },
         nameMode: 'split', nameLabels: [['SURNAME', ''], ['GIVEN NAMES', '']],
         fields: [
           ['NATIONALITY', '', 'UNITED STATES'], ['SEX', '', male ? 'M' : 'F'],
           ['CARD No.', '', cardNo], ['DATE OF EXPIRY', '', 'LIFETIME'],
-          ['DATE OF ISSUE', '', r.date], ['ISSUING AUTHORITY', '', 'WORLD NAME RANK OFFICE']
+          ['DATE OF ISSUE', '', r.dateDisp], ['ISSUING AUTHORITY', '', 'WORLD NAME RANK OFFICE']
         ],
         parodyNote: null, parodyColor: '#b03a48', ribbon: null, accentLine: null
       },
@@ -787,13 +899,13 @@ function init() {
         labelColor: '#c8b98f', valueColor: '#f4efe2',
         titleMain: 'UNITED KINGDOM', titleMainSize: 34, titleAlign: 'center', titleSub: 'PASSPORT · PASSEPORT',
         docWord: '', docWordSub: '',
-        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 764, y: 292, w: 190, h: 190, op: 0.12 },
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.12 },
         motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.08 },
         nameMode: 'split', nameLabels: [['SURNAME', 'NOM'], ['GIVEN NAMES', 'PRÉNOMS']],
         fields: [
           ['NATIONALITY', 'NATIONALITÉ', 'UNITED KINGDOM'], ['SEX', 'SEXE', male ? 'M' : 'F'],
           ['CARD No.', 'N° DE CARTE', cardNo], ['DATE OF EXPIRY', "DATE D'EXPIRATION", 'LIFETIME'],
-          ['DATE OF ISSUE', 'DATE DE DÉLIVRANCE', r.date], ['ISSUING AUTHORITY', 'AUTORITÉ DE DÉLIVRANCE', 'WORLD NAME RANK OFFICE']
+          ['DATE OF ISSUE', 'DATE DE DÉLIVRANCE', r.dateDisp], ['ISSUING AUTHORITY', 'AUTORITÉ DE DÉLIVRANCE', 'WORLD NAME RANK OFFICE']
         ],
         parodyNote: null, parodyColor: '#d98c7d', ribbon: null, accentLine: '#7a1f2b'
       },
@@ -802,13 +914,13 @@ function init() {
         labelColor: '#5b74a8', valueColor: '#26324a',
         titleMain: 'RÉPUBLIQUE FRANÇAISE', titleMainSize: 35, titleAlign: 'center', titleSub: 'PASSEPORT · PASSPORT',
         docWord: '', docWordSub: '',
-        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 772, y: 296, w: 180, h: 180, op: 0.10 },
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.13 },
         motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.07 },
         nameMode: 'split', nameLabels: [['Nom', 'Surname'], ['Prénoms', 'Given names']],
         fields: [
           ['Nationalité', 'Nationality', 'FRANCE'], ['Sexe', 'Sex', male ? 'M' : 'F'],
           ['N° de carte', 'Card No.', cardNo], ["Date d'expiration", 'Date of expiry', 'À VIE'],
-          ['Date de délivrance', 'Date of issue', r.date], ['Autorité de délivrance', 'Issuing authority', 'WORLD NAME RANK OFFICE']
+          ['Date de délivrance', 'Date of issue', r.dateDisp], ['Autorité de délivrance', 'Issuing authority', 'WORLD NAME RANK OFFICE']
         ],
         parodyNote: "Document parodique — ceci n'est pas un document officiel", parodyColor: '#b03a48',
         ribbon: ['#2a4a9e', '#f2f2f2', '#b03a48'], accentLine: null
@@ -818,13 +930,13 @@ function init() {
         labelColor: '#b06a55', valueColor: '#3a2c28',
         titleMain: '中华人民共和国', titleMainSize: 36, titleAlign: 'center', titleSub: "PEOPLE'S REPUBLIC OF CHINA · PASSPORT",
         docWord: '', docWordSub: '',
-        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 796, y: 300, w: 140, h: 140, op: 0.15 },
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.15 },
         motif: { kind: 'emblem', x: 806, y: 330, scale: 2.4, op: 0.07 },
         nameMode: 'single', nameLabels: [['姓名', 'Name']],
         fields: [
           ['国籍', 'Nationality', '中国'], ['性别', 'Sex', male ? '男' : '女'],
           ['卡号', 'Card No.', cardNo], ['有效期', 'Date of expiry', '终身有效'],
-          ['签发日期', 'Date of issue', r.date], ['签发机关', 'Issuing authority', '世界名字转换局']
+          ['签发日期', 'Date of issue', r.dateDisp], ['签发机关', 'Issuing authority', '世界名字转换局']
         ],
         parodyNote: '本卡为戏仿作品，并非官方证件', parodyColor: '#a31621', ribbon: null, accentLine: null
       },
@@ -833,13 +945,13 @@ function init() {
         labelColor: '#97794e', valueColor: '#3d3226',
         titleMain: '대한민국', titleMainSize: 36, titleAlign: 'center', titleSub: 'REPUBLIC OF KOREA · 여권 PASSPORT',
         docWord: '', docWordSub: '',
-        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 716, y: 238, w: 228, h: 228, op: 0.10 },
+        photo: { x: 64, y: 196, w: 240, h: 300 }, ghost: { x: 800, y: 148, w: 138, h: 138, op: 0.13 },
         motif: null,
         nameMode: 'single', nameLabels: [['성명', 'Name']],
         fields: [
           ['국적', 'Nationality', '대한민국'], ['성별', 'Sex', male ? '남' : '여'],
           ['카드 번호', 'Card No.', cardNo], ['유효기간', 'Date of expiry', '평생 유효'],
-          ['발급일', 'Date of issue', r.date], ['발급 기관', 'Issuing authority', 'WORLD NAME RANK OFFICE']
+          ['발급일', 'Date of issue', r.dateDisp], ['발급 기관', 'Issuing authority', 'WORLD NAME RANK OFFICE']
         ],
         parodyNote: '패러디 샘플 — 공식 신분증이 아닙니다', parodyColor: '#b4503f', ribbon: null, accentLine: null
       }
@@ -858,25 +970,29 @@ function init() {
     var upper = c.order === 'givenFirst';
 
     var nameArea = '';
+    var displayNames = null;
     if (d.nameMode === 'split') {
       var sv = upper ? r.surnameOut.name.toUpperCase() : r.surnameOut.name;
       var gv = upper ? r.givenOut.name.toUpperCase() : r.givenOut.name;
+      displayNames = { surname: sv, given: gv, full: null };
       nameArea =
-        '<text x="' + fieldsX + '" y="208" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
-          (d.nameLabels[0][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
-        '<text id="surnameText" x="' + (fieldsX - 2) + '" y="240" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(sv) + '</text>' +
-        '<text x="' + fieldsX + '" y="278" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[1][0]) +
-          (d.nameLabels[1][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[1][1]) + '</tspan>' : '') + '</text>' +
-        '<text id="givenText" x="' + (fieldsX - 2) + '" y="310" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(gv) + '</text>' +
+        '<text x="' + fieldsX + '" y="208" font-family="' + LABEL_FONT + '" font-size="12" font-weight="500" letter-spacing=".8" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
+          (d.nameLabels[0][1] ? ' <tspan font-size="9.5" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="surnameText" x="' + (fieldsX - 2) + '" y="240" font-family="' + VALUE_FONT + '" font-size="32" font-weight="700" letter-spacing="0" fill="' + d.valueColor + '">' + esc(sv) + '</text>' +
+        '<text x="' + fieldsX + '" y="278" font-family="' + LABEL_FONT + '" font-size="12" font-weight="500" letter-spacing=".8" fill="' + d.labelColor + '">' + esc(d.nameLabels[1][0]) +
+          (d.nameLabels[1][1] ? ' <tspan font-size="9.5" opacity=".62">' + esc(d.nameLabels[1][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="givenText" x="' + (fieldsX - 2) + '" y="310" font-family="' + VALUE_FONT + '" font-size="32" font-weight="700" letter-spacing="0" fill="' + d.valueColor + '">' + esc(gv) + '</text>' +
         '<path d="M' + fieldsX + ' 326H938" stroke="' + d.labelColor + '" stroke-width=".5" opacity=".5" fill="none"/>';
     } else {
       var fullName = r.surnameOut.name + r.givenOut.name;
+      displayNames = { surname: null, given: null, full: fullName };
       nameArea =
-        '<text x="' + fieldsX + '" y="212" font-family="' + SANS + '" font-size="10" letter-spacing="1.2" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
-          (d.nameLabels[0][1] ? ' <tspan font-size="8" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
-        '<text id="fullNameText" x="' + (fieldsX - 2) + '" y="256" font-family="' + SERIF + '" font-size="38" font-weight="700" letter-spacing="1" fill="' + d.valueColor + '">' + esc(fullName) + '</text>' +
+        '<text x="' + fieldsX + '" y="212" font-family="' + LABEL_FONT + '" font-size="12" font-weight="500" letter-spacing=".8" fill="' + d.labelColor + '">' + esc(d.nameLabels[0][0]) +
+          (d.nameLabels[0][1] ? ' <tspan font-size="9.5" opacity=".62">' + esc(d.nameLabels[0][1]) + '</tspan>' : '') + '</text>' +
+        '<text id="fullNameText" x="' + (fieldsX - 2) + '" y="256" font-family="' + VALUE_FONT + '" font-size="36" font-weight="700" letter-spacing=".5" fill="' + d.valueColor + '">' + esc(fullName) + '</text>' +
         '<path d="M' + fieldsX + ' 276H938" stroke="' + d.labelColor + '" stroke-width=".5" opacity=".5" fill="none"/>';
     }
+    state.displayNames = displayNames;
 
     var gridStartY = d.nameMode === 'split' ? 356 : 308;
     var grid = '';
@@ -889,14 +1005,14 @@ function init() {
     var header = '';
     if (d.titleAlign === 'left') {
       header =
-        '<text x="64" y="94" font-family="' + SERIF + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="4" fill="' + d.titleColor + '">' + esc(d.titleMain) + '</text>' +
-        '<text x="66" y="122" font-family="' + SANS + '" font-size="12" letter-spacing="6" fill="' + d.labelColor + '">' + esc(d.titleSub) + '</text>' +
-        '<text x="938" y="94" font-family="' + SERIF + '" font-size="30" font-weight="700" letter-spacing="6" fill="' + d.titleColor + '" text-anchor="end">' + esc(d.docWord) + '</text>' +
-        '<text x="938" y="118" font-family="' + SANS + '" font-size="9" letter-spacing="3" fill="' + d.labelColor + '" text-anchor="end">' + esc(d.docWordSub) + '</text>';
+        '<text x="64" y="94" font-family="' + TITLE_FONT + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="4" fill="' + d.titleColor + '">' + esc(d.titleMain) + '</text>' +
+        '<text x="66" y="122" font-family="' + LABEL_FONT + '" font-size="12.5" font-weight="500" letter-spacing="4" fill="' + d.labelColor + '">' + esc(d.titleSub) + '</text>' +
+        '<text x="938" y="94" font-family="' + TITLE_FONT + '" font-size="30" font-weight="700" letter-spacing="6" fill="' + d.titleColor + '" text-anchor="end">' + esc(d.docWord) + '</text>' +
+        '<text x="938" y="118" font-family="' + LABEL_FONT + '" font-size="9.5" font-weight="500" letter-spacing="2" fill="' + d.labelColor + '" text-anchor="end">' + esc(d.docWordSub) + '</text>';
     } else {
       header =
-        '<text x="500" y="96" font-family="' + SERIF + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="2" fill="' + d.titleColor + '" text-anchor="middle">' + esc(d.titleMain) + '</text>' +
-        '<text x="500" y="124" font-family="' + SANS + '" font-size="12" letter-spacing="4" fill="' + d.labelColor + '" text-anchor="middle">' + esc(d.titleSub) + '</text>';
+        '<text x="500" y="96" font-family="' + TITLE_FONT + '" font-size="' + d.titleMainSize + '" font-weight="700" letter-spacing="2" fill="' + d.titleColor + '" text-anchor="middle">' + esc(d.titleMain) + '</text>' +
+        '<text x="500" y="124" font-family="' + LABEL_FONT + '" font-size="12.5" font-weight="500" letter-spacing="3" fill="' + d.labelColor + '" text-anchor="middle">' + esc(d.titleSub) + '</text>';
     }
 
     var ribbon = '';
@@ -915,49 +1031,52 @@ function init() {
     }
 
     var parodyNote = d.parodyNote
-      ? '<text x="500" y="562" font-size="10.5" letter-spacing="2" text-anchor="middle" fill="' + d.parodyColor + '" opacity=".9" font-family="' + SERIF + '">' + esc(d.parodyNote) + '</text>'
+      ? '<text x="500" y="562" font-size="10.5" letter-spacing="2" text-anchor="middle" fill="' + d.parodyColor + '" opacity=".9" font-family="' + SERIF_CJK + '">' + esc(d.parodyNote) + '</text>'
       : '';
 
     var svg =
     '<svg id="cardSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 618" role="img" aria-label="変換結果カード">' +
       '<defs>' +
-        '<clipPath id="cardClip"><rect width="1000" height="618" rx="30"/></clipPath>' +
+        '<clipPath id="cardClip"><rect width="1000" height="618" rx="3"/></clipPath>' +
         '<clipPath id="phClip"><rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '"/></clipPath>' +
         patternDefs(d.line) +
       '</defs>' +
       '<g clip-path="url(#cardClip)">' +
         '<rect width="1000" height="618" fill="' + d.bg + '"/>' +
-        guillocheLayers(d.line) +
+        '<rect width="1000" height="618" fill="url(#sheen)"/>' +
+        guillocheLayers(d.line, d.frame) +
         motif +
         ghostBlock(r, d.ghost) +
         '<rect width="1000" height="618" filter="url(#grain)" opacity=".35"/>' +
         // フレーム
-        '<rect x="14" y="14" width="972" height="590" rx="18" fill="none" stroke="' + d.frame + '" stroke-width="1.2"/>' +
-        '<rect x="20" y="20" width="960" height="578" rx="14" fill="none" stroke="' + d.frame + '" stroke-width=".4" opacity=".6"/>' +
+        '<rect x="14" y="14" width="972" height="590" rx="2" fill="none" stroke="' + d.frame + '" stroke-width="1.3"/>' +
+        '<rect x="20" y="20" width="960" height="578" rx="1" fill="none" stroke="' + d.frame + '" stroke-width=".4" opacity=".6"/>' +
         header +
         ribbon +
         accentLine +
         '<path d="M30 148H970" stroke="' + d.frame + '" stroke-width=".6" opacity=".55" fill="none"/>' +
+        microBand(164, d.labelColor) +
         // 顔写真＋項目
         photoBlock(r, p, d.frame, d.line) +
         nameArea +
         grid +
         // PARODY 透かし（斜め・全面）
-        '<text x="500" y="352" font-family="' + SERIF + '" font-size="118" font-weight="800" letter-spacing="12" fill="' + d.parodyColor + '" opacity=".10" text-anchor="middle" transform="rotate(-22 500 330)">PARODY</text>' +
+        '<text x="500" y="352" font-family="' + TITLE_FONT + '" font-size="112" font-weight="800" letter-spacing="8" fill="' + d.parodyColor + '" opacity=".08" text-anchor="middle" transform="rotate(-22 500 330)">PARODY</text>' +
         // ハンコ（写真の隅に重ねる）
-        stampBlock(p.x + p.w - 2, p.y + p.h - 2, 0.95, r.date) +
+        stampBlock(p.x + p.w - 2, p.y + p.h - 2, 0.95, r.dateDisp) +
         // フッター注記（全版共通）
+        microBand(544, d.labelColor) +
         parodyNote +
-        '<text x="500" y="588" font-family="' + SANS + '" font-size="8.5" letter-spacing="3" text-anchor="middle" fill="' + d.labelColor + '">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT</text>' +
+        '<text x="500" y="588" font-family="' + LABEL_FONT + '" font-size="9" font-weight="500" letter-spacing="2.5" text-anchor="middle" fill="' + d.labelColor + '">PARODY / SAMPLE — NOT A GOVERNMENT DOCUMENT</text>' +
       '</g>' +
     '</svg>';
 
-    $('cardWrap').innerHTML = svg;
+    $('cardWrap').innerHTML = '<div class="card-anim" id="cardAnim">' + svg + '</div>';
     if (d.nameMode === 'split') {
-      fitText('surnameText', 592, 30);
-      fitText('givenText', 592, 30);
+      fitText('surnameText', 592, 32);
+      fitText('givenText', 592, 32);
     } else {
-      fitText('fullNameText', 592, 38);
+      fitText('fullNameText', 592, 36);
     }
   }
 
@@ -971,6 +1090,198 @@ function init() {
         el.setAttribute('font-size', size);
       }
     } catch (e) { /* 測れない環境ではそのまま */ }
+  }
+
+  /* ---------- 発行アニメーション（v6参照実装の流れ） ---------- */
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function setIssue(text) {
+    var el = $('issueStatus');
+    if (el) el.textContent = text;
+  }
+
+  function later(fn, ms) {
+    var id = setTimeout(fn, ms);
+    state.animTimers.push(id);
+    return id;
+  }
+
+  function clearAnim() {
+    state.animTimers.forEach(clearTimeout);
+    state.animTimers = [];
+    state.animIntervals.forEach(clearInterval);
+    state.animIntervals = [];
+    ['cardAnim', 'photoImg', 'photoCoarse', 'stampG'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getAnimations) {
+        el.getAnimations().forEach(function (a) { a.cancel(); });
+      }
+    });
+  }
+
+  // スロット用の文字プール（対象文字列の文字種に合わせる）
+  function slotCharsFor(target) {
+    if (!target) return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (/[가-힣]/.test(target)) return '가나다라마바사아자차카타파하도하민준서연지우현승';
+    if (/[一-鿿]/.test(target)) return '佐藤鈴木高橋田中渡辺山本中村小林加藤吉田山田山口松本井上木村林斎藤清水王李刘陈杨黄赵周吴徐孙胡朱高何郭罗梁宋郑谢韩唐冯董萧程曹袁邓许傅沈曾彭吕苏卢蒋蔡贾丁魏薛叶阎余潘杜戴夏钟汪田任姜范方石姚谭廖邹熊金陆郝孔白崔康毛邱秦江史顾侯邵孟龙万段钱汤尹黎易常武莫贺赖龚文一郎太子花美健翔陽凛葵蓮颯太悠真大和光明日香雪結愛莉乃';
+    return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  }
+
+  function scrambleText(target) {
+    if (!target) return target;
+    var chars = slotCharsFor(target);
+    var s = '';
+    for (var i = 0; i < target.length; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return s;
+  }
+
+  function slotText(el, target, duration, done) {
+    if (!el || target == null) { if (done) done(); return; }
+    var iv = setInterval(function () { el.textContent = scrambleText(target); }, 45);
+    state.animIntervals.push(iv);
+    later(function () {
+      clearInterval(iv);
+      el.textContent = target;
+      if (done) done();
+    }, duration);
+  }
+
+  // アニメーション状態をすべて解き、最終静止状態に固定する（PNG書き出し前にも使う）
+  function forceFinalState() {
+    clearAnim();
+    var dn = state.displayNames;
+    if (dn) {
+      var f = document.getElementById('fullNameText');
+      if (f && dn.full != null) f.textContent = dn.full;
+      var s = document.getElementById('surnameText');
+      if (s && dn.surname != null) s.textContent = dn.surname;
+      var g = document.getElementById('givenText');
+      if (g && dn.given != null) g.textContent = dn.given;
+    }
+    var img = document.getElementById('photoImg');
+    if (img) { img.style.opacity = '1'; img.style.filter = 'none'; }
+    var co = document.getElementById('photoCoarse');
+    if (co) co.setAttribute('opacity', '0');
+    var st = document.getElementById('stampG');
+    if (st) { st.setAttribute('opacity', '.92'); st.style.transform = 'none'; }
+    var ca = document.getElementById('cardAnim');
+    if (ca) ca.style.transform = 'none';
+    var cw = $('cardWrap');
+    if (cw) cw.style.overflow = '';
+    state.animating = false;
+  }
+
+  function playIssueAnimation(isReroll) {
+    var t = T();
+    clearAnim();
+    if (reduceMotion || typeof Element === 'undefined' || !Element.prototype.animate) {
+      forceFinalState();
+      setIssue(isReroll ? t.animRerolled : t.animIssued);
+      return;
+    }
+    var dn = state.displayNames || {};
+    var surnameEl = document.getElementById('surnameText');
+    var givenEl = document.getElementById('givenText');
+    var fullEl = document.getElementById('fullNameText');
+
+    if (isReroll) {
+      // 再抽選は名前スロットのみ短く再生
+      state.animating = true;
+      setIssue(t.animRerolling);
+      var pending = 0;
+      var fin = function () {
+        if (--pending <= 0) { state.animating = false; setIssue(t.animRerolled); }
+      };
+      if (fullEl) {
+        pending = 1;
+        slotText(fullEl, dn.full, 520, fin);
+      } else {
+        pending = 2;
+        slotText(surnameEl, dn.surname, 520, fin);
+        slotText(givenEl, dn.given, 520, fin);
+      }
+      return;
+    }
+
+    state.animating = true;
+    setIssue(t.animInquiry);
+    var wrap = $('cardWrap');
+    var anim = document.getElementById('cardAnim');
+    var img = document.getElementById('photoImg');
+    var coarse = document.getElementById('photoCoarse');
+    var stamp = document.getElementById('stampG');
+    // 初期状態（発行口の中・未印刷・スタンプなし・名前はスクランブル）
+    if (anim) anim.style.transform = 'translateY(106%) rotate(1.6deg)';
+    if (wrap) wrap.style.overflow = 'hidden';
+    if (img) img.style.opacity = '0.08';
+    if (coarse) coarse.setAttribute('opacity', '0.85');
+    if (stamp) { stamp.setAttribute('opacity', '0'); stamp.style.transform = 'scale(2.2) rotate(-18deg)'; }
+    if (surnameEl) surnameEl.textContent = scrambleText(dn.surname);
+    if (givenEl) givenEl.textContent = scrambleText(dn.given);
+    if (fullEl) fullEl.textContent = scrambleText(dn.full);
+
+    /* 1. 照会フェーズ（約0.7秒） */
+    later(function () { setIssue(t.animChecking); }, 350);
+    /* 2. カード発行スライド */
+    later(function () {
+      if (!anim) return;
+      var a = anim.animate([
+        { transform: 'translateY(106%) rotate(1.6deg)' },
+        { transform: 'translateY(-1.2%) rotate(-.35deg)', offset: .78 },
+        { transform: 'translateY(0) rotate(0deg)' }
+      ], { duration: 600, easing: 'cubic-bezier(.22,.9,.26,1)', fill: 'forwards' });
+      a.onfinish = function () {
+        anim.style.transform = 'none';
+        if (wrap) wrap.style.overflow = '';
+      };
+    }, 450);
+    /* 3+4. 名前スロット＆写真の段階印刷 */
+    later(function () {
+      setIssue(t.animPrinting);
+      if (img) {
+        var pa = img.animate([
+          { opacity: .08, filter: 'brightness(1.55) contrast(.5)' },
+          { opacity: 1, filter: 'brightness(1) contrast(1)' }
+        ], { duration: 1100, easing: 'steps(7, end)', fill: 'forwards' });
+        pa.onfinish = function () { img.style.opacity = '1'; img.style.filter = 'none'; };
+      }
+      if (coarse) {
+        var ca = coarse.animate([
+          { opacity: .85 }, { opacity: 0 }
+        ], { duration: 1100, easing: 'steps(5, end)', fill: 'forwards' });
+        ca.onfinish = function () { coarse.setAttribute('opacity', '0'); };
+      }
+      if (fullEl) {
+        slotText(fullEl, dn.full, 1000, null);
+      } else {
+        slotText(surnameEl, dn.surname, 550, function () {
+          slotText(givenEl, dn.given, 600, null);
+        });
+      }
+    }, 1050);
+    /* 5. スタンプ落下＋カード微振動 */
+    later(function () {
+      if (!stamp) { state.animating = false; setIssue(t.animIssued); return; }
+      stamp.setAttribute('opacity', '.92');
+      var sa = stamp.animate([
+        { transform: 'scale(2.2) rotate(-18deg)', opacity: 0 },
+        { transform: 'scale(1.45) rotate(-7deg)', opacity: .92, offset: .55 },
+        { transform: 'scale(1) rotate(0deg)', opacity: .92 }
+      ], { duration: 230, easing: 'cubic-bezier(.5,0,.75,.4)', fill: 'forwards' });
+      sa.onfinish = function () {
+        stamp.style.transform = 'none';
+        if (anim) {
+          anim.animate([
+            { transform: 'translate(0,0) rotate(0deg)' },
+            { transform: 'translate(.6px,1.6px) rotate(.18deg)', offset: .3 },
+            { transform: 'translate(-.5px,.6px) rotate(-.12deg)', offset: .6 },
+            { transform: 'translate(0,0) rotate(0deg)' }
+          ], { duration: 260, easing: 'ease-out' });
+        }
+        later(function () { state.animating = false; setIssue(t.animIssued); }, 200);
+      };
+    }, 2320);
   }
 
   /* ---------- PNG化・共有 ---------- */
@@ -1043,6 +1354,10 @@ function init() {
   }
 
   saveBtn.addEventListener('click', function () {
+    // アニメーション途中でも、書き出すのは必ず最終静止状態
+    var wasAnimating = state.animating;
+    forceFinalState();
+    if (wasAnimating) setIssue(T().animIssued);
     cardToPngBlob().then(function (b) {
       var file = new File([b], fileName(), { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {

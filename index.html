@@ -7,7 +7,7 @@
 <meta name="description" content="自分の名前を入れると、人気順位をもとに「他の国だとどういう名前か」が分かるジョークサイト。苗字も下の名前も順位で変換します。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=BIZ+UDPGothic:wght@400;700&family=Cinzel:wght@700;800&family=Courier+Prime:wght@400;700&family=Kaisei+Tokumin:wght@700;800&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,6 +58,7 @@
   </form>
 
   <section class="result">
+    <p id="issueStatus" class="issue-status" aria-live="polite"></p>
     <div id="cardWrap" class="card-wrap">
       <p class="card-placeholder" id="cardPlaceholder">ここにパスポート風カードが出ます</p>
     </div>
@@ -98,6 +99,6 @@
   </div>
 </div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
