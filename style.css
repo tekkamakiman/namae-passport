@@ -140,6 +140,8 @@ button.secondary { background: var(--panel); color: var(--navy); font-size: 14px
 }
 .card-wrap svg { width: 100%; height: auto; display: block; }
 .card-anim { will-change: transform; }
+/* 再変換の読み込み中は旧カードを薄くして処理中であることを見せる */
+.card-wrap.reconverting .card-anim { opacity: .35; transition: opacity .25s ease-out; }
 /* スタンプ落下アニメーションの基点（SVG内グループ） */
 #stampG { transform-box: fill-box; transform-origin: center; }
 .card-placeholder { text-align: center; color: var(--muted); padding: 32px 0; margin: 0; font-size: 14px; }

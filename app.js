@@ -33,8 +33,8 @@ var COUNTRY_NAMES = {
 var I18N = {
   ja: {
     htmlLang: 'ja',
-    title: '世界名前変換局｜あなたの名前、外国だと何位の名前？',
-    h1: '世界名前変換局',
+    title: 'なまえパスポート',
+    h1: 'なまえパスポート',
     tagline: 'あなたの名前、外国だと「何位の名前」？<br>苗字と下の名前を、日本での人気順位 → 行き先の国の同じ順位の名前に変換します。',
     langLabel: '言語',
     statusLoading: 'データを読み込んでいます…',
@@ -84,8 +84,8 @@ var I18N = {
   },
   en: {
     htmlLang: 'en',
-    title: 'World Name Rank Office | What would your name be abroad?',
-    h1: 'World Name Rank Office',
+    title: 'Namae Passport | What would your name be abroad?',
+    h1: 'なまえパスポート',
     tagline: 'What rank is your name in another country?<br>We convert your family name and given name by popularity rank — into the name with the same rank in the destination country.',
     langLabel: 'Language',
     statusLoading: 'Loading data…',
@@ -135,8 +135,8 @@ var I18N = {
   },
   fr: {
     htmlLang: 'fr',
-    title: 'World Name Rank Office | Votre nom, dans un autre pays ?',
-    h1: 'World Name Rank Office',
+    title: 'Namae Passport | Votre nom, dans un autre pays ?',
+    h1: 'なまえパスポート',
     tagline: 'Quel rang occupe votre nom dans un autre pays ?<br>Nous convertissons votre nom et votre prénom selon leur rang de popularité : le nom de même rang dans le pays de destination.',
     langLabel: 'Langue',
     statusLoading: 'Chargement des données…',
@@ -186,8 +186,8 @@ var I18N = {
   },
   zh: {
     htmlLang: 'zh-CN',
-    title: '世界名字转换局｜你的名字在国外会变成什么？',
-    h1: '世界名字转换局',
+    title: 'なまえパスポート｜你的名字在国外会变成什么？',
+    h1: 'なまえパスポート',
     tagline: '你的名字在国外是"第几名"？<br>我们按人气排名转换姓氏和名字：换成目的地国家相同排名的名字。',
     langLabel: '语言',
     statusLoading: '正在加载数据…',
@@ -237,8 +237,8 @@ var I18N = {
   },
   ko: {
     htmlLang: 'ko',
-    title: '세계 이름 변환국 | 당신의 이름, 외국에서는 몇 위?',
-    h1: '세계 이름 변환국',
+    title: 'なまえパスポート | 당신의 이름, 외국에서는 몇 위?',
+    h1: 'なまえパスポート',
     tagline: '당신의 이름, 외국에서는 "몇 위"일까요?<br>성과 이름을 일본에서의 인기 순위 → 목적지 국가의 같은 순위 이름으로 변환합니다.',
     langLabel: '언어',
     statusLoading: '데이터를 불러오는 중…',
@@ -371,7 +371,7 @@ function snsShareUrl(sns, lang, r) {
   var text = snsTextFor(lang, r);
   if (sns === 'x') {
     // ハッシュタグを文末に置くため、URLまで含めた全文を text に入れる
-    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' ' + SITE_URL + ' #世界名前変換局');
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text + ' ' + SITE_URL + ' #なまえパスポート');
   }
   if (sns === 'threads') {
     return 'https://www.threads.net/intent/post?text=' + encodeURIComponent(text + '\n' + SITE_URL);
@@ -616,6 +616,14 @@ function init() {
       msgEl.textContent = T().msgNotReady;
       return;
     }
+    // 再変換時: 読み込みが終わるまで前回のカードと「発行しました。」が残って見えないよう、
+    // 開始時点でステータスを切り替え、旧カードを薄くして新しい発行アニメーションにつなぐ
+    if (state.lastResult) {
+      forceFinalState();
+      setIssue(isReroll ? T().animRerolling : T().animInquiry);
+      var cwEl = $('cardWrap');
+      if (cwEl) cwEl.classList.add('reconverting');
+    }
     loadTarget(country).then(function (t) {
       var jpSurnameRank = state.jpSurnames.has(surname) ? state.jpSurnames.get(surname) : null;
       var jpGivenRank = state.jpGiven[sex].has(given) ? state.jpGiven[sex].get(given) : null;
@@ -647,6 +655,8 @@ function init() {
         playIssueAnimation(isReroll);
       });
     }).catch(function () {
+      var cwEl2 = $('cardWrap');
+      if (cwEl2) cwEl2.classList.remove('reconverting');
       msgEl.textContent = T().msgLoadFailed;
     });
   }
@@ -720,7 +730,7 @@ function init() {
     '</g>' +
     '<filter id="stampRough" x="-20%" y="-20%" width="140%" height="140%">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/>' +
     '</filter>' +
     '<filter id="grain" x="0" y="0" width="100%" height="100%">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>' +
@@ -854,10 +864,10 @@ function init() {
         '<g filter="url(#stampRough)" fill="' + STAMP_RED + '">' +
           '<circle r="30" fill="none" stroke="' + STAMP_RED + '" stroke-width="2"/>' +
           '<circle r="24" fill="none" stroke="' + STAMP_RED + '" stroke-width=".8"/>' +
-          '<text y="-14.5" font-size="5.5" letter-spacing=".5" text-anchor="middle" font-family="' + KAISEI + '">世界名前変換局</text>' +
+          '<text y="-14.5" font-size="6.2" letter-spacing=".5" text-anchor="middle" font-family="' + KAISEI + '">世界名前変換局</text>' +
           '<text y="-1" font-size="12.5" font-weight="700" text-anchor="middle" font-family="' + KAISEI + '">順位</text>' +
           '<text y="12" font-size="12.5" font-weight="700" text-anchor="middle" font-family="' + KAISEI + '">変換済</text>' +
-          '<text y="21" font-size="6" text-anchor="middle" font-family="' + VALUE_FONT + '">' + esc(dateStr) + '</text>' +
+          '<text y="21" font-size="6.8" text-anchor="middle" font-family="' + VALUE_FONT + '">' + esc(dateStr) + '</text>' +
         '</g>' +
       '</g>' +
     '</g>';
@@ -1077,7 +1087,7 @@ function init() {
         // PARODY 透かし（斜め・全面）
         '<text x="500" y="352" font-family="' + TITLE_FONT + '" font-size="112" font-weight="800" letter-spacing="8" fill="' + d.parodyColor + '" opacity=".08" text-anchor="middle" transform="rotate(-22 500 330)">PARODY</text>' +
         // ハンコ（写真の隅に重ねる）
-        stampBlock(p.x + p.w - 2, p.y + p.h - 2, 0.95, r.dateDisp) +
+        stampBlock(p.x + p.w - 2, p.y + p.h - 2, 1.2, r.dateDisp) +
         // フッター注記（全版共通）
         microBand(544, d.labelColor) +
         parodyNote +
@@ -1085,7 +1095,9 @@ function init() {
       '</g>' +
     '</svg>';
 
-    $('cardWrap').innerHTML = '<div class="card-anim" id="cardAnim">' + svg + '</div>';
+    var wrapEl = $('cardWrap');
+    wrapEl.classList.remove('reconverting');
+    wrapEl.innerHTML = '<div class="card-anim" id="cardAnim">' + svg + '</div>';
     if (d.nameMode === 'split') {
       fitText('surnameText', 592, 32);
       fitText('givenText', 592, 32);
@@ -1409,10 +1421,11 @@ function init() {
     cardToPngBlob().then(function (b) {
       var file = new File([b], fileName(), { type: 'image/png' });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        // 汎用のシェア文（snsText流用・ハッシュタグなし）を添えて共有シートを開く。
+        // 汎用のシェア文（snsText流用）にハッシュタグとサイトURLを付けて共有シートを開く。
+        // （intent URL と違い files 共有では URL が自動で付かないため text 側に入れる）
         // ユーザーがキャンセルした場合（AbortError 等）は何もしない。
         var payload = { files: [file] };
-        if (state.lastResult) payload.text = snsTextFor(state.uiLang, state.lastResult);
+        if (state.lastResult) payload.text = snsTextFor(state.uiLang, state.lastResult) + '\n#なまえパスポート\n' + SITE_URL;
         navigator.share(payload).catch(function () {});
       } else if (isIOS()) {
         // files共有が使えない環境では保存フローに流し、添付を促すヒントを出す
